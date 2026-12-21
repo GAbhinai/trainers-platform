@@ -1,0 +1,28 @@
+<%-include('header')%>
+<section class="wrap block">
+  <%if(user.role==='admin'){%><div class="actions"><a href="/manage">← Dashboard</a><a href="/manage/authors">Course authors</a><a href="/manage/activity">Activity history</a></div><%}else{%><div class="eyebrow">Course author</div><%}%>
+  <div class="row library-title"><h1><%=user.role==='admin'?'Shared courses':'My courses'%></h1><a class="btn" href="/manage/library/new">+ Add course</a></div>
+  <p>Published courses appear in the <a href="/courses">course library</a> for all current and future trainers and students. Visitors can practice without saving results.</p>
+  <%if(user.role==='admin'){%><p>You can edit shared courses here or jump to <a href="#built-in">built-in courses</a>.</p><%}%>
+  <%if(!courses.length){%><div class="card">Your published courses will appear here. Start by adding a lesson and an optional skill test.</div><%}%>
+  <%for(const c of courses){%>
+    <article class="card row">
+      <div><h3><%=c.title%></h3><small><%=c.category%> · <%=c.minutes%> min · <%=c.lessons.length%> lesson<%=c.lessons.length===1?'':'s'%></small><%if(user.role==='admin'){%><small>Added by <%=c.authorName||'Unknown (before tracking)'%></small><%}%></div>
+      <div class="actions"><b><%=c.published?'Published':'Hidden'%></b>
+        <%if(c.published){%><a href="/courses/<%=c.slug%>">View course</a><%}%>
+        <a class="btn small" href="/manage/library/<%=c.id%>/edit">Edit course</a>
+        <%if(user.role==='admin'){%>
+        <a href="/manage/activity?course=<%=c.id%>">History</a>
+        <form method="post" action="/manage/library/<%=c.id%>/visibility">
+          <input type="hidden" name="csrf" value="<%=csrf%>">
+          <input type="hidden" name="published" value="<%=c.published?0:1%>">
+          <button class="btn small outline"><%=c.published?'Unpublish':'Publish'%></button>
+        </form><%}%>
+      </div>
+    </article>
+  <%}%>
+  <h2 class="library-title" id="built-in">Built-in courses</h2>
+  <%for(const c of catalog){%><div class="row card"><b><%=c.title%></b><div class="actions"><a href="/courses/<%=c.slug%>">View course →</a>
+  <%if(user.role==='admin'){%><%if(c.id){%><a href="/manage/activity?course=<%=c.id%>">History</a><%}%><a class="btn small" href="/manage/library/<%=c.slug%>/edit">Edit course</a><%}%></div></div><%}%>
+</section>
+<%-include('footer')%>

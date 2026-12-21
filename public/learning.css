@@ -1,0 +1,496 @@
+.prep {
+  margin-top: 16px;
+}
+.prep a {
+  display: inline-block;
+  margin: 0 12px 8px 0;
+}
+.find-course {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding-top: 32px;
+  flex-wrap: wrap;
+}
+.find-course input {
+  flex: 3 1 280px;
+  min-width: 0;
+}
+.find-course select {
+  flex: 1 1 168px;
+  min-width: 0;
+}
+.find-course + .library {
+  padding-top: 28px;
+}
+.library .cover strong {
+  font-size: 46px;
+  letter-spacing: -2px;
+  color: #ffe29f;
+  font-family: Consolas, monospace;
+}
+.library .cover:is(.java, .html, .jsp, .mysql, .java-full-stack) {
+  background: linear-gradient(120deg, #342444, #874759);
+}
+.library .cover:is(.python-programming, .css, .hibernate, .web-development) {
+  background: linear-gradient(120deg, #112549, #315899);
+}
+.library .cover:is(.mongodb, .spring, .spring-boot, .python-full-stack) {
+  background: linear-gradient(120deg, #0c3340, #147366);
+}
+.chapter {
+  border-top: 1px solid var(--line);
+}
+.chapter summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 14px 0;
+}
+.chapter[open] summary {
+  color: var(--accent);
+}
+.study pre,
+.study p {
+  overflow-wrap: anywhere;
+}
+.study .practice p {
+  white-space: pre-wrap;
+}
+.shared-library {
+  background: var(--surface);
+  margin-bottom: 32px;
+}
+.shared-library small {
+  margin-top: 5px;
+}
+.library-title {
+  margin: 24px 0;
+}
+.author .entries {
+  counter-reset: entry;
+}
+.author .entries .card {
+  counter-increment: entry;
+}
+.author .entry-name {
+  text-transform: capitalize;
+}
+.author .entry-name:after {
+  content: " " counter(entry);
+}
+.author .remove-entry[hidden] {
+  display: none;
+}
+.author .add-entry {
+  margin-top: 16px;
+}
+.author .add-entry:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.author .publish {
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+  padding-top: 24px;
+}
+.author textarea {
+  resize: vertical;
+}
+.study-intro {
+  padding: 44px 0;
+}
+.study-intro h1,
+.study h1 {
+  margin-top: 14px;
+}
+.study-intro p {
+  font-size: 18px;
+  margin: 12px 0;
+}
+.course-card {
+  padding: 0;
+  overflow: hidden;
+}
+.cover {
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  height: 154px;
+  isolation: isolate;
+  position: relative;
+  background: linear-gradient(120deg, #111c35, #2f4564);
+}
+.cover.python {
+  background: linear-gradient(120deg, #193461, #486baa);
+}
+.cover.sql {
+  background: linear-gradient(120deg, #3b335c, #695f99);
+}
+.cover:before,
+.cover:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 330px;
+  height: 330px;
+  bottom: -180px;
+  left: -160px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 13px,
+    #ffffff26 14px 15px
+  );
+}
+.cover:after {
+  left: auto;
+  right: -170px;
+  bottom: 12px;
+}
+.cover svg {
+  width: 160px;
+  height: 100px;
+  stroke: white;
+  stroke-width: 3;
+}
+.cover .accent {
+  stroke: #ffde87;
+  stroke-width: 5;
+}
+.course-copy,
+.course-progress {
+  padding: 23px;
+}
+.course-copy h2,
+.study h2 {
+  font-size: 26px;
+  margin: 8px 0 0;
+}
+.course-copy p {
+  margin: 10px 0 0;
+  font-size: 15px;
+}
+.course-copy small,
+.right {
+  color: var(--accent);
+  font-weight: 700;
+}
+.course-progress {
+  margin-top: auto;
+  padding-top: 0;
+}
+.course-progress .link {
+  margin-top: 15px;
+}
+progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--accent);
+}
+.study-row {
+  display: grid;
+  grid-template-columns: 1fr 0.7fr 1fr;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding: 13px 0;
+}
+.study {
+  display: grid;
+  grid-template-columns: minmax(230px, 27%) minmax(0, 1fr);
+  gap: 6%;
+  max-width: 1080px;
+}
+.study h1,
+.quiz h1 {
+  font-size: clamp(30px, 3.4vw, 44px);
+}
+.study h2 {
+  margin: 18px 0 12px;
+}
+.study aside {
+  font-size: 15px;
+}
+.syllabus {
+  margin: 20px 0;
+}
+.syllabus a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 10px;
+  border-radius: 10px;
+  color: var(--ink);
+}
+.syllabus a[aria-current],
+.syllabus a:hover {
+  background: var(--surface);
+  color: var(--accent);
+  text-decoration: none;
+}
+.syllabus span {
+  border: 1px solid #cad3e3;
+  flex: none;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  text-align: center;
+}
+.syllabus > a:last-child {
+  color: var(--accent);
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+}
+.attempt {
+  font-size: 14px;
+  padding: 9px 0;
+}
+.study p {
+  font-size: 17px;
+  line-height: 1.75;
+}
+.study pre {
+  white-space: pre-wrap;
+  background: #101a30;
+  color: #edfffb;
+  padding: 24px;
+  font:
+    15px/1.75 Consolas,
+    monospace;
+  border-radius: 16px;
+  tab-size: 4;
+}
+.study pre.plain {
+  font-family: DM, Arial, sans-serif;
+  font-size: 16px;
+}
+.practice {
+  background: var(--surface);
+  padding: 24px;
+  border-radius: 16px;
+  margin: 24px 0;
+}
+.practice p {
+  margin: 10px 0;
+}
+.practice summary {
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+}
+.quiz {
+  max-width: 760px;
+}
+.quiz h1,
+.quiz h2 {
+  margin: 22px 0 14px;
+}
+.quiz h2 {
+  font-size: 30px;
+}
+.quiz h3 {
+  margin-top: 10px;
+  font-size: 20px;
+  line-height: 1.4;
+}
+.quiz fieldset {
+  min-width: 0;
+  margin: 22px 0;
+  padding-top: 14px;
+}
+.quiz legend {
+  float: left;
+  width: 100%;
+  font-weight: 700;
+  font-size: 18px;
+  padding: 8px 0 16px;
+}
+.quiz label {
+  clear: both;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.quiz label:hover,
+.quiz label:has(:checked) {
+  background: var(--surface);
+}
+.quiz input[type="radio"] {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--accent);
+}
+.quiz article p:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 1050px) {
+  .course-copy,
+  .course-progress {
+    padding: 16px;
+  }
+  .course-copy h2 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 880px) {
+}
+@media (max-width: 760px) {
+  .study {
+    display: block;
+  }
+  .study-intro {
+    padding: 30px 0;
+  }
+  .study aside {
+    margin-bottom: 22px;
+  }
+  .syllabus {
+    margin: 10px 0;
+  }
+  .syllabus a {
+    padding: 7px 10px;
+  }
+  .syllabus a:last-child {
+    margin: 4px 0;
+  }
+  .study pre,
+  .practice {
+    padding: 16px;
+  }
+  .study pre {
+    font-size: 13px;
+  }
+  .study-row {
+    grid-template-columns: 1fr auto;
+    font-size: 14px;
+  }
+  .study-row span:last-child {
+    grid-column: 1/-1;
+  }
+  .quiz fieldset {
+    padding: 14px;
+  }
+  .quiz label {
+    padding: 10px 4px;
+  }
+}
+@media (min-width: 840px) and (max-width: 950px) {
+  .library {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .library .cover {
+    height: 118px;
+  }
+  .library .cover svg {
+    width: 128px;
+    height: 80px;
+  }
+  .library .course-copy h2 {
+    font-size: 21px;
+  }
+  .library .course-copy p {
+    font-size: 14px;
+  }
+  .library small {
+    font-size: 13px;
+  }
+  .library .course-progress {
+    padding-top: 0;
+  }
+}
+.lesson-list summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.lesson-list {
+  margin-top: 22px;
+}
+.study aside {
+  min-width: 0;
+}
+.study pre {
+  overflow-wrap: anywhere;
+}
+.study .syllabus span {
+  flex-shrink: 0;
+}
+.shared-library {
+  background: var(--ink);
+  color: white;
+}
+.shared-library a,
+.shared-library small {
+  color: #e4ebf7;
+}
+.shared-library .btn {
+  background: var(--gold);
+  color: var(--ink);
+}
+.study-row span {
+  color: var(--grey);
+}
+@media (max-width: 760px) {
+  .lesson-list {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin: 12px 0;
+  }
+  .study aside {
+    margin-bottom: 24px;
+  }
+  .study h2 {
+    margin: 12px 0;
+  }
+  .study h1 {
+    font-size: 30px;
+  }
+  .study .btn {
+    font-size: 15px;
+  }
+  .study-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+  .study-row a {
+    width: 100%;
+  }
+  .study-row span {
+    font-size: 13px;
+  }
+  .quiz legend {
+    font-size: 17px;
+  }
+  .study .practice p,
+  .study p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 680px) {
+  .library .course-copy,
+  .library .course-progress {
+    padding: 20px;
+  }
+  .library .course-progress {
+    padding-top: 0;
+  }
+  .library .cover {
+    height: 132px;
+  }
+}
+.study .subtopic {
+  margin: 2rem 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid #cad7dc;
+  overflow-wrap: anywhere;
+}
+.study .subtopic h2 {
+  margin: 0.5rem 0 1rem;
+}

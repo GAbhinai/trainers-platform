@@ -1,0 +1,326 @@
+{
+  "Scripts and values": [
+    {
+      "question": "How many pens remain after one is sold?",
+      "code": "let stock = 5;\nstock -= 1;\nconsole.log(stock);",
+      "output": "4",
+      "explanation": "Subtract one from 5 and print the new value.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    },
+    {
+      "question": "How many tickets remain after one is sold?",
+      "code": "let stock = 8;\nstock -= 1;\nconsole.log(stock);",
+      "output": "7",
+      "explanation": "Subtract one from 8 and print the new value.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    }
+  ],
+  "Conversion and comparisons": [
+    {
+      "question": "Can a text price of 20 be increased by 5?",
+      "code": "const text = \"20\";\nconsole.log(Number(text) + 5);",
+      "output": "25",
+      "explanation": "Number converts text before adding. This avoids joining digits as text.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    },
+    {
+      "question": "Can a text score of 50 be increased by 5?",
+      "code": "const text = \"50\";\nconsole.log(Number(text) + 5);",
+      "output": "55",
+      "explanation": "Number converts text before adding. This avoids joining digits as text.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    }
+  ],
+  "Conditions and defaults": [
+    {
+      "question": "Does a bill of 80 earn free delivery at 100?",
+      "code": "const bill = 80;\nconsole.log(bill >= 100 ? \"Free\" : \"Paid\");",
+      "output": "Paid",
+      "explanation": "The bill is below the minimum.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    },
+    {
+      "question": "Does a bill of 120 earn free delivery at 100?",
+      "code": "const bill = 120;\nconsole.log(bill >= 100 ? \"Free\" : \"Paid\");",
+      "output": "Free",
+      "explanation": "The bill is above the minimum.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    }
+  ],
+  "Loops and arrays": [
+    {
+      "question": "How many books are in two bags?",
+      "code": "let sum = 0;\nfor (const n of [3, 4]) sum += n;\nconsole.log(sum);",
+      "output": "7",
+      "explanation": "The loop adds each count once.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    },
+    {
+      "question": "How many pens are in two bags?",
+      "code": "let sum = 0;\nfor (const n of [5, 6]) sum += n;\nconsole.log(sum);",
+      "output": "11",
+      "explanation": "The loop adds each count once.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    }
+  ],
+  "Functions and scope": [
+    {
+      "question": "How many shoes are in 3 pairs?",
+      "code": "function items(pairs) {\n  return pairs * 2;\n}\nconsole.log(items(3));",
+      "output": "6",
+      "explanation": "Each pair holds two items. Multiply 3 by two.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    },
+    {
+      "question": "How many gloves are in 4 pairs?",
+      "code": "function items(pairs) {\n  return pairs * 2;\n}\nconsole.log(items(4));",
+      "output": "8",
+      "explanation": "Each pair holds two items. Multiply 4 by two.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    }
+  ],
+  "Objects and destructuring": [
+    {
+      "question": "What is the customer name?",
+      "code": "const card = { name: \"Ana\" };\nconst { name } = card;\nconsole.log(name);",
+      "output": "Ana",
+      "explanation": "Destructuring reads the name property into a variable.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    },
+    {
+      "question": "What is the student name?",
+      "code": "const card = { name: \"Ravi\" };\nconst { name } = card;\nconsole.log(name);",
+      "output": "Ravi",
+      "explanation": "Destructuring reads the name property into a variable.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    }
+  ],
+  "Array pipelines": [
+    {
+      "question": "How many scores reach 50?",
+      "code": "const values = [20, 60];\nconsole.log(values.filter(x => x >= 50).length);",
+      "output": "1",
+      "explanation": "Filtering keeps only 60. The length counts those entries.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    },
+    {
+      "question": "How many orders reach 50?",
+      "code": "const values = [70, 80];\nconsole.log(values.filter(x => x >= 50).length);",
+      "output": "2",
+      "explanation": "Filtering keeps both numbers. The length counts those entries.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    }
+  ],
+  "Maps and sets": [
+    {
+      "question": "How many distinct cities are listed?",
+      "code": "const items = [\"Pune\", \"Pune\"];\nconsole.log(new Set(items).size);",
+      "output": "1",
+      "explanation": "A set counts repeated values once. These entries are identical.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    },
+    {
+      "question": "How many distinct names are listed?",
+      "code": "const items = [\"Ana\", \"Ravi\"];\nconsole.log(new Set(items).size);",
+      "output": "2",
+      "explanation": "A set counts repeated values once. These entries are different.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    }
+  ],
+  "DOM rendering": [
+    {
+      "question": "How do we display a student name?",
+      "code": "<!doctype html>\n<html lang=\"en\"><title>Demo</title>\n<body>\n<p id=\"label\"></p>\n<script>\ndocument.getElementById(\"label\").textContent = \"Ana\";\n</script>\n</body></html>",
+      "output": "Ana",
+      "explanation": "The script finds the paragraph by its id and fills it with the name.",
+      "run": "Save as index.html and open in a browser.",
+      "lang": "html"
+    },
+    {
+      "question": "How do we display a product name?",
+      "code": "<!doctype html>\n<html lang=\"en\"><title>Demo</title>\n<body>\n<p id=\"label\"></p>\n<script>\ndocument.getElementById(\"label\").textContent = \"Tea\";\n</script>\n</body></html>",
+      "output": "Tea",
+      "explanation": "The script finds the paragraph by its id and fills it with the name.",
+      "run": "Save as index.html and open in a browser.",
+      "lang": "html"
+    }
+  ],
+  "Events and delegation": [
+    {
+      "question": "How can a button confirm a booking?",
+      "code": "<!doctype html>\n<html lang=\"en\"><title>Demo</title>\n<body>\n<button>Confirm</button>\n<script>\nconst button = document.querySelector(\"button\");\nbutton.onclick = () => { button.textContent = \"Booked\"; };\n</script>\n</body></html>",
+      "output": "Click Confirm to see Booked.",
+      "explanation": "The click runs a function that replaces the button text.",
+      "run": "Save as index.html and open in a browser.",
+      "lang": "html"
+    },
+    {
+      "question": "How can a button confirm a payment?",
+      "code": "<!doctype html>\n<html lang=\"en\"><title>Demo</title>\n<body>\n<button>Confirm</button>\n<script>\nconst button = document.querySelector(\"button\");\nbutton.onclick = () => { button.textContent = \"Paid\"; };\n</script>\n</body></html>",
+      "output": "Click Confirm to see Paid.",
+      "explanation": "The click runs a function that replaces the button text.",
+      "run": "Save as index.html and open in a browser.",
+      "lang": "html"
+    }
+  ],
+  "Forms and storage": [
+    {
+      "question": "How can a form remember a city until the page closes?",
+      "code": "<!doctype html>\n<html lang=\"en\"><title>Demo</title>\n<body>\n<form><input name=\"item\" value=\"Pune\"><button>Save</button></form>\n<p></p>\n<script>\ndocument.querySelector(\"form\").onsubmit = event => {\n  event.preventDefault();\n  const data = new FormData(event.target);\n  document.querySelector(\"p\").textContent = data.get(\"item\");\n};\n</script>\n</body></html>",
+      "output": "Click Save to see Pune.",
+      "explanation": "The form data supplies the text. The paragraph keeps it visible until reload.",
+      "run": "Save as index.html and open in a browser.",
+      "lang": "html"
+    },
+    {
+      "question": "How can a form remember a drink until the page closes?",
+      "code": "<!doctype html>\n<html lang=\"en\"><title>Demo</title>\n<body>\n<form><input name=\"item\" value=\"Tea\"><button>Save</button></form>\n<p></p>\n<script>\ndocument.querySelector(\"form\").onsubmit = event => {\n  event.preventDefault();\n  const data = new FormData(event.target);\n  document.querySelector(\"p\").textContent = data.get(\"item\");\n};\n</script>\n</body></html>",
+      "output": "Click Save to see Tea.",
+      "explanation": "The form data supplies the text. The paragraph keeps it visible until reload.",
+      "run": "Save as index.html and open in a browser.",
+      "lang": "html"
+    }
+  ],
+  "Closures": [
+    {
+      "question": "Can a shop label remember its name?",
+      "code": "function label(name) {\n  return () => name;\n}\nconst read = label(\"Market\");\nconsole.log(read());",
+      "output": "Market",
+      "explanation": "The returned function remembers the original name.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    },
+    {
+      "question": "Can a school label remember its name?",
+      "code": "function label(name) {\n  return () => name;\n}\nconst read = label(\"Academy\");\nconsole.log(read());",
+      "output": "Academy",
+      "explanation": "The returned function remembers the original name.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    }
+  ],
+  "Classes and prototypes": [
+    {
+      "question": "What does a bus ticket cost?",
+      "code": "class Ticket {\n  constructor(price) { this.price = price; }\n}\nconsole.log(new Ticket(20).price);",
+      "output": "20",
+      "explanation": "The constructor stores the fare on the new ticket.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    },
+    {
+      "question": "What does a train ticket cost?",
+      "code": "class Ticket {\n  constructor(price) { this.price = price; }\n}\nconsole.log(new Ticket(80).price);",
+      "output": "80",
+      "explanation": "The constructor stores the fare on the new ticket.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    }
+  ],
+  "Modules and errors": [
+    {
+      "question": "What if a bill file has valid JSON?",
+      "code": "try {\n  console.log(JSON.parse('12'));\n} catch {\n  console.log(\"Check file\");\n}",
+      "output": "12",
+      "explanation": "12 is a valid JSON number.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    },
+    {
+      "question": "What if a score file has broken JSON?",
+      "code": "try {\n  console.log(JSON.parse('oops'));\n} catch {\n  console.log(\"Check file\");\n}",
+      "output": "Check file",
+      "explanation": "The text oops cannot be parsed so the catch block runs.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    }
+  ],
+  "Event loop and promises": [
+    {
+      "question": "When will the meal ready message appear?",
+      "code": "Promise.resolve(\"Meal ready\").then(console.log);\nconsole.log(\"Waiting\");",
+      "output": "Waiting\nMeal ready",
+      "explanation": "The current line prints first. The promise callback runs after it.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    },
+    {
+      "question": "When will the lesson ready message appear?",
+      "code": "Promise.resolve(\"Lesson ready\").then(console.log);\nconsole.log(\"Waiting\");",
+      "output": "Waiting\nLesson ready",
+      "explanation": "The current line prints first. The promise callback runs after it.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    }
+  ],
+  "Fetch and cancellation": [
+    {
+      "question": "Can we fetch a tiny menu without a server?",
+      "code": "fetch(\"data:text/plain,Tea\")\n  .then(response => response.text())\n  .then(console.log);",
+      "output": "Tea",
+      "explanation": "The data address already contains the response. Read it as text.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    },
+    {
+      "question": "Can we fetch a tiny notice without a server?",
+      "code": "fetch(\"data:text/plain,Holiday\")\n  .then(response => response.text())\n  .then(console.log);",
+      "output": "Holiday",
+      "explanation": "The data address already contains the response. Read it as text.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    }
+  ],
+  "Testing and debouncing": [
+    {
+      "question": "How do we test a tax of ten percent?",
+      "code": "const result = 200 * 0.1;\nif (result !== 20) throw Error(\"Mismatch\");\nconsole.log(\"Passed\");",
+      "output": "Passed",
+      "explanation": "Ten percent of 200 is 20. The check succeeds.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    },
+    {
+      "question": "How do we test a discount of ten percent?",
+      "code": "const result = 500 * 0.1;\nif (result !== 50) throw Error(\"Mismatch\");\nconsole.log(\"Passed\");",
+      "output": "Passed",
+      "explanation": "Ten percent of 500 is 50. The check succeeds.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    }
+  ],
+  "Course finder": [
+    {
+      "question": "Which course starts with J?",
+      "code": "const names = [\"Java\", \"Python\"];\nconsole.log(names.find(s => s.startsWith(\"J\")));",
+      "output": "Java",
+      "explanation": "find stops at the first name with the requested letter.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    },
+    {
+      "question": "Which course starts with P?",
+      "code": "const names = [\"Java\", \"Python\"];\nconsole.log(names.find(s => s.startsWith(\"P\")));",
+      "output": "Python",
+      "explanation": "find stops at the first name with the requested letter.",
+      "run": "Save as lesson.js and run node lesson.js using Node 20 or later.",
+      "lang": "js"
+    }
+  ]
+}

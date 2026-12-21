@@ -1,0 +1,56 @@
+{
+  "Store and summarize scores": [
+    {
+      "question": "What is the average of a player's scores?",
+      "code": "scores = [10, 20]\nprint(sum(scores) / len(scores))",
+      "output": "15.0",
+      "explanation": "The total of 30 is shared across two results.",
+      "run": "Save as lesson.py and run python lesson.py.",
+      "lang": "python"
+    },
+    {
+      "question": "What is the average of two exam marks?",
+      "code": "scores = [70, 90]\nprint(sum(scores) / len(scores))",
+      "output": "80.0",
+      "explanation": "The total of 160 is shared across two results.",
+      "run": "Save as lesson.py and run python lesson.py.",
+      "lang": "python"
+    }
+  ],
+  "Count passing attempts": [
+    {
+      "question": "How many students pass with a cutoff of 40?",
+      "code": "scores = [30, 50, 70]\npassed = 0\nfor score in scores:\n    if score >= 40:\n        passed += 1\nprint(passed)",
+      "output": "2",
+      "explanation": "50 and 70 reach 40.",
+      "run": "Save as lesson.py and run python lesson.py.",
+      "lang": "python"
+    },
+    {
+      "question": "How many students pass with a cutoff of 60?",
+      "code": "scores = [30, 50, 70]\npassed = 0\nfor score in scores:\n    if score >= 60:\n        passed += 1\nprint(passed)",
+      "output": "1",
+      "explanation": "Only 70 reaches 60.",
+      "run": "Save as lesson.py and run python lesson.py.",
+      "lang": "python"
+    }
+  ],
+  "Write a reusable function": [
+    {
+      "question": "How many pencils are in two packs of five?",
+      "code": "def count(packs):\n    return packs * 5\n\nprint(count(2))",
+      "output": "10",
+      "explanation": "The function multiplies the number of packs by five.",
+      "run": "Save as lesson.py and run python lesson.py.",
+      "lang": "python"
+    },
+    {
+      "question": "How many stickers are in three packs of five?",
+      "code": "def count(packs):\n    return packs * 5\n\nprint(count(3))",
+      "output": "15",
+      "explanation": "The function multiplies the number of packs by five.",
+      "run": "Save as lesson.py and run python lesson.py.",
+      "lang": "python"
+    }
+  ]
+}

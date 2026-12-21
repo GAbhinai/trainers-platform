@@ -1,0 +1,28 @@
+<div class="card fields">
+  <div class="row wide"><h3 class="entry-name"><%=label%></h3>
+    <div class="actions">
+      <button type="button" class="link" data-action="up" aria-label="Move <%=label%> up">↑</button>
+      <button type="button" class="link" data-action="down" aria-label="Move <%=label%> down">↓</button>
+      <button type="button" class="link" data-action="copy">Duplicate</button>
+      <button type="button" class="link danger remove-entry" data-action="remove">Remove</button>
+    </div>
+  </div>
+  <%if(group==='lessons'){%>
+    <label class="wide">Lesson title<input name="topic" maxlength="140" value="<%=entry.topic%>" required placeholder="e.g. Creating your first budget"></label>
+    <label class="wide">Lesson content<textarea rows="6" name="content" maxlength="8000" required placeholder="Write or paste your lesson here."><%=entry.content%></textarea></label>
+    <label class="wide">Example (optional)<textarea name="example" maxlength="2000" rows="2"><%=entry.example%></textarea></label>
+    <details class="wide chapter"><summary>Chapter, practice task and subtopic</summary>
+    <%for(const [name,text,max] of [['stage','Chapter',140],['setup','Setup instructions',1000],['output','Expected output',1500],['practice','Practice task',3000],['answer','Solution',3000],['subTitle','Subtopic title',140],['subBody','Subtopic explanation',4000],['subTask','Subtopic task',3000],['subAnswer','Subtopic solution',3000]]){%>
+      <label><%=text%><textarea name="<%=name%>" maxlength="<%=max%>" rows="2"><%=entry[name]%></textarea></label>
+    <%}%></details>
+  <%}else{%>
+    <label class="wide">Question<input name="prompt" maxlength="500" value="<%=entry.prompt%>" required placeholder="What would you like to test?"></label>
+    <%for(const option of ['A','B','C','D']){%>
+      <label>Option <%=option%><%=option==='D'?' (optional)':''%><input name="option<%=option%>" maxlength="250" value="<%=entry['option'+option]%>" <%=option==='D'?'':'required'%>></label>
+    <%}%>
+    <label class="wide">Correct answer<select name="correct" required><option value="">Select answer</option>
+      <%['A','B','C','D'].forEach((option,i)=>{%><option value="<%=i%>" <%=entry.correct===String(i)?'selected':''%>><%=option%></option><%})%>
+    </select></label>
+    <label class="wide">Answer explanation (optional)<textarea rows="2" name="why" maxlength="1000"><%=entry.why%></textarea></label>
+  <%}%>
+</div>

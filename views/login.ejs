@@ -1,0 +1,32 @@
+<%-include('header')%>
+<%if(!role&&!error){%>
+<%-include('login-options')%>
+<%}else{%>
+<section class="tint access">
+  <div class="wrap block">
+    <div class="card editor login <%=role%>">
+      
+      <a href="/login" class="switch-account">← All login options</a>
+      <h1><%=title%></h1>
+      <p><%=!role?'Sign in to access your dashboard.':role==='student'?'Open your courses, take tests and check your leaderboard rank.':role==='author'?'Create lessons, add questions and publish courses.':role==='admin'?'Manage trainer accounts and training inquiries.':'Update your profile, courses and work history.'%></p>
+      <%if(error){%><p role="alert"><%=error%></p><%}%>
+      <form method="post" action="<%=role?'/'+role+'/login':'/login'%>" class="fields">
+        <input type="hidden" name="csrf" value="<%=csrf%>">
+        <label><%=label?label+' email':'Email address'%>
+          <input type="email" name="email" placeholder="you@example.com" autocomplete="username" maxlength="254" value="<%=email%>" required>
+        </label>
+        <div class="wide">
+          <label for="password">Password</label>
+          <div class="password-box">
+            <input id="password" type="password" name="password" required autocomplete="current-password" placeholder="Enter your password" maxlength="128">
+            <button type="button" class="link" aria-controls="password" hidden>Show</button>
+          </div>
+        </div>
+        <button class="btn wide">Sign in<%=label?' as '+label.toLowerCase():''%> <svg><use href="#arrow"/></svg></button>
+      </form>
+      <div class="login-help">Need help? <a href="/contact">Contact the admin</a></div>
+    </div>
+  </div>
+</section>
+<%}%>
+<%-include('footer')%>

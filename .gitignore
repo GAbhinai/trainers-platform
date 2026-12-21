@@ -1,0 +1,8 @@
+node_modules/
+.env
+*.sqlite*
+*.zip
+*.log
+release/
+.env.*
+!.env.example

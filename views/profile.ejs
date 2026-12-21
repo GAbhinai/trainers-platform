@@ -1,0 +1,54 @@
+<%-include('header')%><%const base='/manage/'+t.id%>
+<section class="tint profile-top"><div class="wrap block">
+<%if(!editing){%><a class="profile-return" href="/trainers">← All trainers</a>
+<%}else if(user.role==='admin'){%><a class="profile-return" href="/manage#trainers">← Manage trainers</a><%}%>
+<div class="row"><%-include('person',{t,detail:true})%>
+<div class="actions"><%if(editing){%>
+<%if(user.role==='trainer'){%><a class="btn outline" href="/manage/students"><svg><use href="#person"/></svg>Students</a><%}%>
+<%if(t.active){%><a href="/trainers/<%=t.id%>">Public profile</a><%}else{%>Inactive<%}%>
+<a class="btn" href="<%=base%>/edit">Edit profile</a>
+<%}else{%><a class="btn" href="/contact?trainer=<%=t.id%>">Request training</a><%}%></div></div>
+<%-include('meta',{t,detail:true})%><p class="prose"><%=t.bio%></p>
+<%if(t.portfolio||t.linkedin||t.instagram){%>
+<div class="actions profile-links">
+  <%for(const [field,label] of [['portfolio','Portfolio'],['linkedin','LinkedIn'],['instagram','Instagram']]){if(t[field]){%>
+  <a href="<%=t[field]%>" target="_blank" rel="noopener noreferrer" class="link"><%=label%> <span aria-hidden="true">↗</span></a>
+  <%}}%>
+</div>
+<%}%>
+<%const visible = Object.keys(sections).filter(k=>editing || history[k].length)%>
+<%if(visible.length){%>
+<div class="profile-index" role="navigation" aria-label="Profile sections">
+  <%if(editing){%><a href="#progress">Learning progress</a><%}%>
+  <%for(const k of visible){%><a href="#<%=k%>"><%=k==='courses'?'Courses offered':sections[k].label%> <span><%=history[k].length%></span></a><%}%>
+</div>
+<%}%>
+</div></section><div class="wrap records">
+<%if(editing){%>
+<section id="progress"><div class="row"><h2>Learning progress</h2><a href="/courses">Browse courses →</a></div>
+<p>Only the trainer and administrator can see this summary.</p>
+<div class="metrics">
+<%for(const [label,count] of [['Lessons done',learning.reduce((n,c)=>n+c.done.length,0)],['Courses finished',learning.filter(c=>c.done.length===c.lessons.length).length],['Test attempts',learning.reduce((n,c)=>n+c.attempts,0)]]){%>
+  <div><b><%=count%></b><small><%=label%></small></div>
+<%}%>
+</div>
+<%const nextCourse=learning.find(c=>c.done.length&&c.done.length<c.lessons.length);if(nextCourse&&user.role==='trainer'){%>
+<a class="link" href="/courses/<%=nextCourse.slug%>">Continue <%=nextCourse.title%> →</a>
+<%}%>
+<details class="chapter"><summary>Course details (<%=learning.length%>)</summary>
+<%for(const c of learning){%>
+<div class="study-row"><a href="/courses/<%=c.slug%>"><%=c.title%></a>
+<span><%=c.done.length%>/<%=c.lessons.length%> lessons</span>
+<span><%=c.attempts ? 'Best score '+c.best+'% · '+c.attempts+' attempt'+(c.attempts===1?'':'s') : c.questions.length?'Test not taken':'Lessons only'%></span></div>
+<%}%></details></section>
+<%}%>
+<%for(const [kind,section] of Object.entries(sections)){
+ const url=base+'/'+kind
+ if(!editing&&!history[kind].length)continue%>
+<section id="<%=kind%>"><div class="row"><h2><%=kind==='courses'?'Courses offered':section.label%></h2><%if(editing){%><a class="link" href="<%=url%>/new">+ Add <%=kind==='courses'?'profile offering':section.item%></a><%}%></div>
+<%if(editing&&kind==='courses'&&user.role==='admin'){%><p>These offerings describe what this trainer teaches. <a href="/manage/library/new">Add a shared course for all trainers →</a></p><%}%>
+<%if(editing&&kind==='courses'){%><p>Fields to collect · <%=Object.values(section.fields).map(f=>f.label).join(', ')%>.</p><%}%>
+<%for(const item of history[kind]){const [key,...keys]=Object.keys(section.fields)%>
+<article class="card"><div class="row"><h3><%=item[key]%></h3>
+<%if(editing){%><div class="actions"><a href="<%=url%>/<%=item.id%>">Edit</a><%-include('delete',{url:url+'/'+item.id})%></div><%}%></div>
+<dl><%for(const k of keys){if(item[k]){%><div class="<%=section.fields[k].type==='textarea'?'wide':''%>"><dt><%=section.fields[k].label%></dt><dd><%=item[k]%></dd></div><%}}%></dl></article><%}%></section><%}%></div><%-include('footer')%>

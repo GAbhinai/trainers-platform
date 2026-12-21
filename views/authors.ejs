@@ -1,0 +1,28 @@
+<%-include('header')%>
+<%const root=student?"/manage/students":"/manage/authors"%><section class="wrap block">
+  <a href="/manage">← Dashboard</a>
+  <div class="row library-title"><h1><%=title%></h1><div class="actions"><%if(student){%><a class="btn" href="/manage/students/import">Import students</a><%}%><a class="btn outline" href="<%=root%>/new">+ Add <%=student?"student":"author"%></a></div></div>
+  <%if(student){%><form class="actions college-filter" action="/manage/students" role="search">
+    <label>Find a student<input type="search" name="q" value="<%=q%>" maxlength="80" placeholder="Name or email"></label>
+    <%-include('college-filter')%><button class="btn">Filter</button>
+    <%if(q || selected!==null){%><a href="/manage/students">Clear</a><%}%>
+    <small><%=authors.length%> <%=authors.length===1?'student':'students'%></small></form><%}%>
+  <%if(student){%><p>Share the <a href="/student/login">student login link</a> and each password privately. Students see only courses and the leaderboard.</p><%if(!authors.length){%><p><%=q || selected!==null?'No students match these filters.':'No student accounts yet.'%></p><%}%><%}else{%>
+  <p>Give each author their own login. Share the <a href="/author/login">course author login link</a> and credentials privately. Passwords cannot be displayed again.</p>
+  <div class="actions"><a href="/manage/activity">Activity history →</a><a href="/manage/library">Shared courses →</a></div>
+  <%if(!authors.length){%><article class="card"><h3>No authors yet</h3><p>Add your first author to let someone publish lessons without giving them admin access.</p></article><%}%>
+  <%}%><%for(const [index,person] of authors.entries()){const base=root+'/'+person.id%>
+  <%if(student&&(!index||authors[index-1].college!==person.college)){%><h2 class="library-title"><%=person.college||'Unassigned'%></h2><%}%>
+  <article class="card row">
+    <div><h3><%=person.name%></h3><small><%=person.email%><%if(!student){%> · <%=person.courses%> courses added<%}%></small></div>
+    <div class="actions">
+      <b><%=person.active?'Active':'Inactive'%></b>
+      <%if(student){%><a href="<%=base%>">View progress</a><a href="<%=base%>/college"><%=person.college?'Change college':'Assign college'%></a><%}%>
+      <a href="<%=base%>/reset">Reset password</a>
+      <form method="post" action="<%=base%>/status" data-confirm="Change access for <%=person.name%>?  <%=student?'Learning history will be retained.':'Published courses and activity history will be retained.'%>">
+        <input type="hidden" name="csrf" value="<%=csrf%>"><button class="link"><%=person.active?'Deactivate':'Activate'%></button>
+      </form>
+    </div>
+  </article>
+  <%}%>
+</section><%-include('footer')%>

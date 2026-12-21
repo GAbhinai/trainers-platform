@@ -1,0 +1,290 @@
+{
+  "Application context": [
+    {
+      "question": "How can a school get its Ana label from Spring?",
+      "output": "Ana",
+      "explanation": "The context calls the bean method to make a string. Looking it up gives Ana.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @Bean String label() { return \"Ana\"; }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            System.out.println(ctx.getBean(String.class));\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    },
+    {
+      "question": "How can a shop get its Tea label from Spring?",
+      "output": "Tea",
+      "explanation": "The context calls the bean method to make a string. Looking it up gives Tea.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @Bean String label() { return \"Tea\"; }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            System.out.println(ctx.getBean(String.class));\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    }
+  ],
+  "Constructor injection": [
+    {
+      "question": "How can a school pass Ana into a card constructor?",
+      "output": "Ana",
+      "explanation": "Spring supplies the string to the factory method. The constructor saves that text.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    record Card(String name) {}\n    @Bean String label() { return \"Ana\"; }\n    @Bean Card card(String label) { return new Card(label); }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            System.out.println(ctx.getBean(Card.class).name());\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    },
+    {
+      "question": "How can a shop pass Tea into a card constructor?",
+      "output": "Tea",
+      "explanation": "Spring supplies the string to the factory method. The constructor saves that text.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    record Card(String name) {}\n    @Bean String label() { return \"Tea\"; }\n    @Bean Card card(String label) { return new Card(label); }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            System.out.println(ctx.getBean(Card.class).name());\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    }
+  ],
+  "Component scanning": [
+    {
+      "question": "How can a school register a component for Class A?",
+      "output": "Class A",
+      "explanation": "The component is registered explicitly for this one-file example. Spring creates a Sign instance.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @org.springframework.stereotype.Component\n    static class Sign { String text = \"Class A\"; }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class, Sign.class);\n            ctx.refresh();\n            System.out.println(ctx.getBean(Sign.class).text);\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    },
+    {
+      "question": "How can a shop register a component for Drinks?",
+      "output": "Drinks",
+      "explanation": "The component is registered explicitly for this one-file example. Spring creates a Sign instance.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @org.springframework.stereotype.Component\n    static class Sign { String text = \"Drinks\"; }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class, Sign.class);\n            ctx.refresh();\n            System.out.println(ctx.getBean(Sign.class).text);\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    }
+  ],
+  "Qualifiers and defaults": [
+    {
+      "question": "How can a school choose Ana as the default label?",
+      "output": "Ana",
+      "explanation": "Two strings exist. Primary tells Spring which one to prefer.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @Bean @Primary String first() { return \"Ana\"; }\n    @Bean String second() { return \"Ravi\"; }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            System.out.println(ctx.getBean(String.class));\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    },
+    {
+      "question": "How can a shop choose Tea as the default label?",
+      "output": "Tea",
+      "explanation": "Two strings exist. Primary tells Spring which one to prefer.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @Bean @Primary String first() { return \"Tea\"; }\n    @Bean String second() { return \"Milk\"; }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            System.out.println(ctx.getBean(String.class));\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    }
+  ],
+  "Scopes and lifecycle": [
+    {
+      "question": "How can a school check whether Class A gets the same card twice?",
+      "output": "true",
+      "explanation": "The default scope creates a single shared object in this context.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    static class Card {}\n    @Bean Card card() { return new Card(); }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            System.out.println(ctx.getBean(Card.class) == ctx.getBean(Card.class));\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    },
+    {
+      "question": "Will the shop get the same object twice when it requests a fresh card each time?",
+      "output": "false",
+      "explanation": "Prototype scope creates a new card on each lookup. The two card references point to different objects.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    static class Card {}\n    @Bean @Scope(\"prototype\") Card card() { return new Card(); }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            System.out.println(ctx.getBean(Card.class) == ctx.getBean(Card.class));\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    }
+  ],
+  "Configuration and profiles": [
+    {
+      "question": "How can a school load Ana only in practice mode?",
+      "output": "Ana",
+      "explanation": "The active practice profile enables this bean.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @Bean @Profile(\"practice\") String label() { return \"Ana\"; }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.getEnvironment().setActiveProfiles(\"practice\");\n            ctx.register(Main.class);\n            ctx.refresh();\n            System.out.println(ctx.getBean(\"label\"));\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    },
+    {
+      "question": "How can a shop load Tea only in practice mode?",
+      "output": "Tea",
+      "explanation": "The active practice profile enables this bean.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @Bean @Profile(\"practice\") String label() { return \"Tea\"; }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.getEnvironment().setActiveProfiles(\"practice\");\n            ctx.register(Main.class);\n            ctx.refresh();\n            System.out.println(ctx.getBean(\"label\"));\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    }
+  ],
+  "Resources and events": [
+    {
+      "question": "How can a school announce that Ana is ready?",
+      "output": "Ana ready",
+      "explanation": "The application sends a text event. The listener receives and prints it.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @org.springframework.context.event.EventListener\n    public void receive(String text) { System.out.println(text); }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            ctx.publishEvent(\"Ana ready\");\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    },
+    {
+      "question": "How can a shop announce that Tea is ready?",
+      "output": "Tea ready",
+      "explanation": "The application sends a text event. The listener receives and prints it.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @org.springframework.context.event.EventListener\n    public void receive(String text) { System.out.println(text); }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            ctx.publishEvent(\"Tea ready\");\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    }
+  ],
+  "AOP and proxies": [
+    {
+      "question": "How can a school intercept a call to display Ana?",
+      "output": "Hi Ana",
+      "explanation": "The proxy calls the original method and adds a greeting to its result.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    interface Sign { String text(); }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            var factory = new org.springframework.aop.framework.ProxyFactory();\n            factory.setTarget((Sign) () -> \"Ana\");\n            factory.setInterfaces(Sign.class);\n            factory.addAdvice((org.aopalliance.intercept.MethodInterceptor) call -> \"Hi \" + call.proceed());\n            System.out.println(((Sign) factory.getProxy()).text());\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    },
+    {
+      "question": "How can a shop intercept a call to display Tea?",
+      "output": "Hi Tea",
+      "explanation": "The proxy calls the original method and adds a greeting to its result.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    interface Sign { String text(); }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            var factory = new org.springframework.aop.framework.ProxyFactory();\n            factory.setTarget((Sign) () -> \"Tea\");\n            factory.setInterfaces(Sign.class);\n            factory.addAdvice((org.aopalliance.intercept.MethodInterceptor) call -> \"Hi \" + call.proceed());\n            System.out.println(((Sign) factory.getProxy()).text());\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    }
+  ],
+  "JdbcTemplate": [
+    {
+      "question": "How can a school read Ana's amount through JdbcTemplate?",
+      "output": "70",
+      "explanation": "The question mark receives 70. The template converts the result to an integer.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\n//DEPS org.springframework:spring-jdbc:6.1.14\n//DEPS com.h2database:h2:2.2.224\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    \n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            var db = new org.springframework.jdbc.core.JdbcTemplate(new org.springframework.jdbc.datasource.DriverManagerDataSource(\"jdbc:h2:mem:demo\"));\n            System.out.println(db.queryForObject(\"SELECT ?\", Integer.class, 70));\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    },
+    {
+      "question": "How can a shop read Tea's amount through JdbcTemplate?",
+      "output": "30",
+      "explanation": "The question mark receives 30. The template converts the result to an integer.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\n//DEPS org.springframework:spring-jdbc:6.1.14\n//DEPS com.h2database:h2:2.2.224\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    \n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            var db = new org.springframework.jdbc.core.JdbcTemplate(new org.springframework.jdbc.datasource.DriverManagerDataSource(\"jdbc:h2:mem:demo\"));\n            System.out.println(db.queryForObject(\"SELECT ?\", Integer.class, 30));\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    }
+  ],
+  "Transaction boundaries": [
+    {
+      "question": "How can a school add two amounts inside a transaction?",
+      "output": "160",
+      "explanation": "The template opens a transaction for the calculation and completes it when the callback succeeds.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\n//DEPS org.springframework:spring-jdbc:6.1.14\n//DEPS com.h2database:h2:2.2.224\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    \n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            var ds = new org.springframework.jdbc.datasource.DriverManagerDataSource(\"jdbc:h2:mem:demo\");\n            var tx = new org.springframework.transaction.support.TransactionTemplate(new org.springframework.jdbc.datasource.DataSourceTransactionManager(ds));\n            var db = new org.springframework.jdbc.core.JdbcTemplate(ds);\n            Integer total = tx.execute(status -> db.queryForObject(\"SELECT 70 + 90\", Integer.class));\n            System.out.println(total);\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    },
+    {
+      "question": "How can a shop add two amounts inside a transaction?",
+      "output": "40",
+      "explanation": "The template opens a transaction for the calculation and completes it when the callback succeeds.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\n//DEPS org.springframework:spring-jdbc:6.1.14\n//DEPS com.h2database:h2:2.2.224\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    \n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            var ds = new org.springframework.jdbc.datasource.DriverManagerDataSource(\"jdbc:h2:mem:demo\");\n            var tx = new org.springframework.transaction.support.TransactionTemplate(new org.springframework.jdbc.datasource.DataSourceTransactionManager(ds));\n            var db = new org.springframework.jdbc.core.JdbcTemplate(ds);\n            Integer total = tx.execute(status -> db.queryForObject(\"SELECT 30 + 10\", Integer.class));\n            System.out.println(total);\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    }
+  ],
+  "Dispatcher and controllers": [
+    {
+      "question": "How can a school answer a page request for Class A?",
+      "output": "Class A",
+      "explanation": "The mock request reaches the controller through Spring MVC. It returns the group title.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\n//DEPS org.springframework:spring-webmvc:6.1.14\n//DEPS org.springframework:spring-test:6.1.14\n//DEPS jakarta.servlet:jakarta.servlet-api:6.0.0\n//DEPS org.hamcrest:hamcrest:2.2\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @RestController\n    static class Page { @GetMapping(\"/demo\") public String read() { return \"Class A\"; } }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            var mvc = org.springframework.test.web.servlet.setup.MockMvcBuilders\n                .standaloneSetup(new Page()).build();\n            var result = mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get(\"/demo\"))\n                .andReturn();\n            System.out.println(result.getResponse().getContentAsString());\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    },
+    {
+      "question": "How can a shop answer a page request for Drinks?",
+      "output": "Drinks",
+      "explanation": "The mock request reaches the controller through Spring MVC. It returns the group title.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\n//DEPS org.springframework:spring-webmvc:6.1.14\n//DEPS org.springframework:spring-test:6.1.14\n//DEPS jakarta.servlet:jakarta.servlet-api:6.0.0\n//DEPS org.hamcrest:hamcrest:2.2\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @RestController\n    static class Page { @GetMapping(\"/demo\") public String read() { return \"Drinks\"; } }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            var mvc = org.springframework.test.web.servlet.setup.MockMvcBuilders\n                .standaloneSetup(new Page()).build();\n            var result = mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get(\"/demo\"))\n                .andReturn();\n            System.out.println(result.getResponse().getContentAsString());\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    }
+  ],
+  "REST and conversion": [
+    {
+      "question": "How can a school return Ana as text from a REST route?",
+      "output": "Ana",
+      "explanation": "The controller returns the label as the HTTP response body.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\n//DEPS org.springframework:spring-webmvc:6.1.14\n//DEPS org.springframework:spring-test:6.1.14\n//DEPS jakarta.servlet:jakarta.servlet-api:6.0.0\n//DEPS org.hamcrest:hamcrest:2.2\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @RestController\n    static class Page { @GetMapping(\"/demo\") public String read() { return \"Ana\"; } }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            var mvc = org.springframework.test.web.servlet.setup.MockMvcBuilders\n                .standaloneSetup(new Page()).build();\n            var result = mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get(\"/demo\"))\n                .andReturn();\n            System.out.println(result.getResponse().getContentAsString());\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    },
+    {
+      "question": "How can a shop return Tea as text from a REST route?",
+      "output": "Tea",
+      "explanation": "The controller returns the label as the HTTP response body.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\n//DEPS org.springframework:spring-webmvc:6.1.14\n//DEPS org.springframework:spring-test:6.1.14\n//DEPS jakarta.servlet:jakarta.servlet-api:6.0.0\n//DEPS org.hamcrest:hamcrest:2.2\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @RestController\n    static class Page { @GetMapping(\"/demo\") public String read() { return \"Tea\"; } }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            var mvc = org.springframework.test.web.servlet.setup.MockMvcBuilders\n                .standaloneSetup(new Page()).build();\n            var result = mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get(\"/demo\"))\n                .andReturn();\n            System.out.println(result.getResponse().getContentAsString());\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    }
+  ],
+  "Validation": [
+    {
+      "question": "How can a school check that Ana is not blank?",
+      "output": "Accepted",
+      "explanation": "The text contains letters, so the check succeeds.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    \n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            org.springframework.util.Assert.hasText(\"Ana\", \"Label required\");\n            System.out.println(\"Accepted\");\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    },
+    {
+      "question": "How can a shop check that Tea is not blank?",
+      "output": "Accepted",
+      "explanation": "The text contains letters, so the check succeeds.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    \n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            org.springframework.util.Assert.hasText(\"Tea\", \"Label required\");\n            System.out.println(\"Accepted\");\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    }
+  ],
+  "Central error handling": [
+    {
+      "question": "How can a school translate a missing Ana record into a message?",
+      "output": "No Ana",
+      "explanation": "The error handler catches the failure and writes a helpful reply.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\n//DEPS org.springframework:spring-webmvc:6.1.14\n//DEPS org.springframework:spring-test:6.1.14\n//DEPS jakarta.servlet:jakarta.servlet-api:6.0.0\n//DEPS org.hamcrest:hamcrest:2.2\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @RestController\n    static class Page {\n        @GetMapping(\"/demo\") public String read() { throw new IllegalArgumentException(); }\n        @ExceptionHandler(IllegalArgumentException.class) public String missing() { return \"No Ana\"; }\n    }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            var mvc = org.springframework.test.web.servlet.setup.MockMvcBuilders\n                .standaloneSetup(new Page()).build();\n            var result = mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get(\"/demo\"))\n                .andReturn();\n            System.out.println(result.getResponse().getContentAsString());\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    },
+    {
+      "question": "How can a shop translate a missing Tea record into a message?",
+      "output": "No Tea",
+      "explanation": "The error handler catches the failure and writes a helpful reply.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\n//DEPS org.springframework:spring-webmvc:6.1.14\n//DEPS org.springframework:spring-test:6.1.14\n//DEPS jakarta.servlet:jakarta.servlet-api:6.0.0\n//DEPS org.hamcrest:hamcrest:2.2\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @RestController\n    static class Page {\n        @GetMapping(\"/demo\") public String read() { throw new IllegalArgumentException(); }\n        @ExceptionHandler(IllegalArgumentException.class) public String missing() { return \"No Tea\"; }\n    }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            var mvc = org.springframework.test.web.servlet.setup.MockMvcBuilders\n                .standaloneSetup(new Page()).build();\n            var result = mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get(\"/demo\"))\n                .andReturn();\n            System.out.println(result.getResponse().getContentAsString());\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    }
+  ],
+  "Testing slices of behavior": [
+    {
+      "question": "How can a school check its Ana bean in a test?",
+      "output": "Passed",
+      "explanation": "The real label matches the expected name. A different name would fail the check.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @Bean String label() { return \"Ana\"; }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            if (!ctx.getBean(\"label\").equals(\"Ana\")) throw new AssertionError();\n            System.out.println(\"Passed\");\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    },
+    {
+      "question": "How can a shop check its Tea bean in a test?",
+      "output": "Passed",
+      "explanation": "The real label matches the expected name. A different name would fail the check.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @Bean String label() { return \"Tea\"; }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            if (!ctx.getBean(\"label\").equals(\"Tea\")) throw new AssertionError();\n            System.out.println(\"Passed\");\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    }
+  ],
+  "Enrollment module": [
+    {
+      "question": "How can a school link Ana to Class A?",
+      "output": "Ana in Class A",
+      "explanation": "The bean joins a name and a group. The context returns the complete entry.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @Bean String entry() { return \"Ana in Class A\"; }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            System.out.println(ctx.getBean(\"entry\"));\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    },
+    {
+      "question": "How can a shop link Tea to Drinks?",
+      "output": "Tea in Drinks",
+      "explanation": "The bean joins a name and a group. The context returns the complete entry.",
+      "code": "//DEPS org.springframework:spring-context:6.1.14\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods=false)\npublic class Main {\n    @Bean String entry() { return \"Tea in Drinks\"; }\n\n    public static void main(String[] args) throws Exception {\n        try (var ctx = new AnnotationConfigApplicationContext()) {\n            ctx.register(Main.class);\n            ctx.refresh();\n            System.out.println(ctx.getBean(\"entry\"));\n        }\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java and run jbang Main.java with Java 17. JBang downloads the declared libraries on first use. Read the printed result."
+    }
+  ]
+}

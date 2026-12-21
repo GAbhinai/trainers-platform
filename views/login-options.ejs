@@ -1,0 +1,21 @@
+<% const choices=[
+  ['admin','Admin Login','shield','Manage accounts, courses and training inquiries.'],
+  ['trainer','Trainer Login','person','Update your portfolio, take courses and track your scores.'],
+  ['student','Student Login','book','Study courses, take skill tests and see your leaderboard rank.'],
+  ['author','Course Author Login','book','Create lessons, build skill tests and publish your courses.']
+] %>
+<section class="wrap login-hub">
+  <h1>Welcome back</h1>
+  <p>Choose your account type to sign in.</p>
+  <div class="login-cards">
+    <% for(const [key,name,icon,description] of choices){ %>
+      <a class="card role-card <%=key%>" href="/<%=key%>/login">
+        <span class="role-icon"><svg aria-hidden="true"><use href="#<%=icon%>"/></svg></span>
+        <h2><%=name%></h2>
+        <p><%=description%></p>
+        <span class="link">Sign in <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+    <% } %>
+  </div>
+  <div class="login-help">Need help? <a href="/contact">Contact the admin</a></div>
+</section>

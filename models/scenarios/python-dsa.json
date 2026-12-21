@@ -1,0 +1,650 @@
+{
+  "Inputs and outputs": [
+    {
+      "question": "How many marks reach 60 in 40, 60, 90?",
+      "code": "scores=[40,60,90]\nprint(sum(x>=60 for x in scores))",
+      "output": "2",
+      "explanation": "Write the scores 40, 60 and 90 on paper. Begin with count zero. Skip 40, count 60 because equality is allowed, then count 90. The final count is two. Keep the threshold separate from the scores.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "How many orders reach 60 in 20, 45, 70?",
+      "code": "scores=[20,45,70]\nprint(sum(x>=60 for x in scores))",
+      "output": "1",
+      "explanation": "Only 70 meets the limit. The counter increases once.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Time and space complexity": [
+    {
+      "question": "How many halvings take a pile of 16 coins down to zero, rounding down?",
+      "code": "n,steps=16,0\nwhile n:\n    steps+=1\n    n//=2\nprint(steps)",
+      "output": "5",
+      "explanation": "Start with 16. The values before each division are 16, 8, 4, 2 and 1. The next value is zero so the loop stops after five passes. Doubling the starting number adds just one pass.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "How many halvings empty a box of 7 pens?",
+      "code": "n,steps=7,0\nwhile n:\n    steps+=1\n    n//=2\nprint(steps)",
+      "output": "3",
+      "explanation": "The pile goes from 7 to 3 to 1 to 0. That takes three steps.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Nested loops and invariants": [
+    {
+      "question": "How many pairs can four students make?",
+      "code": "pairs=0\nfor i in range(4):\n    for j in range(i+1,4):\n        pairs+=1\nprint(pairs)",
+      "output": "6",
+      "explanation": "Label four students A through D. A pairs with B, C and D. B adds C and D. C adds D. D adds nothing. That is six pairs without counting AB again as BA.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "How many matches do three teams play if each pair meets once?",
+      "code": "pairs=0\nfor i in range(3):\n    for j in range(i+1,3):\n        pairs+=1\nprint(pairs)",
+      "output": "3",
+      "explanation": "Team A plays B and C. B plays C once more. Each pair appears only once.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Dynamic arrays": [
+    {
+      "question": "After inserting stop 6 between stops 4 and 8, what is last?",
+      "code": "a=[4,8]\na.insert(1,6)\nprint(a[2])",
+      "output": "8",
+      "explanation": "Start with 4 and 8. To insert 6 at index 1, move 8 to index 2 and put 6 in the gap. Read index 2 after the operation. Its value came from the old index 1.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "Insert page 6 between 4 and 9. What is the final page?",
+      "code": "a=[4,9]\na.insert(1,6)\nprint(a[2])",
+      "output": "9",
+      "explanation": "Insertion moves the old last item to index 2. Its value stays 9.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Linear search": [
+    {
+      "question": "Where does ticket 2 first appear in 7, 2, 2, counting from zero?",
+      "code": "hit=-1\nfor i,x in enumerate([7,2,2]):\n    if x==2:\n        hit=i\n        break\nprint(hit)",
+      "output": "1",
+      "explanation": "Look for 2 in 7, 2, 2. Index zero fails. Index one matches and the search ends immediately. If the target were 5, all three checks would fail and the initial missing marker would remain.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "Where is book 2 in 1, 4, 2?",
+      "code": "hit=-1\nfor i,x in enumerate([1,4,2]):\n    if x==2:\n        hit=i\n        break\nprint(hit)",
+      "output": "2",
+      "explanation": "Skip 1 and 4. Book 2 is the third item, at index 2.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Prefix sums": [
+    {
+      "question": "What did a shop sell on days two and three of 3, 5, 2, 8?",
+      "code": "p=[0]\nfor x in [3,5,2,8]:\n    p.append(p[-1]+x)\nprint(p[3]-p[1])",
+      "output": "7",
+      "explanation": "For 3, 5, 2 and 8, write totals at the five boundaries as 0, 3, 8, 10 and 18. To keep just 5 and 2, subtract the total before 5 from the total after 2. That gives 10 minus 3.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "What is the middle two days' attendance in 4, 3, 6, 2?",
+      "code": "p=[0]\nfor x in [4,3,6,2]:\n    p.append(p[-1]+x)\nprint(p[3]-p[1])",
+      "output": "9",
+      "explanation": "The first three total 13. Remove the first 4 to leave 9.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Two pointers": [
+    {
+      "question": "Can two prices from 1, 3, 4, 8 total 7?",
+      "code": "a=[1,3,4,8]\nl,r=0,3\nwhile l<r:\n    s=a[l]+a[r]\n    if s==7: break\n    if s<7: l+=1\n    else: r-=1\nprint(str(l<r).lower())",
+      "output": "true",
+      "explanation": "For target 7, try 1+8=9 and move the right index inward. Now 1+4=5 is too small, so move the left index. The remaining pair 3+4 works. Sorting makes each elimination safe.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "Can two weights from 1, 2, 4, 9 total 7?",
+      "code": "a=[1,2,4,9]\nl,r=0,3\nwhile l<r:\n    s=a[l]+a[r]\n    if s==7: break\n    if s<7: l+=1\n    else: r-=1\nprint(str(l<r).lower())",
+      "output": "false",
+      "explanation": "9 is too heavy. The two biggest remaining weights add to just 6.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Sliding window": [
+    {
+      "question": "What is the best two-day sales total in 3, 1, 6, 2?",
+      "code": "a=[3,1,6,2]\ntotal=best=sum(a[:2])\nfor i in range(2,len(a)):\n    total+=a[i]-a[i-2]\n    best=max(best,total)\nprint(best)",
+      "output": "8",
+      "explanation": "With width two the first sum is 3+1=4. Remove 3 and add 6 to get 7. Then remove 1 and add 2 to get 8. Keep the largest sum separately from the current one.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "Which two-day total is largest for 5, 4, 1, 2 visitors?",
+      "code": "a=[5,4,1,2]\ntotal=best=sum(a[:2])\nfor i in range(2,len(a)):\n    total+=a[i]-a[i-2]\n    best=max(best,total)\nprint(best)",
+      "output": "9",
+      "explanation": "The consecutive sums are 9, 5 and 3. Keep the largest.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Character frequencies and hashing": [
+    {
+      "question": "How many a letters are in banana?",
+      "code": "counts={}\nfor c in 'banana':\n    counts[c]=counts.get(c,0)+1\nprint(counts['a'])",
+      "output": "3",
+      "explanation": "Read banana from left to right. The first b starts at one. The three visits to a produce 1, 2 and 3. The two visits to n produce 1 and 2. The counts total six, matching the input length.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "How often does a occur in mango?",
+      "code": "counts={}\nfor c in 'mango':\n    counts[c]=counts.get(c,0)+1\nprint(counts['a'])",
+      "output": "1",
+      "explanation": "Only the second letter is a. Its count increases once.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Linked lists": [
+    {
+      "question": "Which stop follows 4 on the route 4 to 8?",
+      "code": "class Node:\n    def __init__(self,x,nxt=None):\n        self.x,self.next=x,nxt\nhead=Node(4,Node(8))\nprint(head.next.x)",
+      "output": "8",
+      "explanation": "Draw 4 pointing to 8 and 8 pointing to an empty marker. The head refers to 4. Following one next reference reaches 8. A second step reaches the marker, where traversal must stop.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "Which page follows 4 in a booklet linked to page 9?",
+      "code": "class Node:\n    def __init__(self,x,nxt=None):\n        self.x,self.next=x,nxt\nhead=Node(4,Node(9))\nprint(head.next.x)",
+      "output": "9",
+      "explanation": "The link from page 4 points directly to page 9.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Reversing links": [
+    {
+      "question": "Which car leads after reversing 1 then 2?",
+      "code": "class N:\n    def __init__(self,x,nxt=None):\n        self.x,self.next=x,nxt\ncur,prev=N(1,N(2)),None\nwhile cur:\n    rest=cur.next\n    cur.next=prev\n    prev,cur=cur,rest\nprint(prev.x)",
+      "output": "2",
+      "explanation": "For 1 followed by 2, save 2 first. Point 1 to the empty marker and remember 1. Now point 2 to 1. The remembered node 2 becomes the new head.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "Which wagon leads after reversing 1 then 7?",
+      "code": "class N:\n    def __init__(self,x,nxt=None):\n        self.x,self.next=x,nxt\ncur,prev=N(1,N(7)),None\nwhile cur:\n    rest=cur.next\n    cur.next=prev\n    prev,cur=cur,rest\nprint(prev.x)",
+      "output": "7",
+      "explanation": "The last wagon becomes the first after the links change direction.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Stacks": [
+    {
+      "question": "How many opening brackets remain unmatched in (())?",
+      "code": "s=[]\nfor c in '(())':\n    if c=='(': s.append(c)\n    elif not s: raise ValueError()\n    else: s.pop()\nprint(len(s))",
+      "output": "0",
+      "explanation": "For two opening parentheses followed by two closing ones, the stack sizes after each character are 1, 2, 1 and 0. A closing parenthesis at size zero signals an error immediately.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "How many open boxes remain if (( means open two and ) closes one?",
+      "code": "s=[]\nfor c in '(()':\n    if c=='(': s.append(c)\n    elif not s: raise ValueError()\n    else: s.pop()\nprint(len(s))",
+      "output": "1",
+      "explanation": "Push twice and remove one. One box remains open.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Queues and deques": [
+    {
+      "question": "Which customer is served first if 4 and then 7 arrive?",
+      "code": "from collections import deque\nq=deque([4,7])\nprint(q.popleft())",
+      "output": "4",
+      "explanation": "After 4 arrives and then 7, the front is 4 and the back is 7. Removing from the front returns 4. Removing from the back instead would return 7 and reverse the service policy.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "Which print job leaves first if 9 and then 7 arrive?",
+      "code": "from collections import deque\nq=deque([9,7])\nprint(q.popleft())",
+      "output": "9",
+      "explanation": "A queue removes the earliest arrival. Job 9 arrived before job 7.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Monotonic stacks": [
+    {
+      "question": "For temperatures 3, 1, 4, what is each next warmer reading? Use -1 if none.",
+      "code": "a=[3,1,4]\ns,out=[],[-1]*len(a)\nfor i,x in enumerate(a):\n    while s and a[s[-1]]<x: out[s.pop()]=x\n    s.append(i)\nprint(out)",
+      "output": "[4, 4, -1]",
+      "explanation": "Push the position of 3, then the position of 1. When 4 arrives, it resolves 1 first and then 3. Both answers become 4. Nothing larger follows 4 so its answer remains missing.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "For prices 1, 2, 3, what is each next higher price?",
+      "code": "a=[1,2,3]\ns,out=[],[-1]*len(a)\nfor i,x in enumerate(a):\n    while s and a[s[-1]]<x: out[s.pop()]=x\n    s.append(i)\nprint(out)",
+      "output": "[2, 3, -1]",
+      "explanation": "2 follows 1 and 3 follows 2. Nothing follows 3.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Binary search and lower bounds": [
+    {
+      "question": "At which zero-based index do scores reach 3 in 1, 3, 3, 8?",
+      "code": "a=[1,3,3,8]\nlo,hi=0,len(a)\nwhile lo<hi:\n    m=(lo+hi)//2\n    if a[m]<3: lo=m+1\n    else: hi=m\nprint(lo)",
+      "output": "1",
+      "explanation": "For 1, 3, 3, 8 and target 3, the first midpoint is index 2. Keep searching to its left because an earlier 3 may exist. Index 1 matches and index 0 is too small. The boundary is 1.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "Where do prices first reach 3 in 1, 2, 4, 8?",
+      "code": "a=[1,2,4,8]\nlo,hi=0,len(a)\nwhile lo<hi:\n    m=(lo+hi)//2\n    if a[m]<3: lo=m+1\n    else: hi=m\nprint(lo)",
+      "output": "2",
+      "explanation": "The first qualifying price is 4 at index 2.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Insertion sort": [
+    {
+      "question": "Sort the bib numbers 4, 1, 3 from smallest to largest.",
+      "code": "a=[4,1,3]\nfor i in range(1,len(a)):\n    key,j=a[i],i\n    while j and a[j-1]>key:\n        a[j]=a[j-1]\n        j-=1\n    a[j]=key\nprint(a)",
+      "output": "[1, 3, 4]",
+      "explanation": "For 4, 1, 3 the first item is already sorted. Hold 1 aside, shift 4 and insert 1. Next hold 3, shift 4 once and place 3 after 1. The final order is 1, 3, 4.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "Sort shelf labels 6, 2, 5.",
+      "code": "a=[6,2,5]\nfor i in range(1,len(a)):\n    key,j=a[i],i\n    while j and a[j-1]>key:\n        a[j]=a[j-1]\n        j-=1\n    a[j]=key\nprint(a)",
+      "output": "[2, 5, 6]",
+      "explanation": "Slide 2 before 6, then insert 5 between them.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Recursion and call frames": [
+    {
+      "question": "How many stars are in rows of 1 through 4 stars?",
+      "code": "def total(n):\n    return 0 if n==0 else n+total(n-1)\nprint(total(4))",
+      "output": "10",
+      "explanation": "To sum through four, write 4 plus the answer for three. Continue until zero. The innermost call returns zero, then the waiting additions produce 1, 3, 6 and 10.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "How many seats are in rows of 1 through 3 seats?",
+      "code": "def total(n):\n    return 0 if n==0 else n+total(n-1)\nprint(total(3))",
+      "output": "6",
+      "explanation": "The calls add 3, 2 and 1 before stopping at zero.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Merge sort": [
+    {
+      "question": "Sort scores 5, 1, 4, 2 by merging smaller lists.",
+      "code": "def sort(a):\n    if len(a)<2: return a\n    m=len(a)//2\n    l,r=sort(a[:m]),sort(a[m:])\n    i=j=0\n    for k in range(len(a)):\n        if j==len(r) or (i<len(l) and l[i]<=r[j]):\n            a[k]=l[i]\n            i+=1\n        else:\n            a[k]=r[j]\n            j+=1\n    return a\nprint(sort([5,1,4,2]))",
+      "output": "[1, 2, 4, 5]",
+      "explanation": "Split 5,1,4,2 into 5,1 and 4,2. Sort each pair to obtain 1,5 and 2,4. Pick 1, then 2, then 4. The only remaining value is 5. No earlier choice needs revisiting.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "Sort prices 7, 2, 6, 3.",
+      "code": "def sort(a):\n    if len(a)<2: return a\n    m=len(a)//2\n    l,r=sort(a[:m]),sort(a[m:])\n    i=j=0\n    for k in range(len(a)):\n        if j==len(r) or (i<len(l) and l[i]<=r[j]):\n            a[k]=l[i]\n            i+=1\n        else:\n            a[k]=r[j]\n            j+=1\n    return a\nprint(sort([7,2,6,3]))",
+      "output": "[2, 3, 6, 7]",
+      "explanation": "Sort each half into 2, 7 and 3, 6. Repeatedly take the smaller front item.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Quicksort and partitioning": [
+    {
+      "question": "Partition boxes 5, 1, 4, 3 around the last weight.",
+      "code": "a=[5,1,4,3]\ni=0\nfor j in range(3):\n    if a[j]<a[3]:\n        a[i],a[j]=a[j],a[i]\n        i+=1\na[i],a[3]=a[3],a[i]\nprint(a)",
+      "output": "[1, 3, 4, 5]",
+      "explanation": "Choose 3 from 5,1,4,3. Only 1 belongs before the pivot. Swap it to the front, then place 3 immediately after it. Here the right side happens to be ordered already. Try a different input to see why recursion matters.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "Partition prices 8, 2, 5, 4 around 4.",
+      "code": "a=[8,2,5,4]\ni=0\nfor j in range(3):\n    if a[j]<a[3]:\n        a[i],a[j]=a[j],a[i]\n        i+=1\na[i],a[3]=a[3],a[i]\nprint(a)",
+      "output": "[2, 4, 5, 8]",
+      "explanation": "Only 2 is below 4. Move 2 first and put 4 right behind it.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Counting sort": [
+    {
+      "question": "Sort star ratings 3, 1, 3, 0.",
+      "code": "freq=[0]*4\nfor x in [3,1,3,0]: freq[x]+=1\nprint([x for x,n in enumerate(freq) for _ in range(n)])",
+      "output": "[0, 1, 3, 3]",
+      "explanation": "Read 3,1,3,0 and write counts for keys 0 through 3. They are 1,1,0,2. Emit zero once, one once, skip two and emit three twice. The number of output values must equal the original length.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "Sort quiz scores 2, 0, 2, 1.",
+      "code": "freq=[0]*4\nfor x in [2,0,2,1]: freq[x]+=1\nprint([x for x,n in enumerate(freq) for _ in range(n)])",
+      "output": "[0, 1, 2, 2]",
+      "explanation": "Count one zero, one one and two twos. Print them in order.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Binary trees and traversals": [
+    {
+      "question": "Read the shelf tree left, root, right for root 2 and children 1 and 3.",
+      "code": "def visit(t):\n    if t is None: return\n    x,l,r=t\n    visit(l)\n    print(x,end='')\n    visit(r)\nvisit((2,(1,None,None),(3,None,None)))",
+      "output": "123",
+      "explanation": "Draw root 2 with left child 1 and right child 3. An inorder walk completes the left subtree, prints 2 and completes the right subtree. The result 123 is sorted here because this tree also satisfies the search ordering rule.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "Read the same shelf with right child 4 instead.",
+      "code": "def visit(t):\n    if t is None: return\n    x,l,r=t\n    visit(l)\n    print(x,end='')\n    visit(r)\nvisit((2,(1,None,None),(4,None,None)))",
+      "output": "124",
+      "explanation": "Visit 1, then 2, then 4. Printing without spaces gives 124.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Binary search trees": [
+    {
+      "question": "Can the search tree find locker 3 under node 2?",
+      "code": "tree={5:(2,8),2:(1,3)}\nx=5\nwhile x!=3 and x in tree:\n    x=tree[x][0 if 3<x else 1]\nprint(str(x==3).lower())",
+      "output": "true",
+      "explanation": "To find 3, begin at 5 and move left because 3 is smaller. At 2 move right because 3 is larger. The next node matches. The branch containing 8 is never visited.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "Can the tree find key 3 if node 2 has children 1 and 4?",
+      "code": "tree={5:(2,8),2:(1,4)}\nx=5\nwhile x!=3 and x in tree:\n    x=tree[x][0 if 3<x else 1]\nprint(str(x==3).lower())",
+      "output": "false",
+      "explanation": "Go left from 5, then right from 2. The leaf is 4, so 3 is missing.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Heaps and top k": [
+    {
+      "question": "Which score is second largest in 8, 1, 5, 9?",
+      "code": "import heapq\nh=[]\nfor x in [8,1,5,9]:\n    heapq.heappush(h,x)\n    if len(h)>2: heapq.heappop(h)\nprint(h[0])",
+      "output": "8",
+      "explanation": "Keep two values. Start with 8 and 1. Add 5 and discard 1. Add 9 and discard 5. The remaining winners are 8 and 9. Their smaller member is the second largest overall.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "Which bid is second largest in 3, 1, 5, 9?",
+      "code": "import heapq\nh=[]\nfor x in [3,1,5,9]:\n    heapq.heappush(h,x)\n    if len(h)>2: heapq.heappop(h)\nprint(h[0])",
+      "output": "5",
+      "explanation": "The two highest bids are 9 and 5. The smaller of these is 5.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Tries and prefixes": [
+    {
+      "question": "A dictionary stores cat. Is ca a complete entry?",
+      "code": "root={}\np=root\nfor c in 'cat': p=p.setdefault(c,{})\np[None]=True\nprint(str(None in root['c']['a']).lower())",
+      "output": "false",
+      "explanation": "Insert cat by following c, then a, then t. Mark only the last node. Looking for ca reaches a real node, but its flag is false. It is a valid prefix and still missing as a complete word.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "A contact list stores ca. Is ca a complete entry?",
+      "code": "root={}\np=root\nfor c in 'ca': p=p.setdefault(c,{})\np[None]=True\nprint(str(None in root['c']['a']).lower())",
+      "output": "true",
+      "explanation": "The end marker now sits on the letter a, so ca is a complete entry.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Adjacency lists and breadth-first search": [
+    {
+      "question": "How many hops from station 0 to each station if 0 leads to 1 and 2, and both lead to 3?",
+      "code": "from collections import deque\ng=[[1,2],[3],[3],[]]\nd=[0,-1,-1,-1]\nq=deque([0])\nwhile q:\n    u=q.popleft()\n    for v in g[u]:\n        if d[v]<0:\n            d[v]=d[u]+1\n            q.append(v)\nprint(d)",
+      "output": "[0, 1, 1, 2]",
+      "explanation": "Start at vertex 0 with distance zero. Discover 1 and 2 at distance one. Processing 1 discovers 3 at distance two. When 2 also reaches 3, its distance is already recorded. The first discovery used the fewest edges.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "How far is each room if 0 leads only to 1, and 1 and 2 lead to 3?",
+      "code": "from collections import deque\ng=[[1],[3],[3],[]]\nd=[0,-1,-1,-1]\nq=deque([0])\nwhile q:\n    u=q.popleft()\n    for v in g[u]:\n        if d[v]<0:\n            d[v]=d[u]+1\n            q.append(v)\nprint(d)",
+      "output": "[0, 1, -1, 2]",
+      "explanation": "Room 1 takes one hop and room 3 takes two. Room 2 cannot be reached from 0.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Depth-first search and components": [
+    {
+      "question": "How many groups are there with pairs 0–1, 2–3 and a lone 4?",
+      "code": "g=[[1],[0],[3],[2],[]]\nseen=set()\ncount=0\nfor i in range(len(g)):\n    if i in seen: continue\n    count+=1\n    seen.add(i)\n    s=[i]\n    while s:\n        for v in g[s.pop()]:\n            if v not in seen:\n                seen.add(v)\n                s.append(v)\nprint(count)",
+      "output": "3",
+      "explanation": "Starting at 0 marks 0 and 1. Skip the already visited 1. Starting at 2 marks 2 and 3. Vertex 4 has no neighbors but still counts as a component of its own. The total is three.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "How many groups if 4 also joins 3?",
+      "code": "g=[[1],[0],[3],[2,4],[3]]\nseen=set()\ncount=0\nfor i in range(len(g)):\n    if i in seen: continue\n    count+=1\n    seen.add(i)\n    s=[i]\n    while s:\n        for v in g[s.pop()]:\n            if v not in seen:\n                seen.add(v)\n                s.append(v)\nprint(count)",
+      "output": "2",
+      "explanation": "The two groups are 0 with 1 and 2 with 3 and 4.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Topological ordering": [
+    {
+      "question": "Which task order works when 0 and 1 precede 2, then 2 precedes 3?",
+      "code": "from collections import deque\ng=[[2],[2],[3],[]]\ndeg=[0]*4\nfor row in g:\n    for v in row: deg[v]+=1\nq=deque(i for i in range(4) if deg[i]==0)\norder=[]\nwhile q:\n    u=q.popleft()\n    order.append(u)\n    for v in g[u]:\n        deg[v]-=1\n        if deg[v]==0: q.append(v)\nprint(order)",
+      "output": "[0, 1, 2, 3]",
+      "explanation": "Tasks 0 and 1 are immediately available. Task 2 waits for both. Completing only 0 leaves one requirement outstanding. Completing 1 unlocks 2, and completing 2 unlocks 3. Either starting order is valid.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "What order works if task 0 must wait for 1, then 2 waits for 0, then 3 waits for 2?",
+      "code": "from collections import deque\ng=[[2],[0],[3],[]]\ndeg=[0]*4\nfor row in g:\n    for v in row: deg[v]+=1\nq=deque(i for i in range(4) if deg[i]==0)\norder=[]\nwhile q:\n    u=q.popleft()\n    order.append(u)\n    for v in g[u]:\n        deg[v]-=1\n        if deg[v]==0: q.append(v)\nprint(order)",
+      "output": "[1, 0, 2, 3]",
+      "explanation": "Only task 1 starts free. It unlocks 0, then 2 and finally 3.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Dijkstra shortest paths": [
+    {
+      "question": "Which fare is cheaper to stop 1, direct at 7 or via stop 2 at 2 plus 1?",
+      "code": "import heapq\ng=[[(1,7),(2,2)],[],[(1,1)]]\nd=[0,float('inf'),float('inf')]\nq=[(0,0)]\nwhile q:\n    cost,u=heapq.heappop(q)\n    if cost!=d[u]: continue\n    for v,w in g[u]:\n        if cost+w<d[v]:\n            d[v]=cost+w\n            heapq.heappush(q,(d[v],v))\nprint(d[1])",
+      "output": "3",
+      "explanation": "From 0 the direct route to 1 costs 7. Reaching 2 costs 2 and continuing to 1 costs 1 more. Update the best known cost to 3. The older entry with cost 7 can now be ignored.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "What is the cheapest trip when the direct ticket costs 2 and the transfer costs 3?",
+      "code": "import heapq\ng=[[(1,2),(2,2)],[],[(1,1)]]\nd=[0,float('inf'),float('inf')]\nq=[(0,0)]\nwhile q:\n    cost,u=heapq.heappop(q)\n    if cost!=d[u]: continue\n    for v,w in g[u]:\n        if cost+w<d[v]:\n            d[v]=cost+w\n            heapq.heappush(q,(d[v],v))\nprint(d[1])",
+      "output": "2",
+      "explanation": "Taking the direct link costs 2. The detour would cost 3.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Disjoint sets and minimum spanning trees": [
+    {
+      "question": "What is the minimum cable cost for three houses with links costing 1, 2 and 4?",
+      "code": "p=[0,1,2]\ndef root(i):\n    if i!=p[i]: p[i]=root(p[i])\n    return p[i]\ntotal=0\nfor cost,u,v in [(1,0,1),(2,1,2),(4,0,2)]:\n    a,b=root(u),root(v)\n    if a!=b:\n        p[b]=a\n        total+=cost\nprint(total)",
+      "output": "3",
+      "explanation": "Join 0 and 1 for cost 1. Then join 1 and 2 for cost 2. All three now share a component. The edge from 0 to 2 would form a cycle, so skip it. Total cost is 3.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "What is the minimum road cost when the links cost 1, 3 and 4?",
+      "code": "p=[0,1,2]\ndef root(i):\n    if i!=p[i]: p[i]=root(p[i])\n    return p[i]\ntotal=0\nfor cost,u,v in [(1,0,1),(3,1,2),(4,0,2)]:\n    a,b=root(u),root(v)\n    if a!=b:\n        p[b]=a\n        total+=cost\nprint(total)",
+      "output": "4",
+      "explanation": "Join 0 to 1 for 1 and 1 to 2 for 3. Skip the redundant road.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Greedy interval scheduling": [
+    {
+      "question": "How many meetings fit in slots 0–5, 1–2, 2–4 and 4–6?",
+      "code": "a=[(0,5),(1,2),(2,4),(4,6)]\nend,n=-1,0\nfor start,finish in sorted(a,key=lambda x:x[1]):\n    if start>=end: end,n=finish,n+1\nprint(n)",
+      "output": "3",
+      "explanation": "Choose the session ending at 2. The next can start at 2 and finish at 4, followed by the session from 4 to 6. Choosing the session from 0 to 5 first would block those shorter sessions.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "How many classes fit if the last slot becomes 3–6?",
+      "code": "a=[(0,5),(1,2),(2,4),(3,6)]\nend,n=-1,0\nfor start,finish in sorted(a,key=lambda x:x[1]):\n    if start>=end: end,n=finish,n+1\nprint(n)",
+      "output": "2",
+      "explanation": "Take 1–2 and 2–4. The class starting at 3 overlaps the second.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Backtracking and subsets": [
+    {
+      "question": "How many subsets of coins 1, 2, 3 make 3?",
+      "code": "a=[1,2,3]\ndef count(i,s):\n    if i==len(a): return int(s==3)\n    return count(i+1,s)+count(i+1,s+a[i])\nprint(count(0,0))",
+      "output": "2",
+      "explanation": "For values 1,2,3 and target 3, include 1 and 2 but skip 3 for one solution. Skipping the first two and taking 3 gives another. Count only after considering every position.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "How many selections of weights 1, 2, 4 make 3?",
+      "code": "a=[1,2,4]\ndef count(i,s):\n    if i==len(a): return int(s==3)\n    return count(i+1,s)+count(i+1,s+a[i])\nprint(count(0,0))",
+      "output": "1",
+      "explanation": "Only 1 plus 2 works. The item weighing 4 is too heavy.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Memoization and dynamic programming": [
+    {
+      "question": "How many ways can you climb five steps taking one or two at a time?",
+      "code": "from functools import cache\n@cache\ndef ways(n):\n    if n<2: return 1\n    return ways(n-1)+ways(n-2)\nprint(ways(5))",
+      "output": "8",
+      "explanation": "There is one way to stay at step zero and one way to reach step one. Add the previous two counts for each new step. The sequence 1,1,2,3,5,8 reaches eight ways at step five.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "How many ways can a robot move three squares using jumps of one or two?",
+      "code": "from functools import cache\n@cache\ndef ways(n):\n    if n<2: return 1\n    return ways(n-1)+ways(n-2)\nprint(ways(3))",
+      "output": "3",
+      "explanation": "The possibilities are three singles, one then two, or two then one.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Zero-one knapsack": [
+    {
+      "question": "With capacity 5, which value is best for weight and value pairs (2,3), (3,4), (4,5)?",
+      "code": "dp=[0]*6\nfor w,v in [(2,3),(3,4),(4,5)]:\n    for c in range(5,w-1,-1):\n        dp[c]=max(dp[c],dp[c-w]+v)\nprint(dp[5])",
+      "output": "7",
+      "explanation": "Capacity five can hold weight four worth five points. But weights two and three fit together and earn three plus four points. Comparing these choices gives seven, even though neither item alone has the highest value.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "If the last parcel is worth 9, which value is best?",
+      "code": "dp=[0]*6\nfor w,v in [(2,3),(3,4),(4,9)]:\n    for c in range(5,w-1,-1):\n        dp[c]=max(dp[c],dp[c-w]+v)\nprint(dp[5])",
+      "output": "9",
+      "explanation": "Taking the last parcel alone earns 9. The other two together earn 7.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Longest common subsequence": [
+    {
+      "question": "How many letters can codes abcde and ace keep in the same order?",
+      "code": "a,b='abcde','ace'\ndp=[[0]*(len(b)+1) for _ in range(len(a)+1)]\nfor i,x in enumerate(a,1):\n    for j,y in enumerate(b,1):\n        dp[i][j]=1+dp[i-1][j-1] if x==y else max(dp[i-1][j],dp[i][j-1])\nprint(dp[-1][-1])",
+      "output": "3",
+      "explanation": "Compare abcde with ace. Match a, skip b, match c, skip d and match e. The result has length three. Because the shorter input has only three characters, no longer result is possible.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "How many letters can abcde and axe keep in order?",
+      "code": "a,b='abcde','axe'\ndp=[[0]*(len(b)+1) for _ in range(len(a)+1)]\nfor i,x in enumerate(a,1):\n    for j,y in enumerate(b,1):\n        dp[i][j]=1+dp[i-1][j-1] if x==y else max(dp[i-1][j],dp[i][j-1])\nprint(dp[-1][-1])",
+      "output": "2",
+      "explanation": "Keep a and e. The first code has no x.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Fenwick trees": [
+    {
+      "question": "Seven visitors entered on day 3. What is the total through day 5 if all other days are empty?",
+      "code": "bit=[0]*6\ni=3\nwhile i<len(bit):\n    bit[i]+=7\n    i+=i & -i\ni,total=5,0\nwhile i>0:\n    total+=bit[i]\n    i-=i & -i\nprint(total)",
+      "output": "7",
+      "explanation": "Position 3 covers itself. Adding seven there also changes position 4, which summarizes positions 1 through 4. To read through 5, combine slot 5 and slot 4. The update is counted exactly once.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "Four books arrived on day 3 and none on the other days. How many by day 5?",
+      "code": "bit=[0]*6\ni=3\nwhile i<len(bit):\n    bit[i]+=4\n    i+=i & -i\ni,total=5,0\nwhile i>0:\n    total+=bit[i]\n    i-=i & -i\nprint(total)",
+      "output": "4",
+      "explanation": "The update puts four in the block covering day 3. The sum through day 5 includes that block once.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ],
+  "Course route planner": [
+    {
+      "question": "A 2 day course is followed by a three-day project. How many days in all?",
+      "code": "course = 2\nproject = 3\nprint(course + project)",
+      "output": "5",
+      "explanation": "The project waits until the course ends. Add 2 and 3 to get 5 days.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    },
+    {
+      "question": "A 4 day course is followed by a three-day project. How many days in all?",
+      "code": "course = 4\nproject = 3\nprint(course + project)",
+      "output": "7",
+      "explanation": "The project waits until the course ends. Add 4 and 3 to get 7 days.",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later."
+    }
+  ]
+}

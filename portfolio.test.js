@@ -1,0 +1,803 @@
+process.env.DATABASE = ":memory:";
+process.env.NODE_ENV = "test";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const app = require("./server");
+const db = require("./models/db");
+const { hash } = require("./models/password");
+const password = "LocalTest-123456";
+const profile = {
+  name: "Test Trainer",
+  title: "Engineer",
+  city: "Pune",
+  experience: "6",
+  skills: "SQL",
+  bio: "Developer",
+  photo: "",
+  email: "tester@example.com",
+  password,
+};
+
+test("Portfolio workflows", async (t) => {
+  const server = app.listen(0, "127.0.0.1");
+  t.after(() => server.close());
+  await require("node:events").once(server, "listening");
+  const origin = "http://127.0.0.1:" + server.address().port;
+  function client() {
+    let cookie = "",
+      csrf = "";
+    return async (path, status = 200, data) => {
+      const r = await fetch(origin + path, {
+        headers: { cookie },
+        redirect: "manual",
+        ...(data
+          ? {
+              method: "POST",
+              body: data instanceof FormData ? data : new URLSearchParams(
+                Object.entries({ csrf, ...data }).flatMap(([key, value]) =>
+                  [value].flat().map((item) => [key, item]),
+                ),
+              ),
+            }
+          : {}),
+      });
+      cookie = r.headers.get("set-cookie")?.split(";")[0] || cookie;
+      const html = await r.text();
+      csrf = html.match(/name="csrf" value="([^"]+)"/)?.[1] || csrf;
+      assert.equal(r.status, status, path + " " + html.slice(0, 80));
+      return html;
+    };
+  }
+  const admin = client(),
+    trainer = client(),
+    guest = client();
+  const email = "admin@example.com";
+  db.save("accounts", { email, hash: await hash(password), role: "admin" });
+  await t.test(
+    "Public contact channels and separate role sign-ins",
+    async () => {
+      const page = await guest("/contact");
+      assert.match(page, /href="https:\/\/wa.me\/916309699353"/);
+      assert.match(page, /mailto:abhinaigonuguntla@gmail\.com/);
+      assert.match(await guest("/trainer/login"), /Trainer email/);
+      await guest("/trainer/login", 401, { email, password });
+      await guest("/manage", 302);
+    },
+  );
+  await t.test("Login, CSRF and protected routes", async () => {
+    await guest("/manage", 302);
+    const choices = await guest("/login");
+    assert.doesNotMatch(choices, /type="password"/);
+    for (const role of ["trainer", "author", "admin", "student"]) {
+      const url = "/" + role + "/login";
+      assert.ok(choices.includes('href="' + url + '"'));
+      const page = await admin(url);
+      assert.ok(page.includes('action="' + url + '"'));
+      assert.match(page, /All login options/);
+    }
+    assert.match(await guest("/"), /href="\/login">Login<\/a>/);
+    const appearance = await guest("/courses");
+    assert.match(appearance, /id="appearance-toggle"/);
+    for (const mode of ["light", "dark", "system"]) {
+      assert.ok(appearance.includes('data-mode="' + mode + '"'));
+    }
+    await admin("/admin/login", 403, { csrf: "", email, password });
+    await admin("/admin/login", 401, { email, password: "incorrect password" });
+    await admin("/login", 303, { email, password });
+    await admin("/manage");
+  });
+  await t.test("Account creation and ownership", async () => {
+    assert.match(await admin("/manage/new"), /type="file"/);
+    const jpeg = await require("sharp")("public/0.webp").jpeg().toBuffer();
+    const upload = "data:image/jpeg;base64," + jpeg.toString("base64");
+    await admin("/manage/new", 422, {
+      ...profile,
+      upload: "data:image/jpeg;base64,YWJj",
+    });
+    await admin("/manage/new", 303, { ...profile, upload });
+    assert.match(await guest("/trainers/2"), /\/trainers\/2\/photo/);
+    assert.match(await guest("/trainers/2/photo"), /^RIFF/);
+    await guest("/admin/login", 401, { email: profile.email, password });
+    await admin("/manage/new", 422, profile);
+    await admin("/manage/new", 303, { ...profile, email: "other@example.com" });
+    await trainer("/trainer/login");
+    await trainer("/login", 303, { email: profile.email, password });
+    await trainer("/manage/2");
+    await trainer("/manage/3/edit", 403);
+    await trainer("/manage/new", 403);
+    await trainer("/manage/2/status", 403, {});
+    await trainer("/manage/2/edit", 303, {
+      ...profile,
+      password: "",
+      name: "Updated",
+    });
+    assert.match(await guest("/trainers?q=Updated"), /Updated/);
+    assert.match(await guest("/trainers/2/photo"), /^RIFF/);
+    const replacement = await require("sharp")("public/1.webp")
+      .jpeg()
+      .toBuffer();
+    const before = await guest("/trainers/2/photo");
+    await trainer("/manage/2/edit", 303, {
+      ...profile,
+      password: "",
+      name: "Updated",
+      upload: "data:image/jpeg;base64," + replacement.toString("base64"),
+    });
+    assert.notEqual(await guest("/trainers/2/photo"), before);
+    await trainer("/manage/2/edit", 303, {
+      ...profile,
+      password: "",
+      name: "Updated",
+      removePhoto: "yes",
+    });
+    await guest("/trainers/2/photo", 404);
+    const links = {
+      portfolio: "https://example.com/work",
+      linkedin: "https://www.linkedin.com/in/sample",
+      instagram: "https://instagram.com/sample",
+    };
+    const edit = { ...profile, name: "Updated", password: "" };
+    assert.match(
+      await admin("/manage/new"),
+      /Portfolio URL[\s\S]*LinkedIn URL[\s\S]*Instagram URL/,
+    );
+    await trainer("/manage/2/edit", 422, {
+      ...edit,
+      linkedin: "https://linkedin.com.example.com/test",
+    });
+    await trainer("/manage/2/edit", 422, {
+      ...edit,
+      instagram: "http://instagram.com/test",
+    });
+    await trainer("/manage/2/edit", 303, { ...edit, ...links });
+    const page = await guest("/trainers/2");
+    for (const link of Object.values(links))
+      assert.ok(page.includes('href="' + link + '"'));
+    await trainer("/manage/2/edit", 303, {
+      ...edit,
+      linkedin: "",
+      portfolio: "",
+      instagram: "",
+    });
+    assert.doesNotMatch(await guest("/trainers/2"), /profile-links/);
+  });
+  await t.test(
+    "Course library, practice tests and saved progress",
+    async () => {
+      const courses = require("./models/catalog");
+      const listing = await guest("/courses");
+      const tracks = courses.filter((c) => c.mark);
+      assert.equal(tracks.length, 18);
+      assert.equal(new Set(tracks.map((c) => c.slug)).size, 18);
+      for (const slug of ["java-dsa", "python-dsa"]) {
+        const dsa = tracks.find((c) => c.slug === slug);
+        assert.ok(dsa.lessons.length >= 35);
+        assert.match(await guest("/courses/" + slug), /Expected output/);
+      }
+      for (const course of tracks) {
+        assert.ok(course.lessons.length >= 16);
+        assert.equal(course.lessons.at(-1).stage, "Final project");
+        assert.equal(course.questions.length, 5);
+        for (const l of course.lessons)
+          assert.ok(l.stage && l.body && l.example && l.practice && l.answer);
+      }
+      assert.match(
+        await guest("/courses?q=springboot"),
+        /href="\/courses\/spring-boot"/,
+      );
+      assert.match(
+        await guest("/courses?q=closures&topic=Frontend"),
+        /javascript\?lesson=/,
+      );
+      assert.doesNotMatch(
+        await guest("/courses?topic=Databases"),
+        /href="\/courses\/java"/,
+      );
+      for (const course of courses) {
+        const base = "/courses/" + course.slug;
+        assert.ok(listing.includes(course.title));
+        for (const [i, lesson] of course.lessons.entries()) {
+          assert.ok(
+            (await guest(base + "?lesson=" + (i + 1))).includes(lesson.title),
+          );
+        }
+        const quiz = await guest(base + "/test");
+        const answers = {};
+        course.questions.forEach((q, i) => {
+          assert.ok(q.options[q.correct]);
+          assert.ok(!quiz.includes(q.why));
+          answers["q" + i] = q.correct;
+        });
+        assert.match(
+          await guest(base + "/test", 200, answers),
+          /100% · 5 of 5 correct/,
+        );
+        assert.match(
+          await guest(base + "/test", 422, { ...answers, q0: "9" }),
+          /Select one answer/,
+        );
+      }
+      assert.equal(db.one("SELECT COUNT(*) n FROM skill_attempts").n, 0);
+      await guest("/courses/unknown", 404);
+      const url = "/courses/python";
+      await trainer(url + "?lesson=0", 404);
+      await admin(url + "/complete", 403, { lesson: 1 });
+      await trainer(url + "/complete", 422, { lesson: 10 });
+      for (const lesson of [1, 1, 2, 3])
+        await trainer(url + "/complete", 303, { lesson });
+      assert.match(await trainer(url), /3 of 3 lessons complete/);
+      await trainer(url + "/test", 403, { csrf: "bad" });
+      const answers = { q0: 2, q1: 0, q2: 2, q3: 1, q4: 0 };
+      await trainer(url + "/test", 303, { ...answers, q0: 0, q1: 1 });
+      assert.match(await trainer(url + "/results/1"), /60% · 3 of 5 correct/);
+      await trainer(url + "/test", 303, { ...answers, q0: 0 });
+      assert.match(await trainer(url + "/results/2"), /Passed/);
+      await trainer("/courses/sql/results/2", 404);
+      assert.match(await admin("/manage/2"), /Best score 80% · 2 attempts/);
+      assert.doesNotMatch(await guest("/trainers/2"), /Best score/);
+      await admin(url + "/results/1", 404);
+      const other = client();
+      await other("/trainer/login");
+      await other("/trainer/login", 303, {
+        email: "other@example.com",
+        password,
+      });
+      assert.match(await other(url), /0 of 3 lessons complete/);
+      await other(url + "/results/1", 404);
+      await trainer("/logout", 303, {});
+      await trainer("/trainer/login");
+      await trainer("/trainer/login", 303, { email: profile.email, password });
+      assert.match(await trainer(url), /Recent scores/);
+      assert.match(await trainer(url), /3 of 3 lessons complete/);
+    },
+  );
+  await t.test(
+    "Admin publication reaches current and future trainers without enrollment",
+    async () => {
+      const form = "/manage/library/new";
+      const course = {
+        title: "Spreadsheets",
+        category: "Business",
+        minutes: "25",
+        summary: "Learn budgeting",
+        topic: ["Basics", "Reports"],
+        content: ["Enter a value.", "Report totals."],
+        example: ["", "SUM"],
+        prompt: "Which adds values?",
+        optionA: "SUM",
+        optionB: "MIN",
+        optionC: "MAX",
+        correct: "0",
+        why: "SUM adds its inputs.",
+      };
+      await trainer(form, 403);
+      await trainer(form, 403, course);
+      assert.match(await admin(form), /Publish course/);
+      await admin(form, 422, { ...course, correct: "7" });
+      await admin(form, 422, { ...course, content: ["", "Reports"] });
+      await admin(form, 303, course);
+      await admin(form, 422, course);
+      assert.match(await admin("/manage/library"), /Spreadsheets/);
+      const url = "/courses/course-1";
+      assert.match(await trainer("/courses"), /Spreadsheets/);
+      assert.match(await trainer("/manage/2"), /Spreadsheets/);
+      assert.match(await trainer(url), /Enter a value/);
+      await trainer(url + "/complete", 303, { lesson: 1 });
+      assert.match(await trainer(url), /Report totals/);
+      await trainer(url + "/test", 303, { q0: 0 });
+      const visitor = client();
+      await visitor(url + "/test");
+      assert.match(await visitor(url + "/test", 200, { q0: 0 }), /100%/);
+      const email = "future@example.com";
+      await admin("/manage/new", 303, { ...profile, email });
+      const future = client();
+      await future("/trainer/login");
+      await future("/trainer/login", 303, { email, password });
+      assert.match(await future("/courses"), /Spreadsheets/);
+      assert.match(await future(url), /0 of 2 lessons/);
+      const toggle = "/manage/library/1/visibility";
+      await trainer(toggle, 403, { published: 0 });
+      await admin(toggle, 303, { published: 0 });
+      await trainer(url, 404);
+      assert.doesNotMatch(await future("/courses"), /Spreadsheets/);
+      await admin(toggle, 303, { published: 1 });
+      assert.match(await trainer(url), /1 of 2 lessons/);
+      await admin(form, 303, {
+        title: "Presentations",
+        category: "Skills",
+        minutes: 5,
+        summary: "Speaking",
+        topic: "Present",
+        content: "Start with a story.",
+      });
+      assert.doesNotMatch(await future("/courses/course-2"), /Take skill test/);
+      await future("/courses/course-2/complete", 303, { lesson: 1 });
+      assert.match(await future("/courses/course-2"), /Course completed/);
+      await future("/courses/course-2/test", 404);
+    },
+  );
+  await t.test(
+    "Bulk import handles lessons, spreadsheets, optional explanations and invalid answer keys",
+    () => {
+      const parse = require("./public/import");
+      assert.equal(parse("## One\nIntro\n## Two\nNext", true).length, 2);
+      const quiz = parse(
+        "Question | One | Two | Three | B\nQ2\tOne\tTwo\tThree\tFour\tD\tReason",
+        false,
+      );
+      assert.equal(quiz[0].correct, "1");
+      assert.equal(quiz[1].why, "Reason");
+      assert.throws(() => parse("Q | One | Two | Three | D", false));
+    },
+  );
+  await t.test(
+    "Named course authors, permissions, audit history and preserving past answers",
+    async () => {
+      const author = client(),
+        mail = "writer@example.com";
+      const team = "/manage/authors",
+        lib = "/manage/library";
+      await trainer(team, 403);
+      await trainer(team + "/new", 403);
+      await admin(team + "/new");
+      await admin(team + "/new", 303, {
+        name: "Uma Rao",
+        email: mail,
+        password,
+      });
+      const id = db.one("SELECT id FROM accounts WHERE email=?", mail).id;
+      assert.match(await admin(team), /Uma Rao/);
+      await author("/author/login");
+      await author("/admin/login", 401, { email: mail, password });
+      await author("/login", 303, { email: mail, password });
+      assert.doesNotMatch(await author(lib), /Spreadsheets/);
+      for (const route of [
+        team,
+        "/manage/new",
+        "/manage/activity",
+        "/manage/2",
+        lib + "/1/edit",
+      ])
+        await author(route, 403);
+      await author(lib + "/1/visibility", 403, { published: 0 });
+      const draft = {
+        title: "Budgeting 101",
+        category: "Business",
+        minutes: 10,
+        summary: "Forecast costs",
+        topic: "Planning",
+        content: "Start with fixed costs.",
+        prompt: "Choose the highest number",
+        optionA: "1",
+        optionB: "2",
+        optionC: "3",
+        optionD: "4",
+        correct: "3",
+      };
+      await author(lib + "/new");
+      await author(lib + "/new", 303, draft);
+      const course = db.one(
+        "SELECT id FROM library_courses WHERE title=?",
+        draft.title,
+      ).id;
+      const url = "/courses/course-" + course,
+        edit = lib + "/" + course + "/edit";
+      assert.match(await guest("/courses"), /Budgeting 101/);
+      assert.match(await author(edit), /Forecast costs/);
+      assert.match(await author(url), /Edit this lesson/);
+      assert.doesNotMatch(await trainer(url), /Edit this lesson/);
+      await author("/manage/library/c-language/edit", 403);
+      assert.match(await admin(lib), /Uma Rao/);
+      const version = () =>
+        db.one("SELECT MAX(id) AS v FROM course_events WHERE course=?", course)
+          .v;
+      const revision = version();
+      await trainer(url + "/test", 303, { q0: "3", revision });
+      const old = db.one("SELECT max(id) AS id FROM skill_attempts").id;
+      const revised = {
+        ...draft,
+        prompt: "Choose the lowest number",
+        correct: "0",
+        revision,
+      };
+      await author(edit, 303, revised);
+      await admin(edit, 409, revised);
+      await trainer(url + "/test", 409, { q0: 0, revision });
+      assert.match(
+        await trainer(url + "/results/" + old),
+        /100% · 1 of 1 correct/,
+      );
+      assert.match(await trainer(url + "/results/" + old), /highest number/);
+      assert.match(await guest(url + "/test"), /lowest number/);
+      await admin(edit, 303, {
+        ...revised,
+        revision: version(),
+        title: "Budget planning",
+      });
+      const log = await admin("/manage/activity?course=" + course);
+      for (const label of [
+        "Created",
+        "Edited",
+        "Uma Rao",
+        mail,
+        email,
+        "highest number",
+        "lowest number",
+        "Budget planning",
+      ])
+        assert.ok(log.includes(label), label);
+      await admin(lib + "/" + course + "/visibility", 303, { published: 0 });
+      await author(edit, 403);
+      await admin(team + "/" + id + "/reset", 303, {
+        password: "Replacement-pass-001",
+      });
+      await author(lib, 302);
+      await author("/author/login");
+      await author("/author/login", 303, {
+        email: mail,
+        password: "Replacement-pass-001",
+      });
+      await author(lib);
+      await admin(team + "/" + id + "/status", 303, {});
+      await author(lib, 302);
+      await admin(team + "/1/status", 404, {});
+    },
+  );
+  const examples = {
+    projects: {
+      name: "Portal",
+      duration: "2 weeks",
+      role: "Developer",
+      tools: "JS",
+      description: "Website",
+    },
+    training: {
+      college: "College",
+      year: 2024,
+      subject: "Programming",
+      size: 25,
+      mode: "Online",
+      duration: "1 day",
+      notes: "",
+    },
+    courses: {
+      subject: "Java",
+      duration: "6 hours",
+      level: "Beginner",
+      mode: "Hybrid",
+      audience: "Students",
+      prerequisites: "None",
+      outcomes: "Write code",
+    },
+    freelance: {
+      client: "College",
+      start: "2024-03-01",
+      end: "2024-04-30",
+      details: "Analysis",
+    },
+  };
+  for (const [kind, data] of Object.entries(examples)) {
+    await t.test("Create, edit, publish and delete " + kind, async () => {
+      const url = "/manage/2/" + kind + "/";
+      await trainer(url + "new");
+      await trainer(url + "new", 422, {});
+      await trainer(url + "new", 303, data);
+      await admin("/manage/3/" + kind + "/1", 404);
+      await admin(url + "1");
+      await admin(url + "1", 303, {
+        ...data,
+        [Object.keys(data)[0]]: "Public entry",
+      });
+      assert.match(await guest("/trainers/2"), /Public entry/);
+      if (kind === "courses") {
+        const results = await guest("/trainers?q=public+entry&mode=Hybrid&city=Pune&sort=name");
+        assert.match(results, /href="\/trainers\/2"/);
+        assert.doesNotMatch(results, /href="\/trainers\/3"/);
+        assert.match(await guest("/trainers/2"), /href="#courses"/);
+        assert.match(await guest("/trainers?mode=Online&q=public+entry"), /No trainers found/);
+        assert.match(await guest("/trainers?q=nothing-here"), /No trainers found/);
+      }
+      await trainer(url + "1/delete", 303, {});
+      assert.doesNotMatch(await guest("/trainers/2"), /Public entry/);
+    });
+  }
+  await t.test(
+    "Reject reversed dates, accept inquiries and show them privately",
+    async () => {
+      await trainer("/manage/2/freelance/new", 422, {
+        ...examples.freelance,
+        start: "2025-01-01",
+      });
+      assert.match(await guest("/contact?trainer=2"), /Updated/);
+      await guest("/contact", 303, {
+        name: "Client",
+        email: "contact@example.com",
+        message: "Need training",
+      });
+      assert.match(await admin("/manage"), /Need training/);
+      await admin("/manage/messages/1/delete", 303, {});
+    },
+  );
+  await t.test(
+    "Admin edits built-in courses at their existing URLs",
+    async () => {
+      for (const course of require("./models/catalog")) {
+        const url = "/courses/" + course.slug;
+        const edit = "/manage/library/" + course.slug + "/edit";
+        assert.match(await admin(url), /Edit this lesson/);
+        assert.match(await admin(url + "/test"), /Edit questions/);
+        assert.doesNotMatch(await guest(url), /Edit this lesson/);
+        await trainer(edit, 403);
+        const html = await admin(edit);
+        assert.ok(html.includes('name="topic"'));
+        const units = course.lessons,
+          qs = course.questions;
+        const data = {
+          revision: 0,
+          title: course.title,
+          summary: "Updated description",
+          minutes: course.minutes,
+          category: course.category,
+          topic: units.map((l) => l.title),
+          content: units.map((l) => l.body),
+          prompt: qs.map((q) => q.prompt),
+          correct: qs.map((q) => q.correct),
+          why: qs.map((q) => q.why || ""),
+        };
+        for (const key of [
+          "example",
+          "stage",
+          "practice",
+          "answer",
+          "setup",
+          "output",
+        ])
+          data[key] = units.map((l) => l[key] || "");
+        for (const [key, prop] of Object.entries({
+          subTitle: "title",
+          subBody: "body",
+          subTask: "practice",
+          subAnswer: "answer",
+        }))
+          data[key] = units.map((l) => l.topics?.[0][prop] || "");
+        for (const [i, key] of [
+          "optionA",
+          "optionB",
+          "optionC",
+          "optionD",
+        ].entries())
+          data[key] = qs.map((q) => q.options[i] || "");
+        await admin(edit, 303, data);
+        await admin(edit, 409, data);
+        const stored = require("./models/learning")
+          .courses()
+          .filter((c) => c.slug === course.slug);
+        assert.equal(stored.length, 1);
+        assert.equal(stored[0].summary, data.summary);
+        assert.deepEqual(stored[0].lessons, units);
+        assert.deepEqual(stored[0].questions, qs);
+        await guest(url);
+      }
+    },
+  );
+  await t.test(
+    "Students have restricted navigation and ranked best scores",
+    async () => {
+      const team = "/manage/students";
+      await guest("/leaderboard", 302);
+      await trainer("/leaderboard", 403);
+      await trainer(team);
+      await trainer(team + "/new", 403);
+      await admin(team + "/new");
+      const testCourse = require("./models/catalog")[0];
+      const url = "/courses/" + testCourse.slug;
+      const accounts = [];
+      for (const name of ["Robin", "Sam"]) {
+        const email = name + "@example.com";
+        await admin(team + "/new", 303, {
+          name,
+          email,
+          password,
+          college: "North College",
+        });
+        const student = client();
+        await student("/student/login");
+        await student("/student/login", 303, { email, password });
+        accounts.push(student);
+        const courses = await student("/courses");
+        assert.match(courses, /href="\/leaderboard"/);
+        assert.doesNotMatch(courses, /href="\/(trainers|manage|contact|login)/);
+        for (const path of [
+          "/manage",
+          "/manage/library",
+          "/contact",
+          "/trainers",
+          "/manage/students",
+        ])
+          await student(path, 403);
+        await student("/", 302);
+        await student(url + "/complete", 303, { lesson: 1 });
+        assert.match(await student(url), /1 of 18 lessons complete/);
+        const answers = Object.fromEntries(
+          testCourse.questions.map((q, i) => ["q" + i, q.correct]),
+        );
+        await student(url + "/test", 303, answers);
+        await student(url + "/test", 303, {
+          ...answers,
+          q0: (answers.q0 + 1) % 3,
+        });
+      }
+      assert.match(await admin(team), /Robin/);
+      const board = await accounts[0]("/leaderboard");
+      assert.match(board, /Robin \(you\)/);
+      assert.doesNotMatch(board, /@example.com/);
+      assert.equal(board.match(/<td>#1<\/td>/g).length, 2);
+      assert.equal(board.match(/<strong>100<\/strong>/g).length, 2);
+      const id = db.one("SELECT id FROM students WHERE name=?", "Sam").id;
+      const bulk = team + "/import";
+      await trainer(bulk, 403);
+      await admin(bulk);
+      const rows =
+        'Name,Email,College\nAsha,asha@example.com,"South, College"\nLee,lee@example.com,North College';
+      await admin(bulk, 422, {
+        rows: rows + "\nBad,LEE@example.com,New",
+        action: "create",
+      });
+      assert.ok(
+        !db.one("SELECT id FROM accounts WHERE email='asha@example.com'"),
+      );
+      assert.match(
+        await admin(bulk, 200, { rows, action: "preview" }),
+        /Review students/,
+      );
+      const result = await admin(bulk, 200, { rows, action: "create" });
+      assert.match(result, /Download logins/);
+      await admin(bulk, 422, { rows, action: "create" });
+      const south = db.one(
+        "SELECT id FROM colleges WHERE name='South, College'",
+      ).id;
+      assert.doesNotMatch(await trainer(team + "?college=" + south), /Robin/);
+      assert.match(await admin(team + "?college=" + south), /Asha/);
+      const filtered = await admin(team + "?college=" + south + "&q=ASHA");
+      assert.match(filtered, /Asha/);
+      assert.doesNotMatch(filtered, /Robin/);
+      assert.match(await admin(team + "?college=" + south + "&q=Robin"), /No students match/);
+      await trainer(team + "/" + id + "/college", 403);
+      await admin(team + "/" + id + "/college", 303, {
+        college: "South, College",
+      });
+      assert.doesNotMatch(
+        await accounts[0]("/leaderboard?college=" + south),
+        /Sam/,
+      );
+      assert.match(await accounts[1]("/leaderboard"), /Sam \(you\)/);
+      const directory = await trainer(team + "?q=sam");
+      assert.match(directory, /Sam/);
+      assert.doesNotMatch(
+        directory,
+        /Robin|@example.com|Reset password|Deactivate/,
+      );
+      assert.match(await trainer(team + "/" + id), /Best score 100%/);
+      assert.match(await admin(team + "/" + id), /1 of 18 lessons complete/);
+      await accounts[0](team + "/" + id, 403);
+      await guest(team + "/" + id, 302);
+      await trainer(team + "/" + id + "/status", 403, {});
+      await trainer(team + "/" + id + "/reset", 403, { password });
+      await admin(team + "/" + id + "/status", 303, {});
+      await trainer(team + "/" + id, 404);
+      await accounts[1]("/leaderboard", 302);
+      assert.doesNotMatch(
+        await accounts[0]("/leaderboard?course=" + testCourse.slug),
+        /Sam/,
+      );
+      await accounts[0]("/logout", 303, {});
+    },
+  );
+  await t.test("Only admins can change branding, upload pictures or restore originals", async () => {
+    const path = "/manage/website";
+    await guest(path, 302);
+    await trainer(path, 403);
+    await trainer(path, 403, { name: "Not allowed" });
+    const page = await admin(path);
+    const csrf = page.match(/name="csrf" value="([^"]+)"/)[1];
+    const upload = (image) => {
+      const body = new FormData();
+      body.set("csrf", csrf);
+      body.set("name", "Learn & Teach");
+      for (const key of ["speaker", "mentor", "workshop"]) {
+        body.set(key, new Blob([image], { type: "image/png" }), "sample.png");
+        body.set(key + "Alt", "Example " + key);
+      }
+      return body;
+    };
+    await admin(path, 422, { name: "   " });
+    await admin(path, 422, upload("invalid picture"));
+    assert.match(await guest("/"), /Skillfolio/);
+    const png = await require("sharp")("public/0.webp").png().toBuffer();
+    const bad = upload(png);
+    bad.set("csrf", "invalid");
+    await admin(path, 403, bad);
+    await admin(path, 303, upload(png));
+    const home = await guest("/");
+    assert.match(home, /Learn &amp; Teach/);
+    assert.match(await guest("/courses"), /Learn &amp; Teach/);
+    for (const key of ["speaker", "mentor", "workshop"]) {
+      assert.ok(home.includes("Example " + key));
+      assert.match(await guest("/homepage-images/" + key), /^RIFF/);
+    }
+    assert.doesNotMatch(home, /speaker-mobile.webp/);
+    await admin(path, 303, { name: "Skillfolio", speakerReset: "yes", mentorReset: "yes", workshopReset: "yes" });
+    assert.match(await guest("/"), /speaker-mobile.webp/);
+    await guest("/homepage-images/speaker", 404);
+  });
+  await t.test("Admin password change checks current password and revokes other sessions", async () => {
+    const path = "/manage/password";
+    const other = client();
+    await other(path, 302);
+    await trainer(path, 403);
+    await other("/admin/login");
+    await other("/admin/login", 303, { email, password });
+    assert.match(await admin(path), /Confirm new password/);
+    const replacement = "New-test-only-password-2026";
+    const fields = { current: password, password: replacement, confirm: replacement };
+    await admin(path, 403, { ...fields, csrf: "invalid" });
+    await admin(path, 422, { ...fields, current: "incorrect" });
+    await admin(path, 422, { ...fields, confirm: "different" });
+    await admin(path, 422, { current: password, password: "short", confirm: "short" });
+    await admin(path, 422, { current: password, password, confirm: password });
+    await other("/manage");
+    await admin(path, 303, fields);
+    await admin("/manage");
+    await other("/manage", 302);
+    await other("/admin/login");
+    await other("/admin/login", 401, { email, password });
+    await other("/admin/login", 303, { email, password: replacement });
+    await other("/manage");
+    await other("/logout", 303, {});
+  });
+  await t.test("Deactivation, reactivation and logout", async () => {
+    await admin("/manage/2/status", 303, {});
+    const inactive = await admin("/manage?status=inactive&q=updated&page=99");
+    assert.match(inactive, /href="\/manage\/2"/);
+    assert.doesNotMatch(inactive, /href="\/manage\/3"/);
+    assert.match(inactive, /href="\/manage\/students\/import"/);
+    assert.match(await admin("/manage?status=active&q=updated"), /No trainers match/);
+    await guest("/trainers/2", 404);
+    await trainer("/manage/2", 302);
+    await admin("/manage/2/status", 303, {});
+    await guest("/trainers/2");
+    await admin("/logout", 303, {});
+    await admin("/manage", 302);
+  });
+});
+
+test("Built-in lessons teach a concept, demonstrate it and offer practice", () => {
+  const scenarios = require("./models/scenarios");
+  const basicExample = require("./models/curriculum/basic");
+  for (const course of require("./models/catalog")) {
+    for (const lesson of course.lessons) {
+      const basic = basicExample(course.slug, lesson.title);
+      assert.ok(basic?.example.trim() && basic.why.trim(), course.slug + " " + lesson.title);
+      const pair = scenarios(course.slug, lesson.title);
+      assert.equal(pair.length, 2, course.slug + " " + lesson.title);
+      assert.notEqual(pair[0].code, pair[1].code, lesson.title);
+      assert.notEqual(pair[0].question, pair[1].question, lesson.title);
+      for (const program of pair) {
+        for (const field of ["question", "run", "code", "output", "explanation"])
+          assert.ok(program[field]?.trim(), course.slug + " " + lesson.title + " " + field);
+      }
+    }
+  }
+  const lessons = require("./models/catalog").flatMap(course => course.lessons);
+  assert.ok(lessons.length >= 351);
+  for (const lesson of lessons) {
+    const paragraphs = lesson.body.split(/\r?\n\s*\r?\n/);
+    assert.equal(paragraphs.length, 3, lesson.title);
+    for (const field of [...paragraphs, lesson.example, lesson.practice, lesson.answer]) {
+      assert.ok(field?.trim(), lesson.title);
+    }
+    for (const topic of lesson.topics || []) {
+      assert.ok(topic.body && topic.practice && topic.answer, topic.title);
+    }
+  }
+});

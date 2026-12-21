@@ -1,0 +1,17 @@
+**
+!package.json
+!package-lock.json
+!controllers/
+!controllers/**
+!models/
+!models/**
+!views/
+!views/**
+!public/
+!public/**
+!deploy/
+!deploy/start.js
+!routes.js
+!server.js
+!seed.js
+!schema.sql

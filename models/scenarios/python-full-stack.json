@@ -1,0 +1,326 @@
+{
+  "Environment and project": [
+    {
+      "question": "How can a school start a Python page for Class A?",
+      "output": "Welcome to Class A",
+      "explanation": "The print call checks the local Python setup before adding a framework.",
+      "code": "print(\"Welcome to Class A\")",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py."
+    },
+    {
+      "question": "How can a shop start a Python page for Drinks?",
+      "output": "Welcome to Drinks",
+      "explanation": "The print call checks the local Python setup before adding a framework.",
+      "code": "print(\"Welcome to Drinks\")",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py."
+    }
+  ],
+  "Request routing": [
+    {
+      "question": "How can a school route a request to a view for Ana?",
+      "output": "Hello Ana",
+      "explanation": "The route selects home. The view builds a response and decode reads its text without a live server.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.http import HttpResponse\nfrom django.urls import path, resolve\nfrom django.test import RequestFactory\n\ndef home(request):\n    return HttpResponse(\"Hello Ana\")\n\nurlpatterns = [path(\"home/\", home)]\nrequest = RequestFactory().get(\"/home/\")\nprint(resolve(request.path).func(request).content.decode())",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    },
+    {
+      "question": "How can a shop route a request to a view for Tea?",
+      "output": "Hello Tea",
+      "explanation": "The route selects home. The view builds a response and decode reads its text without a live server.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.http import HttpResponse\nfrom django.urls import path, resolve\nfrom django.test import RequestFactory\n\ndef home(request):\n    return HttpResponse(\"Hello Tea\")\n\nurlpatterns = [path(\"home/\", home)]\nrequest = RequestFactory().get(\"/home/\")\nprint(resolve(request.path).func(request).content.decode())",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    }
+  ],
+  "Models and migrations": [
+    {
+      "question": "How can a school create a table and save Ana?",
+      "output": "Ana",
+      "explanation": "The schema editor creates the temporary table. The first record contains Ana.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Class A\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Ana\", amount=70)\nEntry.objects.create(label=\"Ravi\", amount=90)\n\nprint(Entry.objects.first().label)",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    },
+    {
+      "question": "How can a shop create a table and save Tea?",
+      "output": "Tea",
+      "explanation": "The schema editor creates the temporary table. The first record contains Tea.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Drinks\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Tea\", amount=30)\nEntry.objects.create(label=\"Milk\", amount=10)\n\nprint(Entry.objects.first().label)",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    }
+  ],
+  "ORM operations": [
+    {
+      "question": "How can a school read the amount for Ana?",
+      "output": "70",
+      "explanation": "The ORM finds the matching row and reads its amount.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Class A\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Ana\", amount=70)\nEntry.objects.create(label=\"Ravi\", amount=90)\n\nprint(Entry.objects.get(label=\"Ana\").amount)",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    },
+    {
+      "question": "How can a shop read the amount for Tea?",
+      "output": "30",
+      "explanation": "The ORM finds the matching row and reads its amount.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Drinks\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Tea\", amount=30)\nEntry.objects.create(label=\"Milk\", amount=10)\n\nprint(Entry.objects.get(label=\"Tea\").amount)",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    }
+  ],
+  "Admin workspace": [
+    {
+      "question": "How can a school list labels for an administrator of Class A?",
+      "output": "Ana\nRavi",
+      "explanation": "The query orders two records by id. This console preview shows what an admin list would contain.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Class A\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Ana\", amount=70)\nEntry.objects.create(label=\"Ravi\", amount=90)\n\nfor entry in Entry.objects.order_by(\"id\"):\n    print(entry.label)",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    },
+    {
+      "question": "How can a shop list labels for an administrator of Drinks?",
+      "output": "Tea\nMilk",
+      "explanation": "The query orders two records by id. This console preview shows what an admin list would contain.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Drinks\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Tea\", amount=30)\nEntry.objects.create(label=\"Milk\", amount=10)\n\nfor entry in Entry.objects.order_by(\"id\"):\n    print(entry.label)",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    }
+  ],
+  "Templates and context": [
+    {
+      "question": "How can a school render a greeting for Ana?",
+      "output": "Hi Ana",
+      "explanation": "The template replaces its placeholder with the name stored in the context.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.template import Engine, Context\npage = Engine().from_string(\"Hi {{ name }}\")\nprint(page.render(Context({\"name\": \"Ana\"})))",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    },
+    {
+      "question": "How can a shop render a greeting for Tea?",
+      "output": "Hi Tea",
+      "explanation": "The template replaces its placeholder with the name stored in the context.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.template import Engine, Context\npage = Engine().from_string(\"Hi {{ name }}\")\nprint(page.render(Context({\"name\": \"Tea\"})))",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    }
+  ],
+  "Inheritance and static files": [
+    {
+      "question": "How can a school reuse a common header for Class A?",
+      "output": "Welcome Class A",
+      "explanation": "The child supplies the title block. The parent supplies the greeting.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.template import Engine, Context\nfiles = {\"base\": \"Welcome {% block title %}{% endblock %}\"}\nengine = Engine(loaders=[(\"django.template.loaders.locmem.Loader\", files)])\npage = engine.from_string('{% extends \"base\" %}{% block title %}Class A{% endblock %}')\nprint(page.render(Context()))",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    },
+    {
+      "question": "How can a shop reuse a common header for Drinks?",
+      "output": "Welcome Drinks",
+      "explanation": "The child supplies the title block. The parent supplies the greeting.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.template import Engine, Context\nfiles = {\"base\": \"Welcome {% block title %}{% endblock %}\"}\nengine = Engine(loaders=[(\"django.template.loaders.locmem.Loader\", files)])\npage = engine.from_string('{% extends \"base\" %}{% block title %}Drinks{% endblock %}')\nprint(page.render(Context()))",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    }
+  ],
+  "Detail pages and errors": [
+    {
+      "question": "How can a school report a missing record in Class A?",
+      "output": "Missing in Class A",
+      "explanation": "Only two rows exist. Looking for 99 raises Http404 and the handler prints the message.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Class A\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Ana\", amount=70)\nEntry.objects.create(label=\"Ravi\", amount=90)\n\nfrom django.shortcuts import get_object_or_404\nfrom django.http import Http404\ntry:\n    get_object_or_404(Entry, pk=99)\nexcept Http404:\n    print(\"Missing in Class A\")",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    },
+    {
+      "question": "How can a shop report a missing record in Drinks?",
+      "output": "Missing in Drinks",
+      "explanation": "Only two rows exist. Looking for 99 raises Http404 and the handler prints the message.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Drinks\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Tea\", amount=30)\nEntry.objects.create(label=\"Milk\", amount=10)\n\nfrom django.shortcuts import get_object_or_404\nfrom django.http import Http404\ntry:\n    get_object_or_404(Entry, pk=99)\nexcept Http404:\n    print(\"Missing in Drinks\")",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    }
+  ],
+  "Model forms": [
+    {
+      "question": "How can a school validate a form for Ana?",
+      "output": "True",
+      "explanation": "The sample has a short label and an integer. It satisfies both fields.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Class A\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Ana\", amount=70)\nEntry.objects.create(label=\"Ravi\", amount=90)\n\nfrom django import forms\nclass EntryForm(forms.ModelForm):\n    class Meta:\n        model = Entry\n        fields = [\"label\", \"amount\"]\n\nform = EntryForm({\"label\": \"Ana\", \"amount\": 70})\nprint(form.is_valid())",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    },
+    {
+      "question": "How can a shop validate a form for Tea?",
+      "output": "True",
+      "explanation": "The sample has a short label and an integer. It satisfies both fields.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Drinks\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Tea\", amount=30)\nEntry.objects.create(label=\"Milk\", amount=10)\n\nfrom django import forms\nclass EntryForm(forms.ModelForm):\n    class Meta:\n        model = Entry\n        fields = [\"label\", \"amount\"]\n\nform = EntryForm({\"label\": \"Tea\", \"amount\": 30})\nprint(form.is_valid())",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    }
+  ],
+  "Permissions and ownership": [
+    {
+      "question": "How can a school compare a signed-in name with the owner Ana?",
+      "output": "Read only",
+      "explanation": "The names differ. Real applications must compare authenticated user ids on the server.",
+      "code": "owner = \"Ana\"\nvisitor = \"Ravi\"\nprint(\"Edit\" if visitor == owner else \"Read only\")",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py."
+    },
+    {
+      "question": "How can a shop compare a signed-in name with the owner Tea?",
+      "output": "Read only",
+      "explanation": "The names differ. Real applications must compare authenticated user ids on the server.",
+      "code": "owner = \"Tea\"\nvisitor = \"Milk\"\nprint(\"Edit\" if visitor == owner else \"Read only\")",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py."
+    }
+  ],
+  "Relationships and constraints": [
+    {
+      "question": "How can a school find both records belonging to Class A?",
+      "output": "2",
+      "explanation": "Both records store the same group value. The query counts both matches.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Class A\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Ana\", amount=70)\nEntry.objects.create(label=\"Ravi\", amount=90)\n\nprint(Entry.objects.filter(group=\"Class A\").count())",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    },
+    {
+      "question": "How can a shop find both records belonging to Drinks?",
+      "output": "2",
+      "explanation": "Both records store the same group value. The query counts both matches.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Drinks\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Tea\", amount=30)\nEntry.objects.create(label=\"Milk\", amount=10)\n\nprint(Entry.objects.filter(group=\"Drinks\").count())",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    }
+  ],
+  "PostgreSQL and concurrency": [
+    {
+      "question": "How can a school increment Ana's amount without reading it into Python?",
+      "output": "71",
+      "explanation": "The database adds one directly to 70. This example uses SQLite for the arithmetic step.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Class A\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Ana\", amount=70)\nEntry.objects.create(label=\"Ravi\", amount=90)\n\nfrom django.db.models import F\nEntry.objects.filter(label=\"Ana\").update(amount=F(\"amount\") + 1)\nprint(Entry.objects.get(label=\"Ana\").amount)",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    },
+    {
+      "question": "How can a shop increment Tea's amount without reading it into Python?",
+      "output": "31",
+      "explanation": "The database adds one directly to 30. This example uses SQLite for the arithmetic step.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Drinks\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Tea\", amount=30)\nEntry.objects.create(label=\"Milk\", amount=10)\n\nfrom django.db.models import F\nEntry.objects.filter(label=\"Tea\").update(amount=F(\"amount\") + 1)\nprint(Entry.objects.get(label=\"Tea\").amount)",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    }
+  ],
+  "JSON and JavaScript": [
+    {
+      "question": "How can a school return a JSON label for Ana?",
+      "output": "{\"label\": \"Ana\"}",
+      "explanation": "JsonResponse turns the dictionary into JSON text.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.http import JsonResponse\nresponse = JsonResponse({\"label\": \"Ana\"})\nprint(response.content.decode())",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    },
+    {
+      "question": "How can a shop return a JSON label for Tea?",
+      "output": "{\"label\": \"Tea\"}",
+      "explanation": "JsonResponse turns the dictionary into JSON text.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.http import JsonResponse\nresponse = JsonResponse({\"label\": \"Tea\"})\nprint(response.content.decode())",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    }
+  ],
+  "Search and pagination": [
+    {
+      "question": "How can a school show the first page of Class A with one row per page?",
+      "output": "Ana",
+      "explanation": "The first page contains only the row with the smallest id.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Class A\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Ana\", amount=70)\nEntry.objects.create(label=\"Ravi\", amount=90)\n\nfrom django.core.paginator import Paginator\npages = Paginator(Entry.objects.order_by(\"id\"), 1)\nprint(pages.page(1)[0].label)",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    },
+    {
+      "question": "How can a shop show the first page of Drinks with one row per page?",
+      "output": "Tea",
+      "explanation": "The first page contains only the row with the smallest id.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Drinks\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Tea\", amount=30)\nEntry.objects.create(label=\"Milk\", amount=10)\n\nfrom django.core.paginator import Paginator\npages = Paginator(Entry.objects.order_by(\"id\"), 1)\nprint(pages.page(1)[0].label)",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    }
+  ],
+  "Query performance": [
+    {
+      "question": "How can a school request only the label of Ana?",
+      "output": "Ana",
+      "explanation": "The query selects just the label column for row 1.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Class A\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Ana\", amount=70)\nEntry.objects.create(label=\"Ravi\", amount=90)\n\nlabels = Entry.objects.values_list(\"label\", flat=True)\nprint(labels.get(pk=1))",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    },
+    {
+      "question": "How can a shop request only the label of Tea?",
+      "output": "Tea",
+      "explanation": "The query selects just the label column for row 1.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Drinks\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Tea\", amount=30)\nEntry.objects.create(label=\"Milk\", amount=10)\n\nlabels = Entry.objects.values_list(\"label\", flat=True)\nprint(labels.get(pk=1))",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    }
+  ],
+  "Automated tests": [
+    {
+      "question": "How can a school test the total amount for Class A?",
+      "output": "Passed",
+      "explanation": "The sum of 70 and 90 matches 160. The assertion succeeds.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Class A\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Ana\", amount=70)\nEntry.objects.create(label=\"Ravi\", amount=90)\n\nfrom django.db.models import Sum\ntotal = Entry.objects.aggregate(total=Sum(\"amount\"))[\"total\"]\nassert total == 160\nprint(\"Passed\")",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    },
+    {
+      "question": "How can a shop test the total amount for Drinks?",
+      "output": "Passed",
+      "explanation": "The sum of 30 and 10 matches 40. The assertion succeeds.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Drinks\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Tea\", amount=30)\nEntry.objects.create(label=\"Milk\", amount=10)\n\nfrom django.db.models import Sum\ntotal = Entry.objects.aggregate(total=Sum(\"amount\"))[\"total\"]\nassert total == 40\nprint(\"Passed\")",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    }
+  ],
+  "Deployment": [
+    {
+      "question": "How can a school read the release label for Class A?",
+      "output": "Class A version 1",
+      "explanation": "With the environment variable unset, the default release label is used.",
+      "code": "import os\nprint(os.getenv(\"PRACTICE_RELEASE\", \"Class A version 1\"))",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py."
+    },
+    {
+      "question": "How can a shop read the release label for Drinks?",
+      "output": "Drinks version 1",
+      "explanation": "With the environment variable unset, the default release label is used.",
+      "code": "import os\nprint(os.getenv(\"PRACTICE_RELEASE\", \"Drinks version 1\"))",
+      "lang": "python",
+      "run": "Save as lesson.py and run python lesson.py."
+    }
+  ],
+  "Learning portal": [
+    {
+      "question": "How can a school display the first record and amount for Class A?",
+      "output": "Ana 70",
+      "explanation": "Read the first row by primary key. Print its label followed by its amount.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Class A\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Ana\", amount=70)\nEntry.objects.create(label=\"Ravi\", amount=90)\n\nentry = Entry.objects.first()\nprint(entry.label, entry.amount)",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    },
+    {
+      "question": "How can a shop display the first record and amount for Drinks?",
+      "output": "Tea 30",
+      "explanation": "Read the first row by primary key. Print its label followed by its amount.",
+      "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY=\"local-learning-only\",\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[],\n    DATABASES={\"default\": {\n        \"ENGINE\": \"django.db.backends.sqlite3\",\n        \"NAME\": \":memory:\",\n    }},\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=30)\n    amount = models.IntegerField()\n    group = models.CharField(max_length=30, default=\"Drinks\")\n\n    class Meta:\n        app_label = \"practice\"\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Entry)\n\nEntry.objects.create(label=\"Tea\", amount=30)\nEntry.objects.create(label=\"Milk\", amount=10)\n\nentry = Entry.objects.first()\nprint(entry.label, entry.amount)",
+      "lang": "django",
+      "run": "Use Python 3.12 in a practice virtual environment. Install Django once with python -m pip install \"Django>=5.2,<6\". Save as lesson.py and run python lesson.py."
+    }
+  ]
+}

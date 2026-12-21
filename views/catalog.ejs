@@ -1,0 +1,51 @@
+<%-include('header')%>
+<section class="tint page-top"><div class="wrap study-intro">
+  <div class="eyebrow"><%=user?.role==='student'?'Student learning':'Trainer development'%></div>
+  <h1>Self-paced courses</h1>
+  <p>Learn through worked examples, hands-on exercises and skill tests.</p>
+  <%if(['admin','author'].includes(user?.role)){%><div class="actions"><a class="btn small" href="/manage/library/new">+ Add course</a><a href="/manage/library">Manage courses</a></div><%}%>
+  <%if(!user){%><a href="/login">Sign in</a> to save your progress and test results.<%}%>
+</div></section>
+<form class="wrap find-course" action="/courses" role="search">
+<label class="course-search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></svg><input type="search" name="q" value="<%=q%>" maxlength="100" placeholder="Search courses or lessons" aria-label="Search courses or lessons"></label>
+<select name="topic" aria-label="Subject"><option value="">All subjects</option><%for(const name of categories){%><option <%=name===topic?'selected':''%>><%=name%></option><%}%></select>
+<button class="btn">Search</button>
+<%if(q||topic){%><a href="/courses">Clear</a><%}%>
+</form>
+<div class="wrap"><p class="find-count" role="status"><%=courses.length?courses.length+(courses.length===1?' course':' courses')+(topic?' in '+topic:''):'No matching courses. Try a different lesson or subject.'%></p></div>
+<section class="wrap block grid library">
+  <%for(const c of courses){%>
+    <a class="card trainer course-card" href="/courses/<%=c.slug%><%=c.match?'?lesson='+c.match:''%>">
+      <div class="cover <%=c.slug%>">
+        <%if(c.mark){%><strong aria-hidden="true"><%=c.mark%></strong><%}else{%><svg viewBox="0 0 160 100" aria-hidden="true">
+          <%if(c.slug==='workshops'){%>
+          <rect x="28" y="10" width="104" height="63" rx="6"/>
+          <path d="M80 73v16m-21 0h42M42 28h27m-27 12h18m-18 12h11"/>
+          <path class="accent" d="M75 55l14-14 9 6 19-21m-13 0h13v13"/>
+          <%}else if(c.slug==='python'){%>
+          <rect x="24" y="9" width="112" height="82" rx="8"/>
+          <path d="M24 28h112M35 19h1m8 0h1m8 0h1"/>
+          <path class="accent" d="M62 46 45 59l17 13m36-26 17 13-17 13M86 40 74 78"/>
+          <%}else if(c.slug==='sql'){%>
+          <ellipse cx="80" cy="20" rx="40" ry="12"/>
+          <path d="M40 20v58a40 12 0 0 0 80 0V20M40 39a40 12 0 0 0 80 0M40 58a40 12 0 0 0 80 0"/>
+          <path class="accent" d="M104 38h2m-2 19h2m-2 20h2"/>
+          <%}else{%>
+          <path d="M80 27Q55 10 23 19v59q32-9 57 8 25-17 57-8V19Q105 10 80 27v59"/>
+          <path class="accent" d="M39 36q13-2 25 4M39 52q13-2 25 4m32-16q12-6 25-4M96 56q12-6 25-4"/>
+          <%}%>
+        </svg><%}%>
+      </div>
+      <div class="course-copy">
+        <small><%=c.category%> · <%=c.mark?'Beginner to advanced':c.minutes+' min'%></small>
+        <h2><%=c.title%></h2><p><%=c.summary%></p><%if(c.mark){%><small><%=c.tasks%> tasks<%=c.lessons.some(l=>l.stage==='Final project')?' · Final project included':''%></small><%}%>
+      </div>
+      <div class="course-progress">
+        <small><%=['trainer','student'].includes(user?.role)?c.done.length+'/':''%><%=c.lessons.length%> <%=c.lessons.length===1?'lesson':'lessons'%><%if(c.questions.length){%> · <%=c.attempts?'Best score '+c.best+'%':c.questions.length+(c.questions.length===1?' question':' questions')%><%}%></small>
+        <%if(['trainer','student'].includes(user?.role)){%><progress max="<%=c.lessons.length%>" value="<%=c.done.length%>" aria-label="Lessons completed"></progress><%}%>
+        <div class="link"><%=c.match?'Open '+c.lessons[c.match-1].title:c.done.length===c.lessons.length?'Review course':c.done.length?'Continue course':'Start course'%> <svg><use href="#arrow"/></svg></div>
+      </div>
+    </a>
+  <%}%>
+</section>
+<%-include('footer')%>

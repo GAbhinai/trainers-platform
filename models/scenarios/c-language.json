@@ -1,0 +1,326 @@
+{
+  "Compile and run": [
+    {
+      "question": "How can a school greet visitors?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    puts(\"Welcome to our school\");\n    return 0;\n}",
+      "output": "Welcome to our school",
+      "explanation": "puts writes the words inside the quotes on one line.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    },
+    {
+      "question": "How can a shop greet visitors?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    puts(\"Welcome to our shop\");\n    return 0;\n}",
+      "output": "Welcome to our shop",
+      "explanation": "puts writes the words inside the quotes on one line.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    }
+  ],
+  "Types and arithmetic": [
+    {
+      "question": "A bus has 3 rows of 4 seats. How many seats are there?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int groups = 3;\n    int each = 4;\n    printf(\"%d\", groups * each);\n    return 0;\n}",
+      "output": "12",
+      "explanation": "Multiply the number of groups by the number in each group. 3 times 4 is 12.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    },
+    {
+      "question": "A baker has 5 boxes of 2 cakes. How many cakes are there?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int groups = 5;\n    int each = 2;\n    printf(\"%d\", groups * each);\n    return 0;\n}",
+      "output": "10",
+      "explanation": "Multiply the number of groups by the number in each group. 5 times 2 is 10.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    }
+  ],
+  "Input and formatting": [
+    {
+      "question": "How can a clerk display the entered token 12?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) == 1)\n        printf(\"Token %d\", n);\n    return 0;\n}",
+      "output": "Token 12",
+      "explanation": "Type 12 and press Enter. scanf stores one integer and printf puts it beside the label.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable. Enter 12 and press Enter.",
+      "lang": "c"
+    },
+    {
+      "question": "How can a teacher display the entered mark 85?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) == 1)\n        printf(\"Mark %d\", n);\n    return 0;\n}",
+      "output": "Mark 85",
+      "explanation": "Type 85 and press Enter. scanf stores one integer and printf puts it beside the label.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable. Enter 85 and press Enter.",
+      "lang": "c"
+    }
+  ],
+  "Conditions and switch": [
+    {
+      "question": "A student scored 60. Is the mark at least 40?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int mark = 60;\n    if (mark >= 40) puts(\"Pass\");\n    else puts(\"Retry\");\n    return 0;\n}",
+      "output": "Pass",
+      "explanation": "60 is above the cutoff, so the first message runs.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    },
+    {
+      "question": "A student scored 35. Is the mark at least 40?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int mark = 35;\n    if (mark >= 40) puts(\"Pass\");\n    else puts(\"Retry\");\n    return 0;\n}",
+      "output": "Retry",
+      "explanation": "35 is below the cutoff, so the second message runs.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    }
+  ],
+  "Loops and termination": [
+    {
+      "question": "How can we number 3 tickets starting at 1?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    for (int n = 1; n <= 3; n++)\n        printf(\"%d \", n);\n    return 0;\n}",
+      "output": "1 2 3",
+      "explanation": "Print one number, add one and stop after 3.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    },
+    {
+      "question": "How can we number 4 desks starting at 1?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    for (int n = 1; n <= 4; n++)\n        printf(\"%d \", n);\n    return 0;\n}",
+      "output": "1 2 3 4",
+      "explanation": "Print one number, add one and stop after 4.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    }
+  ],
+  "Functions and scope": [
+    {
+      "question": "How many socks in 3 pairs?",
+      "code": "#include <stdio.h>\n\nint twice(int n) { return n * 2; }\n\nint main(void) {\n    printf(\"%d\", twice(3));\n    return 0;\n}",
+      "output": "6",
+      "explanation": "Each pair has two items. The function doubles 3 to 6.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    },
+    {
+      "question": "How many shoes in 5 pairs?",
+      "code": "#include <stdio.h>\n\nint twice(int n) { return n * 2; }\n\nint main(void) {\n    printf(\"%d\", twice(5));\n    return 0;\n}",
+      "output": "10",
+      "explanation": "Each pair has two items. The function doubles 5 to 10.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    }
+  ],
+  "Recursion": [
+    {
+      "question": "How many stars are in 3 rows if each row has one more than the last, starting at one?",
+      "code": "#include <stdio.h>\n\nint total(int n) {\n    if (n == 0) return 0;\n    return n + total(n - 1);\n}\n\nint main(void) {\n    printf(\"%d\", total(3));\n    return 0;\n}",
+      "output": "6",
+      "explanation": "Each call adds one row. At zero no rows remain. 3 + 2 + 1 gives 6.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    },
+    {
+      "question": "How many seats are in 4 rows if each row has one more than the last, starting at one?",
+      "code": "#include <stdio.h>\n\nint total(int n) {\n    if (n == 0) return 0;\n    return n + total(n - 1);\n}\n\nint main(void) {\n    printf(\"%d\", total(4));\n    return 0;\n}",
+      "output": "10",
+      "explanation": "Each call adds one row. At zero no rows remain. 4 + 3 + 2 + 1 gives 10.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    }
+  ],
+  "Arrays and matrices": [
+    {
+      "question": "What was the second day's sales?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int days[] = {10, 20, 30};\n    printf(\"%d\", days[1]);\n    return 0;\n}",
+      "output": "20",
+      "explanation": "The first day is at index 0. Index 1 holds 20.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    },
+    {
+      "question": "What was the third day's attendance?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int days[] = {10, 20, 30};\n    printf(\"%d\", days[2]);\n    return 0;\n}",
+      "output": "30",
+      "explanation": "The first day is at index 0. Index 2 holds 30.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    }
+  ],
+  "Strings and buffers": [
+    {
+      "question": "How many letters are in the name Ravi?",
+      "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char text[] = \"Ravi\";\n    printf(\"%zu\", strlen(text));\n    return 0;\n}",
+      "output": "4",
+      "explanation": "strlen counts the four stored letters and skips the ending zero byte.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    },
+    {
+      "question": "How many letters are in the city Pune?",
+      "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char text[] = \"Pune\";\n    printf(\"%zu\", strlen(text));\n    return 0;\n}",
+      "output": "4",
+      "explanation": "strlen counts the four stored letters and skips the ending zero byte.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    }
+  ],
+  "Addresses and pointers": [
+    {
+      "question": "A shop has 8 boxes. How can a pointer add one?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int count = 8;\n    int *p = &count;\n    (*p)++;\n    printf(\"%d\", count);\n    return 0;\n}",
+      "output": "9",
+      "explanation": "p points to count. Increasing the value through p changes count itself.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    },
+    {
+      "question": "A class has 4 books. How can a pointer add one?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int count = 4;\n    int *p = &count;\n    (*p)++;\n    printf(\"%d\", count);\n    return 0;\n}",
+      "output": "5",
+      "explanation": "p points to count. Increasing the value through p changes count itself.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    }
+  ],
+  "Records and enums": [
+    {
+      "question": "How do we store a book and price together?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    struct Entry { char name[20]; int value; };\n    struct Entry e = {\"Math\", 50};\n    printf(\"%s %d\", e.name, e.value);\n    return 0;\n}",
+      "output": "Math 50",
+      "explanation": "The two fields keep the label and number together. A dot reads each field.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    },
+    {
+      "question": "How do we store a player and score together?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    struct Entry { char name[20]; int value; };\n    struct Entry e = {\"Ana\", 9};\n    printf(\"%s %d\", e.name, e.value);\n    return 0;\n}",
+      "output": "Ana 9",
+      "explanation": "The two fields keep the label and number together. A dot reads each field.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    }
+  ],
+  "Heap ownership": [
+    {
+      "question": "How can we reserve space for one score of 75?",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *p = malloc(sizeof *p);\n    if (!p) return 1;\n    *p = 75;\n    printf(\"%d\", *p);\n    free(p);\n    return 0;\n}",
+      "output": "75",
+      "explanation": "Reserve space for one integer, check the allocation, write the value, read it and release the space.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    },
+    {
+      "question": "How can we reserve space for one price of 20?",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *p = malloc(sizeof *p);\n    if (!p) return 1;\n    *p = 20;\n    printf(\"%d\", *p);\n    free(p);\n    return 0;\n}",
+      "output": "20",
+      "explanation": "Reserve space for one integer, check the allocation, write the value, read it and release the space.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    }
+  ],
+  "Linked lists": [
+    {
+      "question": "Which bus stop follows 1?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    struct Node { int id; struct Node *next; };\n    struct Node last = {2, NULL};\n    struct Node first = {1, &last};\n    printf(\"%d\", first.next->id);\n    return 0;\n}",
+      "output": "2",
+      "explanation": "Follow the first link once. The second node has id 2.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    },
+    {
+      "question": "Which page follows 5?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    struct Node { int id; struct Node *next; };\n    struct Node last = {6, NULL};\n    struct Node first = {5, &last};\n    printf(\"%d\", first.next->id);\n    return 0;\n}",
+      "output": "6",
+      "explanation": "Follow the first link once. The second node has id 6.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    }
+  ],
+  "Bit masks": [
+    {
+      "question": "Is ticket 7 odd or even?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 7;\n    puts((n & 1) ? \"Odd\" : \"Even\");\n    return 0;\n}",
+      "output": "Odd",
+      "explanation": "The final binary digit is 1 for 7. The mask keeps just that digit.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    },
+    {
+      "question": "Is seat 8 odd or even?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 8;\n    puts((n & 1) ? \"Odd\" : \"Even\");\n    return 0;\n}",
+      "output": "Even",
+      "explanation": "The final binary digit is 0 for 8. The mask keeps just that digit.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    }
+  ],
+  "Callbacks and sorting": [
+    {
+      "question": "Which is the smallest price in 8, 3, 5?",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint compare(const void *a, const void *b) {\n    int x = *(const int *)a, y = *(const int *)b;\n    return (x > y) - (x < y);\n}\n\nint main(void) {\n    int a[] = {8, 3, 5};\n    qsort(a, 3, sizeof a[0], compare);\n    printf(\"%d\", a[0]);\n    return 0;\n}",
+      "output": "3",
+      "explanation": "qsort asks compare which number belongs first. After sorting, index zero holds the minimum.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    },
+    {
+      "question": "Which is the smallest score in 9, 6, 7?",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint compare(const void *a, const void *b) {\n    int x = *(const int *)a, y = *(const int *)b;\n    return (x > y) - (x < y);\n}\n\nint main(void) {\n    int a[] = {9, 6, 7};\n    qsort(a, 3, sizeof a[0], compare);\n    printf(\"%d\", a[0]);\n    return 0;\n}",
+      "output": "6",
+      "explanation": "qsort asks compare which number belongs first. After sorting, index zero holds the minimum.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    }
+  ],
+  "File streams": [
+    {
+      "question": "How can a temporary file remember a note?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    FILE *f = tmpfile();\n    if (!f) return 1;\n    fputs(\"Hello\", f);\n    rewind(f);\n    char line[20];\n    if (fgets(line, sizeof line, f)) puts(line);\n    fclose(f);\n    return 0;\n}",
+      "output": "Hello",
+      "explanation": "Write the text and return to the beginning. Read it back before closing the temporary file.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    },
+    {
+      "question": "How can a temporary file remember a ticket?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    FILE *f = tmpfile();\n    if (!f) return 1;\n    fputs(\"A12\", f);\n    rewind(f);\n    char line[20];\n    if (fgets(line, sizeof line, f)) puts(line);\n    fclose(f);\n    return 0;\n}",
+      "output": "A12",
+      "explanation": "Write the text and return to the beginning. Read it back before closing the temporary file.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    }
+  ],
+  "Headers and debugging": [
+    {
+      "question": "How can we check a bill calculation during development?",
+      "code": "#include <stdio.h>\n#include <assert.h>\n\nint main(void) {\n    int total = 5 + 3;\n    assert(total == 8);\n    printf(\"%d\", total);\n    return 0;\n}",
+      "output": "8",
+      "explanation": "The assert header supplies a check. The expected sum matches, so printing continues.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    },
+    {
+      "question": "How can we check a score calculation during development?",
+      "code": "#include <stdio.h>\n#include <assert.h>\n\nint main(void) {\n    int total = 7 + 2;\n    assert(total == 9);\n    printf(\"%d\", total);\n    return 0;\n}",
+      "output": "9",
+      "explanation": "The assert header supplies a check. The expected sum matches, so printing continues.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    }
+  ],
+  "Gradebook CLI": [
+    {
+      "question": "What is the average of Ana's 60 and 80?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int marks[] = {60, 80};\n    double mean = (marks[0] + marks[1]) / 2.0;\n    printf(\"Ana %.1f\", mean);\n    return 0;\n}",
+      "output": "Ana 70.0",
+      "explanation": "The total is 140. Divide by two and show one decimal place.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    },
+    {
+      "question": "What is the average of Ravi's 80 and 90?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int marks[] = {80, 90};\n    double mean = (marks[0] + marks[1]) / 2.0;\n    printf(\"Ravi %.1f\", mean);\n    return 0;\n}",
+      "output": "Ravi 85.0",
+      "explanation": "The total is 170. Divide by two and show one decimal place.",
+      "run": "Save as main.c. Compile with gcc main.c -o main and run the main executable.",
+      "lang": "c"
+    }
+  ]
+}

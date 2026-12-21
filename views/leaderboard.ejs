@@ -1,0 +1,21 @@
+<%-include('header')%>
+<section class="wrap block rankings">
+<div class="eyebrow">Student learning</div>
+<h1>Leaderboard</h1>
+<p><strong><%=college?college.name:'Personal results'%></strong> · <%=college?'Only students from your college appear here.':'Ask your administrator to assign your college to see classmates.'%></p>
+<p>Each course adds your best test percentage as points, up to 100. Equal scores share a rank. Only active students with test results appear here.</p>
+<form class="actions" action="/leaderboard">
+<label>Rankings for<select name="course"><option value="">All courses</option>
+<%for(const c of options){%><option value="<%=c.slug%>" <%=selected===c?'selected':''%>><%=c.title%></option><%}%>
+</select></label><button class="btn">Show rankings</button>
+</form>
+<div class="metrics">
+<div><b><%=me?'#'+me.place:'—'%></b><small>Your rank</small></div>
+<div><b><%=me?.points??0%></b><small>Your points</small></div>
+<div><b><%=rows.length%></b><small>Students ranked</small></div>
+</div>
+<h2><%=selected?.title||'All courses'%></h2>
+<%if(!me){%><p>Take a <a href="/courses<%=selected?'/'+selected.slug+'/test':''%>">skill test</a> to join this leaderboard.</p><%}%>
+<%if(rows.length){%><table><thead><tr><th>Rank</th><th>Student</th><th>Tests</th><th>Points</th></tr></thead>
+<tbody><%for(const row of rows){%><tr class="<%=row===me?'mine':''%>"><td>#<%=row.place%></td><th scope="row"><%=row.name%><%=row===me?' (you)':''%></th><td><%=row.tests%></td><td><strong><%=row.points%></strong></td></tr><%}%></tbody></table><%}%>
+</section><%-include('footer')%>

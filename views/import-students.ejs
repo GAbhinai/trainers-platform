@@ -1,0 +1,36 @@
+<%-include('header')%>
+<section class="wrap block rankings bulk-students">
+<a href="/manage/students">← Students</a>
+<h1><%=created?'Students added':rows.length?'Review students':'Import students'%></h1>
+<%if(created){%>
+<p><%=rows.length%> accounts created. Download these passwords now and share each login privately. After leaving this page you can reset passwords from Students.</p>
+<button class="btn" id="download-logins" type="button">Download logins as CSV</button>
+<%}else{%>
+<form method="post" id="batch">
+<input type="hidden" name="csrf" value="<%=csrf%>">
+<%if(!rows.length){%>
+<p>Upload a UTF-8 CSV or paste up to 200 rows from Excel. Use the columns Name, Email and College in that order. Each student gets a unique password.</p>
+<a href="/students-template.csv" download>Download CSV template ↓</a>
+<%if(errors.length){%><div role="alert"><strong>No accounts created</strong><ul><%for(const e of errors){%><li><%=e%></li><%}%></ul></div><%}%>
+<label>Default college (optional)<input name="college" list="schools" value="<%=fallback%>" maxlength="140" placeholder="Used when a row has no college"></label>
+<datalist id="schools"><%for(const c of options){%><option value="<%=c.name%>"><%}%></datalist>
+<label>Choose CSV file<input id="upload-list" type="file" accept=".csv,.tsv,text/csv"></label>
+<label>Student rows<textarea rows="9" required name="rows" maxlength="150000" placeholder="Name,Email,College&#10;Asha,asha@example.com,City College"><%=raw%></textarea></label>
+<button class="btn" name="action" value="preview">Preview students</button>
+<%}else{%>
+<p>Review <%=rows.length%> students before creating accounts. No invitations will be sent. Password generation for large batches may take a few minutes.</p>
+<input type="hidden" name="college" value="<%=fallback%>">
+<textarea hidden name="rows"><%=raw%></textarea>
+<div class="actions"><button class="btn" name="action" value="create">Create <%=rows.length%> accounts</button><a href="/manage/students/import">Start over</a></div>
+<%}%>
+</form>
+<%}%>
+<%if(rows.length){%>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Email</th><th>College</th><%if(created){%><th>Password</th><%}%></tr></thead>
+<tbody><%for(const row of rows.sort((a,b)=>a.college.localeCompare(b.college))){%>
+<tr><td><%=row.name%></td><td><%=row.email%></td><td><%=row.college%></td><%if(created){%><td><code><%=row.password%></code></td><%}%></tr>
+<%}%></tbody></table></div>
+<%}%>
+</section>
+<script defer src="/students.js"></script>
+<%-include('footer')%>

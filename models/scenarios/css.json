@@ -1,0 +1,308 @@
+{
+  "Rules and stylesheets": [
+    {
+      "question": "How can a school color a class label?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n  <style>\n    p { color: blue; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Math</p>\n  </main>\n</body>\n</html>",
+      "output": "The school page shows blue text.",
+      "explanation": "The p selector changes the paragraph text color.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe color a menu label?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n  <style>\n    p { color: green; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Tea</p>\n  </main>\n</body>\n</html>",
+      "output": "The cafe page shows green text.",
+      "explanation": "The p selector changes the paragraph text color.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Cascade and inheritance": [
+    {
+      "question": "How can a school pass a color to a child?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n  <style>\n    body { color: purple; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Math</p>\n  </main>\n</body>\n</html>",
+      "output": "The school page shows purple text.",
+      "explanation": "The paragraph inherits its color from the body.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe pass a color to a child?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n  <style>\n    body { color: brown; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Tea</p>\n  </main>\n</body>\n</html>",
+      "output": "The cafe page shows brown text.",
+      "explanation": "The paragraph inherits its color from the body.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Selectors and states": [
+    {
+      "question": "How can a school highlight a subject on hover?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n  <style>\n    p:hover { background: gold; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Math</p>\n  </main>\n</body>\n</html>",
+      "output": "The school page shows a gold background on hover.",
+      "explanation": "The rule applies while the pointer is over the paragraph.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe highlight a drink on hover?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n  <style>\n    p:hover { background: pink; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Tea</p>\n  </main>\n</body>\n</html>",
+      "output": "The cafe page shows a pink background on hover.",
+      "explanation": "The rule applies while the pointer is over the paragraph.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Box sizing": [
+    {
+      "question": "How can a school give a notice breathing room?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n  <style>\n    p { border: 1px solid; padding: 10px; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Math</p>\n  </main>\n</body>\n</html>",
+      "output": "The school page shows 10 pixels of space inside a border.",
+      "explanation": "Padding separates the words from the border.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe give a notice breathing room?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n  <style>\n    p { border: 1px solid; padding: 20px; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Tea</p>\n  </main>\n</body>\n</html>",
+      "output": "The cafe page shows 20 pixels of space inside a border.",
+      "explanation": "Padding separates the words from the border.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Units and typography": [
+    {
+      "question": "How can a school make a title easier to read?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n  <style>\n    p { font-size: 24px; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Math</p>\n  </main>\n</body>\n</html>",
+      "output": "The school page shows 24 pixel text.",
+      "explanation": "The size applies only to matching paragraphs.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe make a title easier to read?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n  <style>\n    p { font-size: 28px; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Tea</p>\n  </main>\n</body>\n</html>",
+      "output": "The cafe page shows 28 pixel text.",
+      "explanation": "The size applies only to matching paragraphs.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Color and backgrounds": [
+    {
+      "question": "How can a school add a background to a notice?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n  <style>\n    p { background: lightblue; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Math</p>\n  </main>\n</body>\n</html>",
+      "output": "The school page shows a light blue background.",
+      "explanation": "The background fills the paragraph box.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe add a background to a notice?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n  <style>\n    p { background: beige; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Tea</p>\n  </main>\n</body>\n</html>",
+      "output": "The cafe page shows a beige background.",
+      "explanation": "The background fills the paragraph box.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Flow and positioning": [
+    {
+      "question": "How can a school shift a label to the right?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n  <style>\n    p { position: relative; left: 12px; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Math</p>\n  </main>\n</body>\n</html>",
+      "output": "The school page shows a label shifted 12 pixels right.",
+      "explanation": "Relative positioning moves the visible box but keeps its original space.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe shift a label to the right?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n  <style>\n    p { position: relative; left: 20px; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Tea</p>\n  </main>\n</body>\n</html>",
+      "output": "The cafe page shows a label shifted 20 pixels right.",
+      "explanation": "Relative positioning moves the visible box but keeps its original space.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Flexbox": [
+    {
+      "question": "How can a school put two labels side by side?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n  <style>\n    main { display: flex; gap: 10px; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Math</p>\n    <p>Art</p>\n  </main>\n</body>\n</html>",
+      "output": "The school page shows two labels with a 10 pixel gap.",
+      "explanation": "A flex row arranges both items along the same line.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe put two labels side by side?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n  <style>\n    main { display: flex; gap: 20px; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Tea</p>\n    <p>Milk</p>\n  </main>\n</body>\n</html>",
+      "output": "The cafe page shows two labels with a 20 pixel gap.",
+      "explanation": "A flex row arranges both items along the same line.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Grid tracks": [
+    {
+      "question": "How can a school create two equal columns?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n  <style>\n    main { display: grid; grid-template-columns: 1fr 1fr; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Math</p>\n    <p>Art</p>\n  </main>\n</body>\n</html>",
+      "output": "The school page shows two equal columns.",
+      "explanation": "Each column gets one share of the available width.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe create two equal columns?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n  <style>\n    main { display: grid; grid-template-columns: 1fr 1fr; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Tea</p>\n    <p>Milk</p>\n  </main>\n</body>\n</html>",
+      "output": "The cafe page shows two equal columns.",
+      "explanation": "Each column gets one share of the available width.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Media queries": [
+    {
+      "question": "How can a school change colors on small screens?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n  <style>\n    @media (max-width: 600px) { p { color: red; } }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Math</p>\n  </main>\n</body>\n</html>",
+      "output": "The school page shows red text when the window is at most 600 pixels wide.",
+      "explanation": "The browser checks the window width before applying the rule.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe change colors on small screens?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n  <style>\n    @media (max-width: 600px) { p { color: blue; } }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Tea</p>\n  </main>\n</body>\n</html>",
+      "output": "The cafe page shows blue text when the window is at most 600 pixels wide.",
+      "explanation": "The browser checks the window width before applying the rule.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Images and overflow": [
+    {
+      "question": "How can a school avoid text spilling out of a box?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n  <style>\n    p { width: 55px; overflow-wrap: anywhere; border: 1px solid; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>SchoolTimetable</p>\n  </main>\n</body>\n</html>",
+      "output": "The school page shows a long label wrapped inside its border.",
+      "explanation": "The word can break inside the fixed width.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe avoid text spilling out of a box?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n  <style>\n    p { width: 55px; overflow-wrap: anywhere; border: 1px solid; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>CoffeeSpecials</p>\n  </main>\n</body>\n</html>",
+      "output": "The cafe page shows a long label wrapped inside its border.",
+      "explanation": "The word can break inside the fixed width.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Custom properties and themes": [
+    {
+      "question": "How can a school reuse a brand color?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n  <style>\n    :root { --brand: teal; }\n    p { color: var(--brand); }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Math</p>\n  </main>\n</body>\n</html>",
+      "output": "The school page shows teal text.",
+      "explanation": "Changing the named color updates every rule that uses it.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe reuse a brand color?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n  <style>\n    :root { --brand: navy; }\n    p { color: var(--brand); }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Tea</p>\n  </main>\n</body>\n</html>",
+      "output": "The cafe page shows navy text.",
+      "explanation": "Changing the named color updates every rule that uses it.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Container queries": [
+    {
+      "question": "How can a school change a label inside a wide card?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n  <style>\n    main { container-type: inline-size; }\n    @container (width > 250px) { p { color: green; } }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Math</p>\n  </main>\n</body>\n</html>",
+      "output": "The school page shows green text when main is wider than 250 pixels.",
+      "explanation": "The rule measures the surrounding card.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe change a label inside a wide card?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n  <style>\n    main { container-type: inline-size; }\n    @container (width > 250px) { p { color: red; } }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Tea</p>\n  </main>\n</body>\n</html>",
+      "output": "The cafe page shows red text when main is wider than 250 pixels.",
+      "explanation": "The rule measures the surrounding card.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Stacking and layers": [
+    {
+      "question": "How can a school show a badge above another box?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n  <style>\n    p { position: absolute; padding: 15px; background: white; }\n    p:first-child { z-index: 2; background: gold; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Math</p>\n    <p>Art</p>\n  </main>\n</body>\n</html>",
+      "output": "The school page shows a gold badge on top.",
+      "explanation": "Both paragraphs start at the same point. The higher layer covers the second one.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe show a badge above another box?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n  <style>\n    p { position: absolute; padding: 15px; background: white; }\n    p:first-child { z-index: 2; background: pink; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Tea</p>\n    <p>Milk</p>\n  </main>\n</body>\n</html>",
+      "output": "The cafe page shows a pink badge on top.",
+      "explanation": "Both paragraphs start at the same point. The higher layer covers the second one.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Transitions and animation": [
+    {
+      "question": "How can a school fade a highlighted label on hover?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n  <style>\n    p { transition: color 1s; }\n    p:hover { color: blue; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Math</p>\n  </main>\n</body>\n</html>",
+      "output": "The school page shows text gradually turning blue on hover.",
+      "explanation": "The color change takes one second.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe fade a highlighted label on hover?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n  <style>\n    p { transition: color 1s; }\n    p:hover { color: red; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Tea</p>\n  </main>\n</body>\n</html>",
+      "output": "The cafe page shows text gradually turning red on hover.",
+      "explanation": "The color change takes one second.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Cascade layers": [
+    {
+      "question": "How can a school let a theme override defaults?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n  <style>\n    @layer base, theme;\n    @layer base { p { color: black; } }\n    @layer theme { p { color: navy; } }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Math</p>\n  </main>\n</body>\n</html>",
+      "output": "The school page shows navy text.",
+      "explanation": "The later theme layer wins for these normal rules.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe let a theme override defaults?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n  <style>\n    @layer base, theme;\n    @layer base { p { color: black; } }\n    @layer theme { p { color: green; } }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Tea</p>\n  </main>\n</body>\n</html>",
+      "output": "The cafe page shows green text.",
+      "explanation": "The later theme layer wins for these normal rules.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Adaptive dashboard": [
+    {
+      "question": "How can a school wrap dashboard cards on phones?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n  <style>\n    main { display: flex; flex-wrap: wrap; gap: 10px; }\n    p { width: 150px; background: lightblue; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Math</p>\n    <p>Art</p>\n  </main>\n</body>\n</html>",
+      "output": "The school page shows two cards that stack when the container is narrower than 310 pixels.",
+      "explanation": "The widths plus the gap require 310 pixels.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe wrap dashboard cards on phones?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n  <style>\n    main { display: flex; flex-wrap: wrap; gap: 10px; }\n    p { width: 150px; background: beige; }\n  </style>\n</head>\n<body>\n  <main>\n    <p>Tea</p>\n    <p>Milk</p>\n  </main>\n</body>\n</html>",
+      "output": "The cafe page shows two cards that stack when the container is narrower than 310 pixels.",
+      "explanation": "The widths plus the gap require 310 pixels.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ]
+}

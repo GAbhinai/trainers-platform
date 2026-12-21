@@ -1,0 +1,102 @@
+PRAGMA foreign_keys=ON;
+PRAGMA journal_mode=WAL;
+PRAGMA busy_timeout=5000;
+CREATE TABLE IF NOT EXISTS website_settings (
+ id INTEGER PRIMARY KEY CHECK(id=1),
+ name TEXT NOT NULL CHECK(length(name) BETWEEN 1 AND 48)
+);
+CREATE TABLE IF NOT EXISTS homepage_images (
+ slot TEXT PRIMARY KEY CHECK(slot IN ('speaker','mentor','workshop')),
+ image BLOB NOT NULL,
+ alt TEXT NOT NULL,
+ version TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS trainer_photos (
+ trainer INTEGER PRIMARY KEY REFERENCES trainers(id) ON DELETE CASCADE,
+ image BLOB NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS accounts (
+ id INTEGER PRIMARY KEY, email TEXT UNIQUE COLLATE NOCASE NOT NULL,
+ hash TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('admin','trainer','author','student')),
+ active INTEGER NOT NULL DEFAULT 1 CHECK(active IN (0,1))
+);
+CREATE TABLE IF NOT EXISTS colleges (
+ id INTEGER PRIMARY KEY, name TEXT UNIQUE COLLATE NOCASE NOT NULL
+);
+CREATE TABLE IF NOT EXISTS students (
+ id INTEGER PRIMARY KEY REFERENCES accounts ON DELETE CASCADE, name TEXT NOT NULL,
+ college_id INTEGER REFERENCES colleges(id)
+);
+CREATE TABLE IF NOT EXISTS sessions (
+ token TEXT PRIMARY KEY, account INTEGER REFERENCES accounts ON DELETE CASCADE,
+ csrf TEXT NOT NULL, expires INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS expiry ON sessions(expires);
+CREATE TABLE IF NOT EXISTS trainers (
+ id INTEGER PRIMARY KEY REFERENCES accounts ON DELETE CASCADE,
+ name TEXT NOT NULL, title TEXT NOT NULL, city TEXT NOT NULL, experience INTEGER NOT NULL CHECK(experience BETWEEN 0 AND 80),
+ skills TEXT NOT NULL, bio TEXT NOT NULL, photo TEXT NOT NULL, portrait TEXT,
+ portfolio TEXT NOT NULL DEFAULT '', linkedin TEXT NOT NULL DEFAULT '', instagram TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS courses (
+ id INTEGER PRIMARY KEY, trainer INTEGER NOT NULL REFERENCES trainers ON DELETE CASCADE,
+ subject TEXT NOT NULL, audience TEXT NOT NULL, level TEXT NOT NULL, prerequisites TEXT NOT NULL,
+ duration TEXT NOT NULL, mode TEXT NOT NULL, outcomes TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS projects (
+ id INTEGER PRIMARY KEY, trainer INTEGER NOT NULL REFERENCES trainers ON DELETE CASCADE,
+ name TEXT NOT NULL, role TEXT NOT NULL, duration TEXT NOT NULL, tools TEXT NOT NULL, description TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS training (
+ id INTEGER PRIMARY KEY, trainer INTEGER NOT NULL REFERENCES trainers ON DELETE CASCADE,
+ college TEXT NOT NULL, year INTEGER NOT NULL, subject TEXT NOT NULL, duration TEXT NOT NULL,
+ mode TEXT NOT NULL, size INTEGER NOT NULL CHECK(size>0), notes TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS freelance (
+ id INTEGER PRIMARY KEY, trainer INTEGER NOT NULL REFERENCES trainers ON DELETE CASCADE,
+ client TEXT NOT NULL, start TEXT NOT NULL, end TEXT NOT NULL CHECK(end>=start), details TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS inquiries (
+ id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, message TEXT NOT NULL,
+ created TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS lesson_progress (
+ trainer INTEGER NOT NULL REFERENCES accounts ON DELETE CASCADE,
+ course TEXT NOT NULL, lesson INTEGER NOT NULL CHECK(lesson>0),
+ completed TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY(trainer,course,lesson)
+);
+CREATE TABLE IF NOT EXISTS skill_attempts (
+ id INTEGER PRIMARY KEY, trainer INTEGER NOT NULL REFERENCES accounts ON DELETE CASCADE,
+ course TEXT NOT NULL, answers TEXT NOT NULL,
+ score INTEGER NOT NULL CHECK(score BETWEEN 0 AND total), total INTEGER NOT NULL CHECK(total>0),
+ submitted TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS trainer_attempts ON skill_attempts(trainer, course, id);
+CREATE TABLE IF NOT EXISTS library_courses (
+ id INTEGER PRIMARY KEY,
+ title TEXT NOT NULL UNIQUE COLLATE NOCASE,
+ category TEXT NOT NULL,
+ minutes INTEGER NOT NULL CHECK(minutes BETWEEN 1 AND 10080),
+ summary TEXT NOT NULL,
+ lessons TEXT NOT NULL CHECK(json_valid(lessons) AND json_array_length(lessons)>0),
+ questions TEXT NOT NULL CHECK(json_valid(questions)),
+ published INTEGER NOT NULL DEFAULT 1 CHECK(published IN (0,1))
+);
+CREATE TABLE IF NOT EXISTS catalog_edits (
+ slug TEXT PRIMARY KEY,
+ course INTEGER UNIQUE NOT NULL REFERENCES library_courses(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS authors (
+ id INTEGER PRIMARY KEY REFERENCES accounts ON DELETE CASCADE,
+ name TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS course_events (
+ id INTEGER PRIMARY KEY, course INTEGER NOT NULL REFERENCES library_courses,
+ actor INTEGER NOT NULL REFERENCES accounts,
+ action TEXT NOT NULL CHECK(action IN ('Created','Edited','Published','Unpublished')),
+ title TEXT NOT NULL, changes TEXT NOT NULL CHECK(json_valid(changes)),
+ occurred TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS course_history ON course_events(course,id);

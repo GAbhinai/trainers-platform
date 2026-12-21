@@ -1,0 +1,116 @@
+<%-include('header')%>
+<div class="wrap reader-bar">
+  <div class="actions"><a href="/courses">Courses</a><span aria-hidden="true">/</span><strong><%=course.title%></strong></div>
+  <%if(editUrl){%><div class="actions"><a class="link" href="<%=editUrl%>">Edit course</a><a class="btn small" href="<%=editUrl%>?lesson=<%=number%>"><svg><use href="#pencil"/></svg>Edit this lesson</a></div>
+  <%}else if(course.questions.length){%><a class="link" href="<%=base%>/test"><svg><use href="#shield"/></svg>Take skill test</a><%}%>
+</div>
+<div class="wrap block study">
+  <aside>
+    <div class="course-head">
+    <div class="course-kind"><svg><use href="#book"/></svg><%=course.category%></div>
+    <h2><%=course.title%></h2>
+    <%if(trainer){%>
+    <small><%=course.done.length%> of <%=course.lessons.length%> lessons complete</small>
+    <progress max="<%=course.lessons.length%>" value="<%=course.done.length%>" aria-label="Lessons completed"></progress>
+    <%}else{%><small><%=course.lessons.length%> lessons · <%=course.minutes%> min</small><%}%>
+    </div>
+    <%if(course.preparation?.length){%><details class="chapter prep"><summary>Recommended background</summary>
+<%for(const item of course.preparation){%><a href="/courses/<%=item.slug%>"><%=item.title%></a> <%}%></details><%}%>
+    <details class="lesson-list" open><summary>Course outline</summary><div class="syllabus">
+    <%course.lessons.forEach((l,i)=>{%>
+      <%if(l.stage && l.stage!==course.lessons[i-1]?.stage){%><details class="chapter" <%=l.stage===lesson.stage?'open':''%>><summary><%=l.stage%></summary><%}%>
+      <a href="<%=base%>?lesson=<%=i+1%>" <%-number===i+1?'aria-current="step"':''%>><span><%=course.done.includes(i+1)?'✓':i+1%></span><%=l.title%></a>
+      <%if(l.stage && l.stage!==course.lessons[i+1]?.stage){%></details><%}%>
+    <%})%>
+    <%if(course.questions.length){%><a href="<%=base%>/test"><svg><use href="#shield"/></svg>Take skill test</a><%}else{%><a href="/courses">Browse more courses</a><%}%>
+    </div></details>
+    <%if(history.length){%><h3>Recent scores</h3>
+    <%for(const item of history){%><a class="row attempt" href="<%=base%>/results/<%=item.id%>"><%=item.submitted.slice(0,16)%> UTC <b><%=item.score%>/<%=item.total%></b></a><%}%><%}%>
+  </aside>
+  <section>
+    <div class="lesson-meta"><span>Lesson <%=number%> of <%=course.lessons.length%></span><%=lesson.stage||course.category%></div>
+    <h1><%=lesson.title%></h1>
+    <%if(trainer&&course.done.length===course.lessons.length){%><strong class="right">✓ Course completed</strong><%}%>
+    <% const paragraphs = lesson.body.split(/\r?\n\s*\r?\n/)
+       const walkthrough = paragraphs.length === 3 && lesson.example ? paragraphs.pop() : null %>
+    <% if (lesson.basic) { %>
+      <div class="basic-example">
+        <h2><%=lesson.basic.label%></h2>
+        <pre><%=lesson.basic.example%></pre>
+        <p><%=lesson.basic.why%></p>
+      </div>
+    <% } %>
+    <% for (const paragraph of paragraphs) { %>
+      <p class="prose lesson-explanation"><%=paragraph%></p>
+    <% } %>
+    <% if (scenarios.length) { %>
+      <section class="scenarios" aria-label="Worked examples">
+        <h2>Worked examples</h2>
+        <% scenarios.forEach((item, i) => { %>
+          <details class="scenario" <%=i === 0 ? 'open' : ''%>>
+            <summary>
+              <span>Scenario <%= i + 1 %> · Question</span>
+              <%= item.question %>
+            </summary>
+            <div class="scenario-body">
+              <p><%= item.run %></p>
+              <div class="scenario-bar">
+                <strong><%=item.lang === 'text' ? 'Activity' : 'Full code'%></strong>
+                <button class="link" type="button" hidden data-copy-program="program-<%= i %>" aria-live="polite">Copy <%=item.lang === 'text' ? 'activity' : 'code'%></button>
+              </div>
+              <pre id="program-<%= i %>"><code><%= item.code %></code></pre>
+              <h3>Expected output</h3>
+              <pre class="scenario-output"><%= item.output %></pre>
+              <h3>Explanation</h3>
+              <p><%= item.explanation %></p>
+            </div>
+          </details>
+        <% }) %>
+      </section>
+    <% } %>
+    <% if (lesson.basic && lesson.example) { %>
+      <details class="extended-example"><summary>Show full example</summary>
+    <% } %>
+    <%if(lesson.setup){%><p><%=lesson.setup%></p><%}%>
+    <%if(lesson.example){%>
+    <div class="row example-title"><strong><svg><use href="#terminal"/></svg><%=lesson.stage==='Final project'?'Project example':'Example'%></strong>
+    <button type="button" class="link" id="copy-example" hidden aria-live="polite"><svg><use href="#copy"/></svg>Copy example</button></div>
+    <pre id="example" class="<%=course.slug==='workshops'?'plain':''%>"><%=lesson.example%></pre><%}%>
+    <%if(lesson.output){%><p><strong>Expected output</strong> <code><%=lesson.output%></code></p><%}%>
+    <% if (walkthrough) { %>
+      <div class="lesson-walkthrough">
+        <h2>How it works</h2>
+        <p class="prose"><%=walkthrough%></p>
+      </div>
+    <% } %>
+    <%const pairIndex=paired?.lessons.findIndex(l=>l.title===lesson.title);if(lesson.output&&pairIndex>=0){%>
+    <a href="/courses/<%=paired.slug%>?lesson=<%=pairIndex+1%>">See this example in <%=course.slug==='java-dsa'?'Python':'Java'%></a><%}%>
+    <% if (lesson.basic && lesson.example) { %></details><% } %>
+    <%if(lesson.practice){%><div class="practice"><h3><svg><use href="#pencil"/></svg><%=lesson.stage==='Final project'?'Project brief':'Try it yourself'%></h3>
+      <p><%=lesson.practice%></p>
+      <%if(lesson.answer){%><details><summary><%=lesson.stage==='Final project'?'Check your project':'Show solution'%></summary><p><%=lesson.answer%></p></details><%}%>
+    </div><%}%>
+    <%for(const topic of lesson.topics||[]){%>
+    <div class="subtopic">
+      <div class="eyebrow">Explore further</div>
+      <h2><%=topic.title%></h2>
+      <p class="prose"><%=topic.body%></p>
+      <div class="practice"><h3>Practice task</h3><p><%=topic.practice%></p>
+        <details><summary>Show solution</summary><p><%=topic.answer%></p></details>
+      </div>
+    </div>
+    <%}%>
+    <%if(!user){%><p class="save-note"><a href="/login">Sign in</a> to save your progress.</p><%}%>
+    <div class="row lesson-end">
+      <%if(number>1){%><a href="<%=base%>?lesson=<%=number-1%>">← Previous lesson</a><%}%>
+      <%if(trainer&&!course.done.includes(number)){%>
+      <form method="post" action="<%=base%>/complete">
+        <input type="hidden" name="revision" value="<%=course.revision||0%>"><input type="hidden" name="csrf" value="<%=csrf%>"><input type="hidden" name="lesson" value="<%=number%>">
+        <button class="btn"><%=course.done.length===course.lessons.length-1?(course.questions.length?'Complete & take test':'Complete course'):'Complete & continue'%> <svg><use href="#arrow"/></svg></button>
+      </form>
+      <%}else if(number<course.lessons.length){%><a class="btn" href="<%=base%>?lesson=<%=number+1%>">Next lesson →</a>
+      <%}else if(course.questions.length){%><a class="btn" href="<%=base%>/test">Take skill test →</a><%}else{%><a class="btn" href="/courses">All courses →</a><%}%>
+    </div>
+  </section>
+</div>
+<%-include('footer')%>

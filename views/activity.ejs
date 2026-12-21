@@ -1,0 +1,23 @@
+<%-include('header')%>
+<section class="wrap block">
+  <a href="/manage/library">← Shared courses</a>
+  <div class="row library-title"><h1>Course activity</h1><a href="<%=id?'/manage/activity':'/manage/authors'%>"><%=id?'All activity':'Course authors'%></a></div>
+  <p>Author and admin changes are listed newest first. Times are shown in India Standard Time.</p>
+  <%if(!events.length){%><p>No activity recorded yet.</p><%}%>
+  <%for(const event of events){const changes=JSON.parse(event.changes)%>
+    <article class="card">
+      <div class="row"><h3><%=event.action%> · <%=event.title%></h3><small><%=new Date(event.occurred.replace(' ','T')+'Z').toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'medium'})%> IST</small></div>
+      <p><b><%=event.name||'Admin'%></b> · <%=event.email%></p>
+      <%if(changes.length){%>
+      <details class="change-list"><summary>View <%=changes.length%> changed field<%=changes.length===1?'':'s'%></summary>
+        <%for(const change of changes){%>
+        <div class="change"><b><%=change.field%></b>
+          <%if(change.before){%><small>Before</small><div class="prose"><%=change.before%></div><%}%>
+          <small><%=change.before?'After':'Added'%></small><div class="prose"><%=change.after||'Removed'%></div>
+        </div><%}%>
+      </details><%}%>
+    </article>
+  <%}%>
+  <%const link='/manage/activity?'+(id?'course='+id+'&':'')+'page='%>
+  <p class="actions"><%if(page>1){%><a href="<%=link+(page-1)%>">Newer</a><%}if(more){%><a href="<%=link+(page+1)%>">Older</a><%}%></p>
+</section><%-include('footer')%>

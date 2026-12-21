@@ -1,0 +1,302 @@
+.change-list summary,
+.bulk summary {
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+}
+.change {
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+  margin-top: 10px;
+}
+.change small {
+  margin: 10px 0 2px;
+}
+.studio {
+  max-width: 850px;
+}
+.studio [hidden] {
+  display: none !important;
+}
+.studio-steps {
+  display: flex;
+  padding: 6px;
+  gap: 6px;
+  background: #e5e9f0;
+  border-radius: 14px;
+  margin: 24px 0 32px;
+}
+.studio-steps button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex: 1;
+  font-size: 16px;
+  font-weight: 650;
+  color: #4a566a;
+  padding: 11px 0;
+  border-radius: 10px;
+  background: none;
+  border: 0;
+}
+.studio-steps button[aria-current="step"] {
+  color: var(--accent);
+  background: white;
+  box-shadow: 0 2px 6px #102c3012;
+}
+.studio-steps span {
+  display: grid;
+  place-items: center;
+  background: #ffffffaa;
+  border-radius: 50%;
+  height: 25px;
+  width: 25px;
+  font-size: 14px;
+}
+.studio-steps [aria-current="step"] span {
+  background: var(--accent);
+  color: white;
+}
+.studio .panel h2 {
+  margin: 0;
+  font-size: 26px;
+}
+.studio .panel p {
+  margin: 7px 0 15px;
+}
+.studio .fields {
+  margin-top: 16px;
+}
+.studio .fields h3 {
+  margin: 0;
+}
+.studio .publish {
+  justify-content: flex-end;
+}
+.studio #back-step {
+  margin-right: auto;
+}
+.studio button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.studio .bulk {
+  border: 1px dashed #97a5ba;
+  border-radius: 12px;
+  padding: 15px 18px;
+  background: #fff;
+}
+.studio .bulk textarea {
+  margin: 12px 0;
+}
+.studio .bulk small:not(:empty) {
+  margin-top: 10px;
+}
+.studio [data-action="up"],
+.studio [data-action="down"] {
+  font-size: 21px;
+}
+.studio #publication {
+  margin-top: 14px;
+  text-align: right;
+}
+#course-preview {
+  width: min(90%, 760px);
+  max-height: 86vh;
+  padding: 28px;
+  border: 0;
+  border-radius: 18px;
+  color: var(--ink);
+}
+#course-preview::backdrop {
+  background: #09233088;
+}
+#course-preview form {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+#course-preview p,
+#course-preview pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#course-preview pre {
+  background: var(--surface);
+  padding: 14px;
+}
+#course-preview h3 {
+  margin-top: 26px;
+}
+@media (max-width: 600px) {
+  .studio-steps button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .studio-steps span {
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+  }
+  .studio .publish {
+    gap: 10px;
+    font-size: 14px;
+  }
+  .studio .btn {
+    padding: 11px;
+    font-size: 14px;
+  }
+  .studio .fields {
+    padding: 16px;
+  }
+  .studio .fields .actions {
+    gap: 13px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 420px) {
+  .studio .publish {
+    gap: 8px;
+  }
+  .studio .publish .btn {
+    padding-inline: 12px;
+  }
+  .studio .publish svg {
+    display: none;
+  }
+  .studio-steps {
+    gap: 2px;
+  }
+  .studio-steps button {
+    font-size: 12px;
+  }
+  .studio .row.library-title {
+    gap: 12px;
+  }
+  .studio .library-title h1 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 360px) {
+  .studio-steps span {
+    display: none;
+  }
+}
+.admin-title {
+  margin: 14px 0 30px;
+}
+.admin-home h2 {
+  font-size: clamp(24px, 2.6vw, 34px);
+}
+.account-row .person img,
+.account-row .initial {
+  width: 58px;
+  height: 58px;
+}
+.account-row .actions {
+  gap: 24px;
+}
+.account-row {
+  padding-block: 17px;
+}
+.account-row .person h3 {
+  font-size: 19px;
+}
+.account-row .status {
+  font-size: 13px;
+  color: var(--grey);
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #f0f1f4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.account-row .status:before {
+  content: "";
+  background: currentColor;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.account-row .enabled {
+  background: #e6f6ed;
+  color: #176440;
+}
+.account-row .link {
+  font-weight: 520;
+}
+.shared-library .btn:hover {
+  color: var(--ink);
+  background: #ffdd88;
+}
+.shared-library .actions {
+  gap: 18px;
+  font-size: 15px;
+}
+@media (max-width: 760px) {
+  .account-row .actions {
+    width: 100%;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    justify-content: space-between;
+    gap: 9px;
+    font-size: 14px;
+  }
+  .shared-library .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 10px;
+  }
+  .shared-library .actions a {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .shared-library .actions .btn {
+    padding-inline: 10px;
+  }
+  .admin-title .actions {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .account-row .status {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 360px) {
+  .shared-library .actions {
+    display: flex;
+  }
+  .account-row {
+    padding-inline: 13px;
+  }
+}
+.studio .edit-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  margin-bottom: 12px;
+}
+.edit-toolbar strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.edit-toolbar button {
+  flex: none;
+}
+.studio .entries .card,
+.studio .entries :is(input, textarea, select) {
+  scroll-margin-top: 92px;
+}

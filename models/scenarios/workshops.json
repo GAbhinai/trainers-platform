@@ -1,0 +1,56 @@
+{
+  "Set a measurable goal": [
+    {
+      "question": "How can a trainer check a typing skill?",
+      "code": "Give each learner a blank document.\nAsk them to type Hello within one minute.\nCompare the answer with the target.",
+      "output": "Hello within one minute.",
+      "explanation": "The observable action is typing one word. The time and correct result make the goal measurable.",
+      "run": "Use this short facilitator script with a learner.",
+      "lang": "text"
+    },
+    {
+      "question": "How can a trainer check a addition skill?",
+      "code": "Give each learner two numbers, 2 and 3.\nAsk them to write their sum within one minute.\nCompare the answer with the target.",
+      "output": "5 within one minute.",
+      "explanation": "The observable action is adding two numbers. The time and correct result make the goal measurable.",
+      "run": "Use this short facilitator script with a learner.",
+      "lang": "text"
+    }
+  ],
+  "Move from a demo to practice": [
+    {
+      "question": "How can learners practice addition?",
+      "code": "Model 1 + 1 = 2.\nPractice 2 + 1 together.\nAsk each learner to add 3 and 1 alone.",
+      "output": "4",
+      "explanation": "The final attempt changes the situation and removes prompts.",
+      "run": "Use this short facilitator script with a learner.",
+      "lang": "text"
+    },
+    {
+      "question": "How can learners practice greeting a customer?",
+      "code": "Model a polite welcome.\nPractice a greeting together.\nAsk each learner to greet a new visitor alone.",
+      "output": "One independent greeting such as Welcome to our shop.",
+      "explanation": "The final attempt changes the situation and removes prompts.",
+      "run": "Use this short facilitator script with a learner.",
+      "lang": "text"
+    }
+  ],
+  "Give actionable feedback": [
+    {
+      "question": "How do we correct an incomplete greeting?",
+      "code": "Read the attempt Hi.\nAsk the learner to add the visitor’s name Ana.\nAsk for a revised answer.",
+      "output": "Hi Ana",
+      "explanation": "The feedback gives one action the learner can try immediately.",
+      "run": "Use this short facilitator script with a learner.",
+      "lang": "text"
+    },
+    {
+      "question": "How do we correct an arithmetic mistake?",
+      "code": "Read the attempt 2 + 3 = 6.\nAsk the learner to count three steps after 2.\nAsk for a revised answer.",
+      "output": "2 + 3 = 5",
+      "explanation": "The feedback gives one action the learner can try immediately.",
+      "run": "Use this short facilitator script with a learner.",
+      "lang": "text"
+    }
+  ]
+}

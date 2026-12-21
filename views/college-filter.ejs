@@ -1,0 +1,5 @@
+<label>College<select name="college">
+<option value="">All colleges</option>
+<option value="0" <%=selected===0?'selected':''%>>Unassigned</option>
+<%for(const c of colleges){%><option value="<%=c.id%>" <%=selected===c.id?'selected':''%>><%=c.name%></option><%}%>
+</select></label>

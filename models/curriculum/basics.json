@@ -1,0 +1,1302 @@
+{
+  "c-language": {
+    "Compile and run": {
+      "example": "puts(\"Hi\");",
+      "why": "puts prints Hi and moves to a new line. Try changing Hi to Hello."
+    },
+    "Types and arithmetic": {
+      "example": "int sum = 2 + 3;\nprintf(\"%d\", sum);",
+      "why": "The plus sign adds two numbers. The box named sum holds 5, so the screen shows 5."
+    },
+    "Input and formatting": {
+      "example": "int age = 0;\nscanf(\"%d\", &age);\nprintf(\"%d\", age);",
+      "why": "Type 8 and press Enter. scanf stores 8 in age and printf shows it."
+    },
+    "Conditions and switch": {
+      "example": "if (5 > 2) puts(\"Yes\");",
+      "why": "Five is greater than two, so the program prints Yes."
+    },
+    "Loops and termination": {
+      "example": "for (int i = 1; i <= 3; i++)\n    printf(\"%d \", i);",
+      "why": "Start at 1. Print the number and add 1 each time. The result is 1 2 3."
+    },
+    "Functions and scope": {
+      "example": "int twice(int x) { return x + x; }",
+      "why": "Calling twice(3) gives back 3 + 3, which is 6."
+    },
+    "Recursion": {
+      "example": "int count(int n) {\n    if (n == 0) return 0;\n    return 1 + count(n - 1);\n}",
+      "why": "count(2) asks for count(1), which asks for count(0). At zero we stop. Adding the two ones gives 2."
+    },
+    "Arrays and matrices": {
+      "example": "int a[] = {4, 8};\nprintf(\"%d\", a[0]);",
+      "why": "Counting positions starts at 0. The first number is 4."
+    },
+    "Strings and buffers": {
+      "example": "char name[] = \"Ravi\";\nputs(name);",
+      "why": "The letters are stored together as text. The screen shows Ravi."
+    },
+    "Addresses and pointers": {
+      "example": "int x = 7;\nint *p = &x;\nprintf(\"%d\", *p);",
+      "why": "The address of x goes into p. Following that address with *p reads 7."
+    },
+    "Records and enums": {
+      "example": "struct Student { int age; };\nstruct Student s = {18};",
+      "why": "A student record has one field here. Read s.age to get 18."
+    },
+    "Heap ownership": {
+      "example": "int *p = malloc(sizeof(int));\nif (p) { *p = 5; free(p); }",
+      "why": "Ask for space for one integer. If that works, store 5 and give the space back. Include stdlib.h."
+    },
+    "Linked lists": {
+      "example": "4 -> 7 -> end",
+      "why": "Start at 4. Its link takes you to 7. There is no next item after 7."
+    },
+    "Bit masks": {
+      "example": "5 & 1",
+      "why": "In binary, 5 is 101. Keeping only its last bit gives 1, so 5 is odd."
+    },
+    "Callbacks and sorting": {
+      "example": "[3, 1] -> [1, 3]",
+      "why": "A comparison tells the sorter that 3 belongs after 1. Swapping them finishes this tiny list."
+    },
+    "File streams": {
+      "example": "FILE *f = fopen(\"hi.txt\", \"r\");\nif (f) fclose(f);",
+      "why": "Try opening a file for reading. Close it if the file opened successfully."
+    },
+    "Headers and debugging": {
+      "example": "#include <stdio.h>",
+      "why": "This header tells the compiler about printing functions such as puts."
+    },
+    "Gradebook CLI": {
+      "example": "int mark = 80;\nprintf(\"Mark = %d\", mark);",
+      "why": "Start your gradebook with one mark. The screen shows Mark = 80."
+    }
+  },
+  "java": {
+    "JDK and JVM": {
+      "example": "System.out.println(\"Hello\");",
+      "why": "This line prints Hello. Replace Hello with your name to see it on screen."
+    },
+    "Primitives and conversion": {
+      "example": "int age = 18;\nSystem.out.println(age + 1);",
+      "why": "age holds 18. Adding one prints 19."
+    },
+    "Input and branching": {
+      "example": "int age = 18;\nif (age >= 18) System.out.println(\"Adult\");",
+      "why": "The condition includes 18, so Adult appears."
+    },
+    "Loops and arrays": {
+      "example": "int[] a = {2, 4};\nfor (int n : a) System.out.println(n);",
+      "why": "Take one number at a time. First print 2, then print 4."
+    },
+    "Methods and strings": {
+      "example": "static String greet() { return \"Hi\"; }",
+      "why": "Calling greet() gives back the text Hi."
+    },
+    "Classes and constructors": {
+      "example": "class Cat { String name = \"Milo\"; }",
+      "why": "A new Cat starts with a name. Reading new Cat().name gives Milo."
+    },
+    "Inheritance and dispatch": {
+      "example": "class Dog extends Animal {}",
+      "why": "If Animal has a public eat() method, Dog can use it too."
+    },
+    "Interfaces and composition": {
+      "example": "interface Bell { void ring(); }",
+      "why": "Every class that implements Bell must provide ring() or inherit it, unless the class is abstract."
+    },
+    "Records and equality": {
+      "example": "record Point(int x) {}",
+      "why": "Two new Point(2) records compare equal with equals because their x values match."
+    },
+    "Exceptions and cleanup": {
+      "example": "try { Integer.parseInt(\"hi\"); }\ncatch (NumberFormatException e) { System.out.println(\"Use digits\"); }",
+      "why": "The word hi cannot become an integer. The catch block prints Use digits."
+    },
+    "Generics and collections": {
+      "example": "List<String> names = List.of(\"Ana\");",
+      "why": "This list holds text. names.get(0) reads Ana."
+    },
+    "Wildcards and sorting": {
+      "example": "int[] a = {3, 1};\nArrays.sort(a);",
+      "why": "The smaller number moves first. The array becomes [1, 3]."
+    },
+    "Lambdas and streams": {
+      "example": "List.of(2, 3).forEach(n -> System.out.println(n));",
+      "why": "For each number, run the instruction after the arrow. You see 2 then 3."
+    },
+    "Files and resources": {
+      "example": "Files.readString(Path.of(\"hi.txt\"))",
+      "why": "If hi.txt contains Hello, this expression reads Hello as text."
+    },
+    "Threads and shared state": {
+      "example": "new Thread(() -> System.out.println(\"Hi\")).start();",
+      "why": "Start a separate worker with one job. It prints Hi."
+    },
+    "Futures and errors": {
+      "example": "CompletableFuture.completedFuture(5).join()",
+      "why": "This future already has its answer. Reading it gives 5."
+    },
+    "Build and test": {
+      "example": "assertEquals(4, 2 + 2);",
+      "why": "The test expects 4. Adding 2 and 2 gives 4, so the test passes."
+    },
+    "Booking service": {
+      "example": "int seats = 2;\nseats--;",
+      "why": "One booking uses one seat. The number left is 1."
+    }
+  },
+  "python-programming": {
+    "Run a script": {
+      "example": "print(\"Hello\")",
+      "why": "Run this one line. Python shows Hello without the quotes."
+    },
+    "Numbers and types": {
+      "example": "print(2 + 3)",
+      "why": "Python adds 2 and 3 and prints 5."
+    },
+    "Booleans and branches": {
+      "example": "if 5 > 2:\n    print(\"Yes\")",
+      "why": "The condition is true, so Python prints Yes."
+    },
+    "Iteration": {
+      "example": "for n in [1, 2]:\n    print(n)",
+      "why": "The loop prints 1 and then 2 on the next line."
+    },
+    "Strings and slices": {
+      "example": "print(\"Hello\"[:2])",
+      "why": "Take the first two letters. The result is He."
+    },
+    "Lists and tuples": {
+      "example": "names = [\"Ana\", \"Ravi\"]\nprint(names[0])",
+      "why": "The first position is 0, so this prints Ana."
+    },
+    "Dictionaries and sets": {
+      "example": "person = {\"age\": 18}\nprint(person[\"age\"])",
+      "why": "Look up the label age to find 18."
+    },
+    "Functions and defaults": {
+      "example": "def double(n):\n    return n * 2\nprint(double(3))",
+      "why": "The function receives 3, multiplies by 2 and returns 6."
+    },
+    "Comprehensions and ordering": {
+      "example": "print([n + 1 for n in [1, 2]])",
+      "why": "Add 1 to each number. The new list is [2, 3]."
+    },
+    "Modules and environments": {
+      "example": "import math\nprint(math.sqrt(9))",
+      "why": "The math module supplies sqrt. The result is 3.0 because 3 times 3 is 9."
+    },
+    "Exceptions": {
+      "example": "try:\n    int(\"hi\")\nexcept ValueError:\n    print(\"Use a number\")",
+      "why": "Python cannot turn hi into a number, so it prints the helpful message."
+    },
+    "Files and CSV": {
+      "example": "with open(\"hi.txt\") as f:\n    print(f.read())",
+      "why": "Create hi.txt with the word Hello first. This reads and prints Hello, then closes the file."
+    },
+    "JSON and serialization": {
+      "example": "import json\nprint(json.loads('[1, 2]')[0])",
+      "why": "Convert the text into a Python list, then read its first number. The result is 1."
+    },
+    "Classes and dataclasses": {
+      "example": "class Dog:\n    name = \"Max\"\nprint(Dog.name)",
+      "why": "The class has a name shared by its instances. The screen shows Max."
+    },
+    "Generators and iteration": {
+      "example": "def numbers():\n    yield 1\n    yield 2\nprint(next(numbers()))",
+      "why": "The first request gets 1. The generator pauses at the first yield."
+    },
+    "Closures and decorators": {
+      "example": "def outer():\n    word = \"Hi\"\n    def say(): return word\n    return say\ngreet = outer()\nprint(greet())",
+      "why": "The returned function remembers word even after outer finishes. It prints Hi."
+    },
+    "Async tasks": {
+      "example": "import asyncio\nasync def hello():\n    print(\"Hi\")\nasyncio.run(hello())",
+      "why": "Define a task that prints Hi. The last line runs it."
+    },
+    "Type hints and tests": {
+      "example": "age: int = 18\nassert age > 0",
+      "why": "The hint says age should be a whole number. The check passes silently because 18 is positive."
+    },
+    "Results processor": {
+      "example": "marks = [10, 20]\nprint(sum(marks))",
+      "why": "Add two marks to get a total of 30."
+    }
+  },
+  "dsa": {
+    "Inputs and outputs": {
+      "example": "[2, 3] -> 5",
+      "why": "The input is two numbers. Add them to get one output, 5."
+    },
+    "Time and space complexity": {
+      "example": "[4, 7, 9] -> read first item",
+      "why": "Reading the first item takes one lookup even if the array grows to 100 items."
+    },
+    "Nested loops and invariants": {
+      "example": "[A, B] x [1, 2]",
+      "why": "For A, make A1 and A2. Repeat for B to get B1 and B2. Two rounds of two give four pairs."
+    },
+    "Dynamic arrays": {
+      "example": "[4] -> append 7 -> [4, 7]",
+      "why": "Adding at the end keeps 4 in place in the sequence and gives 7 the next position."
+    },
+    "Linear search": {
+      "example": "Find 6 in [2, 6, 9]",
+      "why": "Check 2, then 6. Stop at the second item because it matches."
+    },
+    "Prefix sums": {
+      "example": "[2, 3, 4] -> [2, 5, 9]",
+      "why": "Keep a running total. Start at 2, add 3 to reach 5, then add 4 to reach 9."
+    },
+    "Two pointers": {
+      "example": "[1, 3, 5]   target 6",
+      "why": "Point at the first and last numbers. Their sum is 1 + 5 = 6, so the pair is found."
+    },
+    "Sliding window": {
+      "example": "[1, 2, 3]   window size 2",
+      "why": "The first pair totals 3. Slide right by dropping 1 and adding 3. The new total is 5."
+    },
+    "Character frequencies and hashing": {
+      "example": "aba -> a = 2, b = 1",
+      "why": "Read each letter and add one to its count. The second a increases its count from 1 to 2."
+    },
+    "Linked lists": {
+      "example": "A -> B -> end",
+      "why": "A stores a link to B. Follow it once to reach B."
+    },
+    "Reversing links": {
+      "example": "A -> B   becomes   B -> A",
+      "why": "Remember B, remove the link from A and point B back to A. B is now first."
+    },
+    "Stacks": {
+      "example": "Push A, push B, pop",
+      "why": "Think of plates on a pile. B went on last, so B comes off first."
+    },
+    "Queues and deques": {
+      "example": "Join A, join B, serve",
+      "why": "Imagine a ticket line. A arrived first, so A gets served first."
+    },
+    "Monotonic stacks": {
+      "example": "[2, 5] -> next larger for 2 is 5",
+      "why": "Keep 2 waiting on a stack. When 5 arrives, remove 2 because its answer is now known."
+    },
+    "Binary search and lower bounds": {
+      "example": "Find 4 in [2, 4, 6]",
+      "why": "Check the middle of the sorted list. It is 4, so one check is enough."
+    },
+    "Insertion sort": {
+      "example": "[2, 4] + insert 3 -> [2, 3, 4]",
+      "why": "Move 4 right to make a gap. Place 3 between 2 and 4."
+    },
+    "Recursion and call frames": {
+      "example": "countdown(2) -> countdown(1) -> countdown(0)",
+      "why": "Each call asks for a smaller number. The rule at zero ends the calls."
+    },
+    "Merge sort": {
+      "example": "[3] + [1] -> [1, 3]",
+      "why": "Each half is already sorted. Take the smaller front number first, then the remaining number."
+    },
+    "Quicksort and partitioning": {
+      "example": "[3, 2, 1]   pivot 2",
+      "why": "Place 1 on the smaller side of 2 and 3 on the larger side. The result is [1, 2, 3]."
+    },
+    "Counting sort": {
+      "example": "[2, 1, 2] -> [1, 2, 2]",
+      "why": "Count one 1 and two 2s. Write each number that many times in increasing order."
+    },
+    "Binary trees and traversals": {
+      "example": "Root A, left B, right C",
+      "why": "Visit the root first, then its left and right children. This gives A, B, C."
+    },
+    "Binary search trees": {
+      "example": "Root 5, left 2, right 8",
+      "why": "To find 8, compare it with 5. It is larger, so go right."
+    },
+    "Heaps and top k": {
+      "example": "[4, 9, 2] -> largest 9",
+      "why": "A max heap keeps the largest value at its root. Read the root to find 9."
+    },
+    "Tries and prefixes": {
+      "example": "cat, car -> ca",
+      "why": "Both words follow c then a. At the next letter the paths split into t and r."
+    },
+    "Adjacency lists and breadth-first search": {
+      "example": "A -> B, C   and   B -> D",
+      "why": "Start at A. Visit its neighbors B and C before going farther to D."
+    },
+    "Depth-first search and components": {
+      "example": "A -- B     C",
+      "why": "Start at A and follow the link to B. C needs a new start, so there are two groups."
+    },
+    "Topological ordering": {
+      "example": "Learn letters -> Read words",
+      "why": "Letters must come first. An order that respects this requirement is a topological order."
+    },
+    "Dijkstra shortest paths": {
+      "example": "A to C costs 5. A to B costs 1. B to C costs 2.",
+      "why": "Going through B costs 1 + 2 = 3. This improves the direct cost of 5."
+    },
+    "Disjoint sets and minimum spanning trees": {
+      "example": "A-B costs 1, B-C costs 2, A-C costs 4",
+      "why": "Join A and B, then connect C through B. All three are connected for 3, so skip the extra edge."
+    },
+    "Greedy interval scheduling": {
+      "example": "9 to 10, 9 to 11, 10 to 11",
+      "why": "Choose the earliest finish at 10. You can then fit a second meeting from 10 to 11."
+    },
+    "Backtracking and subsets": {
+      "example": "Choose from [A]",
+      "why": "Skip A to get the empty set. Go back and take A to get the only other subset."
+    },
+    "Memoization and dynamic programming": {
+      "example": "2 + 3 = 5   saved",
+      "why": "If the same calculation is needed again, read the saved 5. Saving a result for reuse is memoization."
+    },
+    "Zero-one knapsack": {
+      "example": "Bag capacity 2 kg. Book 2 kg, pen 1 kg.",
+      "why": "Both together weigh 3 kg. Either one fits alone. Pick the more valuable item once."
+    },
+    "Longest common subsequence": {
+      "example": "ABC and AC -> AC",
+      "why": "Skip B in the first word. A and C appear in the same order in both words."
+    },
+    "Fenwick trees": {
+      "example": "Values [2, 3, 4]   sum through position 3",
+      "why": "A Fenwick tree stores the first pair total 5 and the third value 4. Combine those blocks to get 9."
+    },
+    "Course route planner": {
+      "example": "Basics 1 day -> Practice 2 days",
+      "why": "Practice starts after Basics. The two courses finish in 1 + 2 = 3 days."
+    }
+  },
+  "html": {
+    "Document anatomy": {
+      "example": "<h1>Hello</h1>",
+      "why": "The browser shows Hello as the main heading."
+    },
+    "Headings and text": {
+      "example": "<p>I like music.</p>",
+      "why": "The p tags mark one paragraph."
+    },
+    "Lists and definitions": {
+      "example": "<ul><li>Apple</li><li>Mango</li></ul>",
+      "why": "Each li makes one bullet. You see Apple and Mango."
+    },
+    "Links and paths": {
+      "example": "<a href=\"about.html\">About</a>",
+      "why": "Click About to open the file about.html in the same folder."
+    },
+    "Semantic landmarks": {
+      "example": "<main>My story</main>",
+      "why": "The main tag identifies the main content of the page."
+    },
+    "Images and captions": {
+      "example": "<img src=\"cat.jpg\" alt=\"A sleeping cat\">",
+      "why": "Place cat.jpg beside the page. The alt text describes the picture."
+    },
+    "Tables": {
+      "example": "<table><tr><td>Ravi</td></tr></table>",
+      "why": "The table contains one row with one cell showing Ravi."
+    },
+    "Form submission": {
+      "example": "<form><input name=\"city\"><button>Go</button></form>",
+      "why": "Type Pune and click Go. The browser adds city=Pune to the page address."
+    },
+    "Choices and groups": {
+      "example": "<label><input type=\"checkbox\"> Tea</label>",
+      "why": "Click Tea once to check it and again to clear it."
+    },
+    "Validation and feedback": {
+      "example": "<input type=\"email\" required>",
+      "why": "Inside a form, the browser asks for an email before allowing normal submission."
+    },
+    "Responsive sources": {
+      "example": "<img src=\"small.jpg\" srcset=\"large.jpg 2x\" alt=\"Lake\">",
+      "why": "A high-density display can use the larger image for a sharper lake photo."
+    },
+    "Audio and video": {
+      "example": "<audio controls src=\"song.mp3\"></audio>",
+      "why": "The browser provides a play button for your audio file."
+    },
+    "Disclosure and dialogs": {
+      "example": "<details><summary>Answer</summary>4</details>",
+      "why": "Click Answer to reveal 4."
+    },
+    "Templates and scripts": {
+      "example": "<template id=\"card\"><p>Hi</p></template>",
+      "why": "The browser keeps Hi ready for later. It stays hidden until the template content is used."
+    },
+    "Metadata and accessibility audit": {
+      "example": "<title>My school</title>",
+      "why": "The browser tab shows My school."
+    },
+    "Conference microsite": {
+      "example": "<h1>Tech Day</h1>\n<p>Monday at 10 am</p>",
+      "why": "Start the event page with a name and a time."
+    }
+  },
+  "css": {
+    "Rules and stylesheets": {
+      "example": "p { color: blue; }",
+      "why": "Every matching paragraph gets blue text."
+    },
+    "Cascade and inheritance": {
+      "example": "body { color: green; }",
+      "why": "A paragraph inside the body inherits green unless another rule sets its color."
+    },
+    "Selectors and states": {
+      "example": "button:hover { color: red; }",
+      "why": "Move the pointer over a button to turn its text red."
+    },
+    "Box sizing": {
+      "example": "div { padding: 10px; }",
+      "why": "Add ten pixels of space inside each edge of the box."
+    },
+    "Units and typography": {
+      "example": "p { font-size: 20px; }",
+      "why": "Set the paragraph text size to 20 pixels."
+    },
+    "Color and backgrounds": {
+      "example": "body { background: pink; }",
+      "why": "The page background turns pink."
+    },
+    "Flow and positioning": {
+      "example": "p { position: relative; left: 5px; }",
+      "why": "The paragraph moves five pixels right and keeps its original space."
+    },
+    "Flexbox": {
+      "example": ".menu { display: flex; }",
+      "why": "Two short links inside the menu sit side by side by default."
+    },
+    "Grid tracks": {
+      "example": ".box { display: grid; grid-template-columns: 1fr 1fr; }",
+      "why": "Two small items share the available width in two equal columns."
+    },
+    "Media queries": {
+      "example": "@media (max-width: 600px) { p { color: blue; } }",
+      "why": "At 600 pixels wide or less, paragraph text turns blue."
+    },
+    "Images and overflow": {
+      "example": "img { max-width: 100%; }",
+      "why": "A large picture shrinks to fit its container."
+    },
+    "Custom properties and themes": {
+      "example": ":root { --ink: navy; }\np { color: var(--ink); }",
+      "why": "Give navy a name and reuse it for paragraph text."
+    },
+    "Container queries": {
+      "example": ".card { container-type: inline-size; }\n@container (width > 300px) { h2 { color: blue; } }",
+      "why": "The heading turns blue when its card is wider than 300 pixels."
+    },
+    "Stacking and layers": {
+      "example": ".badge { position: relative; z-index: 2; }",
+      "why": "In the same stacking context this badge appears over a positioned sibling at level 1."
+    },
+    "Transitions and animation": {
+      "example": "button { transition: color 1s; }\nbutton:hover { color: red; }",
+      "why": "Hover over the button. The text changes to red over one second."
+    },
+    "Cascade layers": {
+      "example": "@layer base { p { color: blue; } }",
+      "why": "Put the paragraph rule in a named group called base."
+    },
+    "Adaptive dashboard": {
+      "example": ".cards { display: flex; flex-wrap: wrap; }",
+      "why": "Cards can move to a new row when space runs out."
+    }
+  },
+  "javascript": {
+    "Scripts and values": {
+      "example": "let score = 5;\nconsole.log(score);",
+      "why": "Store 5 and show it in the console."
+    },
+    "Conversion and comparisons": {
+      "example": "console.log(Number(\"2\") + 1);",
+      "why": "Turn the text into a number. Adding 1 gives 3."
+    },
+    "Conditions and defaults": {
+      "example": "if (3 > 1) console.log(\"Yes\");",
+      "why": "Three is greater than one, so the console shows Yes."
+    },
+    "Loops and arrays": {
+      "example": "for (const n of [1, 2]) console.log(n);",
+      "why": "Read each item once. The console shows 1 then 2."
+    },
+    "Functions and scope": {
+      "example": "function add(a, b) { return a + b; }\nconsole.log(add(2, 3));",
+      "why": "The function adds the two inputs and gives back 5."
+    },
+    "Objects and destructuring": {
+      "example": "const dog = { name: \"Max\" };\nconsole.log(dog.name);",
+      "why": "The dot reads one property. Its value is Max."
+    },
+    "Array pipelines": {
+      "example": "[1, 2].map(n => n * 2)",
+      "why": "Double each number to get [2, 4]."
+    },
+    "Maps and sets": {
+      "example": "new Set([1, 1, 2]).size",
+      "why": "The duplicate 1 is stored once. Two distinct numbers remain."
+    },
+    "DOM rendering": {
+      "example": "document.querySelector(\"p\").textContent = \"Hello\";",
+      "why": "On a page with a paragraph, the first paragraph now says Hello."
+    },
+    "Events and delegation": {
+      "example": "button.onclick = () => alert(\"Hi\");",
+      "why": "If button refers to a button element, clicking it shows Hi."
+    },
+    "Forms and storage": {
+      "example": "localStorage.setItem(\"city\", \"Pune\");",
+      "why": "The browser saves Pune under the name city for this site."
+    },
+    "Closures": {
+      "example": "function greet(name) { return () => name; }\nconst say = greet(\"Ana\");\nconsole.log(say());",
+      "why": "The inner function remembers Ana even after greet finishes."
+    },
+    "Classes and prototypes": {
+      "example": "class Cat { sound() { return \"Meow\"; } }",
+      "why": "Calling new Cat().sound() gives Meow."
+    },
+    "Modules and errors": {
+      "example": "export const price = 10;",
+      "why": "Other modules can import the value named price."
+    },
+    "Event loop and promises": {
+      "example": "Promise.resolve(5).then(n => console.log(n));",
+      "why": "When the result is ready, the callback prints 5."
+    },
+    "Fetch and cancellation": {
+      "example": "fetch(\"/hello.txt\").then(r => r.text()).then(console.log);",
+      "why": "If your server returns Hi in hello.txt, the console shows Hi."
+    },
+    "Testing and debouncing": {
+      "example": "console.assert(2 + 2 === 4);",
+      "why": "The check passes silently. Change 4 to 5 to see a failed check."
+    },
+    "Course finder": {
+      "example": "[\"Java\", \"HTML\"].filter(s => s.startsWith(\"J\"))",
+      "why": "Keep names starting with J. Only Java remains."
+    }
+  },
+  "mysql": {
+    "Local workspace": {
+      "example": "SELECT 2 + 3;",
+      "why": "Run this without a table. MySQL returns 5."
+    },
+    "Types and keys": {
+      "example": "CREATE TABLE pets (id INT PRIMARY KEY);",
+      "why": "Each pet needs a different whole number as its id."
+    },
+    "Insert and read": {
+      "example": "INSERT INTO pets VALUES (1);\nSELECT * FROM pets;",
+      "why": "On the empty pets table, add one row and read it back. You see 1."
+    },
+    "Filtering and sorting": {
+      "example": "SELECT * FROM pets WHERE id = 1;",
+      "why": "Keep only the row whose id is 1."
+    },
+    "Updates and deletes": {
+      "example": "UPDATE pets SET id = 2 WHERE id = 1;",
+      "why": "In a practice table with only id 1, change it to 2."
+    },
+    "Relationships and normalization": {
+      "example": "Pet 1 belongs to owner 7",
+      "why": "Keep the owner name in one place. The pet only needs the owner number 7."
+    },
+    "Joins": {
+      "example": "Pet owner_id = 7 + Owner id = 7 -> Ravi",
+      "why": "The matching numbers let a join show Ravi beside his pet."
+    },
+    "Aggregation": {
+      "example": "SELECT COUNT(*) FROM pets;",
+      "why": "If the table contains two pets, this returns 2."
+    },
+    "Subqueries and CTEs": {
+      "example": "SELECT (SELECT 5) + 1;",
+      "why": "The inner query returns 5. The outer one adds 1 to give 6."
+    },
+    "Set operations and views": {
+      "example": "SELECT 1 UNION SELECT 1;",
+      "why": "Both queries return 1. UNION keeps one copy."
+    },
+    "Window functions": {
+      "example": "SELECT id, ROW_NUMBER() OVER (ORDER BY id) FROM pets;",
+      "why": "For ids 3 and 8, the row numbers are 1 and 2."
+    },
+    "Indexes and plans": {
+      "example": "EXPLAIN SELECT * FROM pets WHERE id = 1;",
+      "why": "Ask how MySQL plans to find one pet using its key."
+    },
+    "Transactions and locking": {
+      "example": "START TRANSACTION;\nINSERT INTO pets VALUES (9);\nROLLBACK;",
+      "why": "On a transactional practice table with no id 9, the final line cancels the new row."
+    },
+    "Routines and triggers": {
+      "example": "CREATE PROCEDURE hello() SELECT 'Hi';\nCALL hello();",
+      "why": "Save a named action and call it to see Hi."
+    },
+    "Backups and permissions": {
+      "example": "SHOW GRANTS;",
+      "why": "Read the permissions of your current database account."
+    },
+    "Enrollment database": {
+      "example": "student_id = 1, course_id = 2",
+      "why": "One enrollment row means student 1 joined course 2."
+    }
+  },
+  "mongodb": {
+    "Documents and collections": {
+      "example": "db.pets.insertOne({name: \"Max\"})",
+      "why": "Save one document about a pet named Max."
+    },
+    "BSON and batches": {
+      "example": "db.pets.insertMany([{name: \"Mia\"}, {name: \"Leo\"}])",
+      "why": "One command adds two pets."
+    },
+    "Filters and projection": {
+      "example": "db.pets.find({name: \"Max\"})",
+      "why": "Show only pets named Max."
+    },
+    "Ordering and pagination": {
+      "example": "db.pets.find().sort({name: 1}).limit(1)",
+      "why": "Sort names from A to Z and show the first pet."
+    },
+    "Updates and removal": {
+      "example": "db.pets.updateOne({name: \"Max\"}, {$set: {age: 2}})",
+      "why": "Give the first matching Max an age of 2."
+    },
+    "Embedding and references": {
+      "example": "{ name: \"Max\", owner: { name: \"Ana\" } }",
+      "why": "Store the owner inside the pet document. Read owner.name to find Ana."
+    },
+    "Array operators": {
+      "example": "{ colors: [\"white\", \"black\"] }",
+      "why": "One pet can have two colors in a single list."
+    },
+    "Validation": {
+      "example": "Required field = name",
+      "why": "A document with just age fails a rule that requires a name."
+    },
+    "Aggregation stages": {
+      "example": "db.pets.aggregate([{ $count: \"total\" }])",
+      "why": "With three pets the result contains total equal to 3."
+    },
+    "Unwind and group": {
+      "example": "[\"red\", \"blue\"] -> red and blue",
+      "why": "Unwinding one document with two colors produces two documents, one per color."
+    },
+    "Lookup joins": {
+      "example": "Pet ownerId 2 -> Owner 2 named Ana",
+      "why": "A lookup uses the matching id to find Ana for this pet."
+    },
+    "Indexes and explain": {
+      "example": "db.pets.createIndex({ name: 1 })",
+      "why": "Build an alphabetical index to help find pets by name."
+    },
+    "Atomic reservations": {
+      "example": "db.rooms.updateOne({seats: 1}, {$inc: {seats: -1}})",
+      "why": "In a one-room example, a booking changes 1 to 0. A second attempt no longer matches."
+    },
+    "Transactions and replication": {
+      "example": "Pay 5 -> subtract 5 from A and add 5 to B",
+      "why": "A transaction keeps both changes together. If either fails, cancel both."
+    },
+    "Sharding and recovery": {
+      "example": "A to M on server 1, N to Z on server 2",
+      "why": "Imagine splitting names alphabetically. Ravi belongs to the second group."
+    },
+    "Workshop analytics": {
+      "example": "Workshop A = 2 students, B = 1 student",
+      "why": "Adding the two counts gives three attendances."
+    }
+  },
+  "jdbc": {
+    "Driver setup": {
+      "example": "String url = \"jdbc:mysql://localhost:3306/test\";",
+      "why": "This address points to the test database on your computer."
+    },
+    "Opening connections": {
+      "example": "Connection c = DriverManager.getConnection(url, user, password);",
+      "why": "With the driver and correct login details, c is your connection. Close it when finished."
+    },
+    "Schema and statements": {
+      "example": "String sql = \"SELECT 1\";",
+      "why": "This Java string holds a tiny SQL query. Running the query gives 1."
+    },
+    "Binding values": {
+      "example": "PreparedStatement q = c.prepareStatement(\"SELECT ?\");\nq.setInt(1, 5);",
+      "why": "The question mark is a blank. Fill the first blank with 5."
+    },
+    "Result sets": {
+      "example": "if (rs.next()) System.out.println(rs.getInt(1));",
+      "why": "For a result from SELECT 5, move to the first row and print its first value, 5."
+    },
+    "Conditional writes": {
+      "example": "UPDATE rooms SET seats = 0 WHERE seats = 1",
+      "why": "Only rooms with exactly one seat left change."
+    },
+    "Null handling": {
+      "example": "Integer age = rs.getObject(\"age\", Integer.class);",
+      "why": "A missing age stays null. A real age of zero stays 0."
+    },
+    "Generated keys": {
+      "example": "Insert Ana -> database returns id 3",
+      "why": "Use the generated number 3 to find Ana again."
+    },
+    "DAO and mapping": {
+      "example": "Row name = Ana -> student.name = Ana",
+      "why": "Mapping copies the name from a database row into a student object."
+    },
+    "Paging": {
+      "example": "SELECT id FROM pets ORDER BY id LIMIT 2;",
+      "why": "With ids 1, 2 and 3, the first page shows 1 and 2."
+    },
+    "Transactions": {
+      "example": "c.setAutoCommit(false);\n// Save the two rows here\nc.commit();",
+      "why": "Turn off automatic saving. Commit after both writes succeed. Roll back if either fails."
+    },
+    "Savepoints": {
+      "example": "Savepoint point = c.setSavepoint();\n// Make a change here\nc.rollback(point);",
+      "why": "In a transaction, undo changes made after this bookmark."
+    },
+    "Batching": {
+      "example": "q.setInt(1, 7);\nq.addBatch();",
+      "why": "For an insert with one blank, queue the value 7. It waits until you execute the batch."
+    },
+    "Pools and timeouts": {
+      "example": "q.setQueryTimeout(3);",
+      "why": "Ask the driver to limit the query to three seconds."
+    },
+    "Diagnostics and integration tests": {
+      "example": "SELECT 1 -> expected value 1",
+      "why": "Run a tiny query through the connection to check that a result comes back."
+    },
+    "Booking repository": {
+      "example": "book(1) -> seats change from 2 to 1",
+      "why": "A booking method should reserve one seat in room 1."
+    }
+  },
+  "hibernate": {
+    "Bootstrap an ORM": {
+      "example": "Student object -> students table",
+      "why": "An ORM connects Java objects to database rows."
+    },
+    "Entities and identifiers": {
+      "example": "@Id Long id;",
+      "why": "The id field identifies one row. Two students can share a name but need different ids."
+    },
+    "Persist and commit": {
+      "example": "em.persist(student);",
+      "why": "Inside a transaction, ask Hibernate to save a new student. Commit to keep it."
+    },
+    "Identity and dirty checking": {
+      "example": "student.setName(\"Ana\");",
+      "why": "Change a managed student. Hibernate detects the new name when it checks for changes."
+    },
+    "Detach and merge": {
+      "example": "Student saved = em.merge(student);",
+      "why": "Copy the detached values into a managed student. Continue working with saved."
+    },
+    "Embedded values": {
+      "example": "Student -> address.city = Pune",
+      "why": "An embedded address groups fields that can live in the student row."
+    },
+    "Many to one": {
+      "example": "@ManyToOne College college;",
+      "why": "Many students can point to the same college."
+    },
+    "One to many and cascade": {
+      "example": "College A -> Ravi, Ana",
+      "why": "One college has a collection of two students."
+    },
+    "Many to many": {
+      "example": "Ana takes Java and C. Ravi takes C.",
+      "why": "One student can take several courses and one course can have several students."
+    },
+    "JPQL and parameters": {
+      "example": "SELECT s FROM Student s WHERE s.id = :id",
+      "why": "Set the named value id to 1 to look for student 1."
+    },
+    "Projections and criteria": {
+      "example": "SELECT s.name FROM Student s",
+      "why": "Ask for only the names instead of whole student objects."
+    },
+    "Fetch plans and N plus one": {
+      "example": "1 class query + 2 separate teacher queries = 3 queries",
+      "why": "Fetching the two teachers together with their classes can save trips to the database."
+    },
+    "Optimistic concurrency": {
+      "example": "@Version int version;",
+      "why": "If another edit changes version 1 to 2, an old version 1 save can be rejected."
+    },
+    "Caching and bulk writes": {
+      "example": "Cached name Ana -> database name Mia",
+      "why": "After a bulk update, refresh the object before relying on its old name."
+    },
+    "Migrations and tests": {
+      "example": "ALTER TABLE student ADD city VARCHAR(50);",
+      "why": "In a practice schema, this migration gives students a new city column."
+    },
+    "Enrollment persistence": {
+      "example": "Ana + Java -> one enrollment",
+      "why": "Save a link between an existing student and an existing course."
+    }
+  },
+  "jsp": {
+    "Web container setup": {
+      "example": "<h1>Hello</h1>",
+      "why": "Put this in a JSP page. The browser shows a heading."
+    },
+    "Page lifecycle": {
+      "example": "hello.jsp -> servlet -> HTML",
+      "why": "The server turns the page into Java code and sends the resulting HTML to the browser."
+    },
+    "Directives and encoding": {
+      "example": "<%@ page pageEncoding=\"UTF-8\" %>",
+      "why": "Tell the server how to read the text in this page."
+    },
+    "Servlet controllers": {
+      "example": "request.setAttribute(\"name\", \"Ana\");",
+      "why": "The controller puts Ana on this request for the page to read."
+    },
+    "Expression language": {
+      "example": "${2 + 3}",
+      "why": "The page calculates the expression and displays 5."
+    },
+    "Escaped output": {
+      "example": "<c:out value=\"${name}\"/>",
+      "why": "With the core tag library loaded and name set to Ana, the page shows Ana as text."
+    },
+    "Conditions": {
+      "example": "<c:if test=\"${age >= 18}\">Adult</c:if>",
+      "why": "With the core tag library loaded and age equal to 18, Adult appears."
+    },
+    "Iteration": {
+      "example": "<c:forEach var=\"n\" begin=\"1\" end=\"3\">${n} </c:forEach>",
+      "why": "With the core tag library loaded, the loop shows 1 2 3."
+    },
+    "URLs and parameters": {
+      "example": "hello.jsp?name=Ana",
+      "why": "The address sends one parameter named name with the value Ana."
+    },
+    "Includes and tag files": {
+      "example": "<jsp:include page=\"menu.jsp\" />",
+      "why": "Show the output of menu.jsp here."
+    },
+    "Forms and validation": {
+      "example": "<input name=\"city\" required>",
+      "why": "A normal form submission asks the user to fill in the city."
+    },
+    "Redirect after post": {
+      "example": "Save form -> redirect -> thank-you page",
+      "why": "Refreshing the final page requests the thank-you page again."
+    },
+    "Sessions and filters": {
+      "example": "session.setAttribute(\"city\", \"Pune\");",
+      "why": "Remember Pune for later requests from this session."
+    },
+    "Formatting and localization": {
+      "example": "1000 -> 1,000",
+      "why": "In US English, a comma groups the thousands."
+    },
+    "Errors and deployment": {
+      "example": "Missing page -> 404",
+      "why": "A missing page should show a helpful message and a link home."
+    },
+    "Training desk": {
+      "example": "<h1>Courses</h1><p>Java</p>",
+      "why": "Start the training page with a heading and one course."
+    }
+  },
+  "spring": {
+    "Application context": {
+      "example": "@Bean String greeting() { return \"Hi\"; }",
+      "why": "Inside a configuration class, this gives Spring a value named greeting."
+    },
+    "Constructor injection": {
+      "example": "Car(Engine engine) { this.engine = engine; }",
+      "why": "The car receives an engine when it is created. It does not need to build one."
+    },
+    "Component scanning": {
+      "example": "@Component class Bell {}",
+      "why": "Spring can find Bell when it scans this package."
+    },
+    "Qualifiers and defaults": {
+      "example": "@Qualifier(\"red\") Paint paint",
+      "why": "If several paints exist, ask Spring for the one named red."
+    },
+    "Scopes and lifecycle": {
+      "example": "One shared clock -> two services",
+      "why": "By default, both services can receive the same clock bean from one context."
+    },
+    "Configuration and profiles": {
+      "example": "@Profile(\"test\")",
+      "why": "A bean marked this way is enabled when the test profile is active."
+    },
+    "Resources and events": {
+      "example": "publisher.publishEvent(\"Welcome\");",
+      "why": "Send a message to listeners interested in this event."
+    },
+    "AOP and proxies": {
+      "example": "Call -> log the time -> run method",
+      "why": "A proxy can record the time before passing a call to the real method."
+    },
+    "JdbcTemplate": {
+      "example": "jdbc.queryForObject(\"SELECT 5\", Integer.class)",
+      "why": "The template runs the query and reads the number 5."
+    },
+    "Transaction boundaries": {
+      "example": "@Transactional",
+      "why": "On a service method, this can group two writes into a single transaction."
+    },
+    "Dispatcher and controllers": {
+      "example": "@GetMapping(\"/home\")",
+      "why": "This marks the controller method that handles a GET request for /home."
+    },
+    "REST and conversion": {
+      "example": "@GetMapping(\"/hi\") String hi() { return \"Hi\"; }",
+      "why": "Inside a REST controller, visiting /hi returns Hi."
+    },
+    "Validation": {
+      "example": "@NotBlank String name;",
+      "why": "When validation runs, a name made only of spaces fails."
+    },
+    "Central error handling": {
+      "example": "Missing student -> 404",
+      "why": "A shared error handler can give every missing student the same response."
+    },
+    "Testing slices of behavior": {
+      "example": "assertEquals(5, add(2, 3));",
+      "why": "If your add method returns 5, this test passes."
+    },
+    "Enrollment module": {
+      "example": "enroll(\"Ana\", \"Java\")",
+      "why": "The service receives a student and a course and connects them."
+    }
+  },
+  "spring-boot": {
+    "Generate a project": {
+      "example": "Project name = hello",
+      "why": "Choose Spring Web for a small project that answers browser requests."
+    },
+    "Startup and auto-configuration": {
+      "example": "@SpringBootApplication",
+      "why": "This marks the main application class and enables automatic configuration."
+    },
+    "Configuration properties": {
+      "example": "app.title=School",
+      "why": "Put this line in application.properties. The setting app.title now holds School."
+    },
+    "First endpoint": {
+      "example": "@GetMapping(\"/hi\") String hi() { return \"Hello\"; }",
+      "why": "In a REST controller, opening /hi shows Hello."
+    },
+    "Requests and validation": {
+      "example": "{\"name\":\"Ana\"}",
+      "why": "This request supplies one field. A rule requiring a nonblank name accepts it."
+    },
+    "Datasource and migrations": {
+      "example": "CREATE TABLE pet (id INT PRIMARY KEY);",
+      "why": "A first migration can create a table with just one column."
+    },
+    "Entities and repositories": {
+      "example": "repo.findById(1L)",
+      "why": "Ask a repository that uses Long ids to look for row 1. It may find no match."
+    },
+    "Service transactions": {
+      "example": "Save order + reserve seat",
+      "why": "A transaction lets the service cancel both changes if one fails."
+    },
+    "Pagination and sorting": {
+      "example": "PageRequest.of(0, 2)",
+      "why": "Page numbers start at zero. Ask for the first two records."
+    },
+    "Errors and API contracts": {
+      "example": "{\"error\":\"Name required\"}",
+      "why": "The response tells the client exactly which field to fix."
+    },
+    "Authorization": {
+      "example": "Student -> view course. Admin -> edit course.",
+      "why": "Check the role on the server before allowing an edit."
+    },
+    "Profiles and test data": {
+      "example": "spring.profiles.active=test",
+      "why": "Use the test configuration for this run."
+    },
+    "Automated tests": {
+      "example": "assertEquals(\"Hi\", service.hello());",
+      "why": "Call the service and compare the reply with Hi."
+    },
+    "Health and observability": {
+      "example": "GET /actuator/health",
+      "why": "With the health endpoint enabled, a healthy app can report UP."
+    },
+    "Packaging and deployment": {
+      "example": "java -jar hello.jar",
+      "why": "If your built file is named hello.jar, this starts the app."
+    },
+    "Release a course API": {
+      "example": "GET /courses -> [\"Java\"]",
+      "why": "The smallest course list can contain a single title."
+    }
+  },
+  "web-development": {
+    "Tools and local server": {
+      "example": "<h1>My page</h1>",
+      "why": "Save this as index.html and open it in a browser. You see My page."
+    },
+    "URLs and HTTP": {
+      "example": "GET /about",
+      "why": "The browser asks the server for the page at /about."
+    },
+    "Version control": {
+      "example": "git status",
+      "why": "Inside a Git project, see which files have changed."
+    },
+    "Semantic layout": {
+      "example": "<main><h1>News</h1></main>",
+      "why": "The page has a main area with one heading."
+    },
+    "Mobile styling": {
+      "example": "img { max-width: 100%; }",
+      "why": "On a narrow phone the image fits inside its parent."
+    },
+    "Render and update": {
+      "example": "document.querySelector(\"h1\").textContent = \"Hi\";",
+      "why": "Change the first heading on the page to Hi."
+    },
+    "Client-side filtering": {
+      "example": "[\"Tea\", \"Milk\"].filter(x => x === \"Tea\")",
+      "why": "Keep only Tea from the two choices."
+    },
+    "Form validation": {
+      "example": "<input required>",
+      "why": "In a form, the browser asks for a value before submitting."
+    },
+    "Routing and JSON": {
+      "example": "GET /pet -> {\"name\":\"Max\"}",
+      "why": "A request for one pet receives its name as JSON."
+    },
+    "Write endpoints": {
+      "example": "POST /pets   {\"name\":\"Max\"}",
+      "why": "Ask the server to create a pet named Max."
+    },
+    "Connecting the client": {
+      "example": "fetch(\"/pet\")",
+      "why": "The browser asks your server for the pet. The reply arrives later."
+    },
+    "Persistent storage": {
+      "example": "localStorage.setItem(\"theme\", \"blue\");",
+      "why": "The browser remembers blue even after the page reloads."
+    },
+    "Authentication and permissions": {
+      "example": "Sign in as Ana -> open Ana's profile",
+      "why": "Signing in proves identity. The server still checks which profile Ana may edit."
+    },
+    "Accessibility and SEO": {
+      "example": "<img src=\"cat.jpg\" alt=\"Black cat\">",
+      "why": "The description tells someone what the photo shows even if they cannot see it."
+    },
+    "Performance and caching": {
+      "example": "Cache-Control: max-age=60",
+      "why": "A cache can treat this response as fresh for 60 seconds."
+    },
+    "Automated tests and release": {
+      "example": "Open /home -> expect a Home heading",
+      "why": "A simple page test checks that the heading appears after loading."
+    },
+    "Publish a course directory": {
+      "example": "<h1>Courses</h1><a href=\"java.html\">Java</a>",
+      "why": "Click Java to visit the first course page."
+    }
+  },
+  "java-full-stack": {
+    "Trace the system": {
+      "example": "Click Java -> request course 1 -> show Java",
+      "why": "One click asks the server for a course and displays its name."
+    },
+    "Workspace and tooling": {
+      "example": "java -version",
+      "why": "Run this in a terminal to see the installed Java version."
+    },
+    "Database design": {
+      "example": "courses row = (1, \"Java\")",
+      "why": "Store a unique number and a course title."
+    },
+    "API contracts": {
+      "example": "GET /courses/1 -> {\"title\":\"Java\"}",
+      "why": "The client asks for course 1 and receives its title."
+    },
+    "Repository mapping": {
+      "example": "courses.findById(1L)",
+      "why": "Look up a course by its Long id. The result may be empty."
+    },
+    "Booking transaction": {
+      "example": "2 seats - 1 booking = 1 seat",
+      "why": "The saved booking and the new seat count belong together."
+    },
+    "Controllers and advice": {
+      "example": "Unknown course -> 404",
+      "why": "A controller can let a shared handler translate a missing course into this response."
+    },
+    "Authentication and roles": {
+      "example": "Trainer can edit. Student can read.",
+      "why": "Server permissions decide who may save a change."
+    },
+    "TypeScript models": {
+      "example": "type Course = { title: string };",
+      "why": "A course must have a text field named title."
+    },
+    "Components and props": {
+      "example": "function Hello({name}) { return <p>Hi {name}</p>; }",
+      "why": "In JSX, passing Ana as the name displays Hi Ana."
+    },
+    "State and controlled fields": {
+      "example": "const [count, setCount] = useState(0);",
+      "why": "In a React component, count starts at 0. Calling setCount(1) requests a new display with 1."
+    },
+    "Requests and effects": {
+      "example": "Open page -> fetch courses -> show list",
+      "why": "Request the data when the page opens. Show the list once the response arrives."
+    },
+    "Navigation and forms": {
+      "example": "<a href=\"/courses\">Courses</a>",
+      "why": "Click Courses to open the list."
+    },
+    "Cross-layer tests": {
+      "example": "Save Ana -> reload -> check Ana appears",
+      "why": "This checks that the interface can read back what the server saved."
+    },
+    "Observability and tuning": {
+      "example": "Request started at 10 ms, finished at 40 ms",
+      "why": "Subtract the start time to get a duration of 30 milliseconds."
+    },
+    "Build and deployment": {
+      "example": "npm run build",
+      "why": "In a frontend project with a build script, create the files for deployment."
+    },
+    "Workshop booking portal": {
+      "example": "Choose Java -> click Book -> see Confirmed",
+      "why": "Try a single successful booking before testing a full room."
+    }
+  },
+  "python-full-stack": {
+    "Environment and project": {
+      "example": "python -m django --version",
+      "why": "With Django installed, this prints the version being used."
+    },
+    "Request routing": {
+      "example": "path(\"hi/\", hello)",
+      "why": "In Django URL patterns, a visit to /hi/ calls the hello view."
+    },
+    "Models and migrations": {
+      "example": "name = models.CharField(max_length=30)",
+      "why": "In a Django model this defines a text field for a short name."
+    },
+    "ORM operations": {
+      "example": "Student.objects.create(name=\"Ana\")",
+      "why": "With a simple Student model and its table ready, save one student named Ana."
+    },
+    "Admin workspace": {
+      "example": "admin.site.register(Student)",
+      "why": "Register Student to manage its records in the Django admin."
+    },
+    "Templates and context": {
+      "example": "Hello {{ name }}",
+      "why": "When the view sends Ana as name, the template shows Hello Ana."
+    },
+    "Inheritance and static files": {
+      "example": "{% extends \"base.html\" %}",
+      "why": "Use the layout from base.html as the starting page."
+    },
+    "Detail pages and errors": {
+      "example": "get_object_or_404(Student, pk=1)",
+      "why": "Find student 1. If missing, Django raises a page-not-found error."
+    },
+    "Model forms": {
+      "example": "if form.is_valid():\n    form.save()",
+      "why": "For a bound model form, save the data only after it passes validation."
+    },
+    "Permissions and ownership": {
+      "example": "if post.owner == request.user:",
+      "why": "This condition checks whether the signed-in user owns the post before an edit."
+    },
+    "Relationships and constraints": {
+      "example": "One college -> Ana and Ravi",
+      "why": "Both student records can refer to the same college."
+    },
+    "PostgreSQL and concurrency": {
+      "example": "One seat left -> Ana books -> zero left",
+      "why": "While updating a seat count, lock its row inside a transaction so a second request waits."
+    },
+    "JSON and JavaScript": {
+      "example": "JsonResponse({\"score\": 5})",
+      "why": "The view sends the number 5 under the key score."
+    },
+    "Search and pagination": {
+      "example": "Student.objects.filter(name=\"Ana\")[:2]",
+      "why": "Find students named Ana and request at most two rows."
+    },
+    "Query performance": {
+      "example": "Student.objects.select_related(\"college\")",
+      "why": "If college is a foreign key, fetch each student and their college together."
+    },
+    "Automated tests": {
+      "example": "self.assertEqual(2 + 3, 5)",
+      "why": "Inside a test case, compare the sum with 5. The test passes."
+    },
+    "Deployment": {
+      "example": "DEBUG = False",
+      "why": "Turn off detailed debugging pages for a public site. This is one deployment setting."
+    },
+    "Learning portal": {
+      "example": "Open Python -> read lesson 1 -> mark complete",
+      "why": "Start by testing one student and one lesson."
+    }
+  },
+  "workshops": {
+    "Set a measurable goal": {
+      "example": "Write your name in 10 seconds.",
+      "why": "You can check the written name and the time taken."
+    },
+    "Move from a demo to practice": {
+      "example": "Watch me fold a sheet. Now fold yours.",
+      "why": "Show one action and let the learner repeat it."
+    },
+    "Give actionable feedback": {
+      "example": "Add a full stop after the last word.",
+      "why": "The learner knows exactly what to change."
+    }
+  },
+  "python": {
+    "Store and summarize scores": {
+      "example": "print((2 + 4) / 2)",
+      "why": "Two marks total 6. Divide by 2 to get the average, 3.0."
+    },
+    "Count passing attempts": {
+      "example": "if 60 >= 50:\n    print(\"Pass\")",
+      "why": "The mark 60 meets the cutoff of 50, so the screen shows Pass."
+    },
+    "Write a reusable function": {
+      "example": "def add(a, b):\n    return a + b\nprint(add(1, 2))",
+      "why": "The function adds 1 and 2 and prints 3."
+    }
+  },
+  "sql": {
+    "Filter and sort records": {
+      "example": "SELECT name FROM pets WHERE id = 1;",
+      "why": "If pet 1 is Max, this returns Max."
+    },
+    "Compare groups": {
+      "example": "SELECT COUNT(*) FROM pets;",
+      "why": "Two pet rows give a count of 2."
+    },
+    "Join related tables": {
+      "example": "Pet owner 1 -> owner 1 is Ana",
+      "why": "Match the same number in two tables to find the owner name."
+    }
+  }
+}

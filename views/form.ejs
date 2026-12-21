@@ -1,0 +1,47 @@
+<%-include('header')%>
+<%const isContact=typeof contactPage!=='undefined' && contactPage%>
+<section class="tint"><div class="wrap block">
+<div class="<%=isContact?'contact-layout':''%>">
+<%if(isContact){%><aside class="contact-panel">
+<div class="eyebrow">Contact the admin</div>
+<h1>Get in touch</h1>
+<p>Planning a workshop or need help with your account? Reach the administrator directly.</p>
+<%-include('channels')%>
+</aside><%}%>
+<div class="card editor">
+<%if(isContact){%><h2>Training inquiry</h2><%}else{%><h1><%=title%></h1><%}%><p><%=hint%></p>
+<%if(error){%><p role="alert"><%=error%></p><%}%>
+<form method="post" class="fields"><input type="hidden" name="csrf" value="<%=csrf%>">
+<%if(fields.photo){
+const preview=values.removePhoto==='yes'?'':values.upload||(/^https:\/\//.test(values.photo)?values.photo:currentPhoto)%>
+<div class="wide photo-picker">
+<div class="photo-frame"><svg aria-hidden="true"><use href="#person"/></svg>
+<img id="preview" alt="Trainer photo preview" referrerpolicy="no-referrer" <%if(preview){%>src="<%=preview%>"<%}else{%>hidden<%}%>></div>
+<div><label for="portrait">Trainer photo (optional)</label>
+<input id="portrait" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help">
+<small id="photo-help" aria-live="polite">JPG, PNG or WebP up to 5 MB. Photos are cropped to a square.</small>
+<button type="button" class="link" id="remove-photo" <%=preview?'':'hidden'%>>Remove photo</button></div>
+<input type="hidden" name="upload" value="<%=values.upload||''%>">
+<input type="hidden" name="removePhoto" value="<%=values.removePhoto==='yes'?'yes':''%>">
+<script src="/portrait.js" defer></script>
+</div>
+<%}%>
+<%for(const [name,f] of Object.entries(fields)){
+ const v=values[name]??'', type=f.type, required=f.optional?'':'required'%>
+<label class="<%=type==='textarea'||name==='skills'?'wide':''%>"><%=f.label%><%=f.optional?' (optional)':''%>
+<%if(Array.isArray(type)){%><select name="<%=name%>" required><option value="">Select</option><%for(const option of type){%><option <%=v===option?'selected':''%>><%=option%></option><%}%></select>
+<%}else if(type==='textarea'){%><textarea name="<%=name%>" maxlength="<%=f.max%>" rows="5" <%=required%>><%=v%></textarea>
+<%}else{%><input type="<%=type%>" name="<%=name%>" value="<%=type==='password'?'':v%>" <%=required%>
+<%if(name==='college'&&typeof collegeOptions!=='undefined'&&collegeOptions){%>list="schools" placeholder="Choose or enter a college"<%}%>
+<%if(type==='number'){%>min="<%=f.min%>" max="<%=f.max%>"<%}else{%>maxlength="<%=f.max%>"<%}%>
+<%if(type==='password'){%>autocomplete="new-password" minlength="12" placeholder="At least 12 characters"<%}%>
+<%if(type==='url'){%>placeholder="<%=f.placeholder||'https://example.com/photo.jpg'%>" pattern="https://<%=f.domain?'([a-zA-Z0-9]+[.])*'+f.domain.replace('.','[.]')+'(/.*)?':'.+'%>" title="Enter an HTTPS link<%=f.domain?' on '+f.domain:''%>"<%}%>>
+<%}%></label><%}%>
+<%if(typeof collegeOptions!=='undefined'&&collegeOptions){%><datalist id="schools"><%for(const c of collegeOptions){%><option value="<%=c.name%>"><%}%></datalist><%}%>
+<%if(typeof authorAccount!=='undefined'){%>
+<div class="wide"><button type="button" id="generate" class="link">Generate password</button>
+<small>Copy the password before saving and share it privately with the <%=authorAccount%>.</small></div>
+<script src="/credentials.js" defer></script>
+<%}%>
+<div class="wide actions"><button class="btn"><%=submit%> <svg><use href="#arrow"/></svg></button><%if(!isContact){%><a href="<%=back%>">Cancel</a><%}%></div>
+</form></div></div></div></section><%-include('footer')%>

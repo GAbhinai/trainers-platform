@@ -1,0 +1,56 @@
+{
+  "Filter and sort records": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it find the largest amount?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Class A');\nINSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1);\nSELECT amount FROM entries ORDER BY amount DESC LIMIT 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "90",
+      "explanation": "Descending order puts the largest amount first. LIMIT keeps that row. The result for the school is 90."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it find the largest amount?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Drinks');\nINSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1);\nSELECT amount FROM entries ORDER BY amount DESC LIMIT 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "30",
+      "explanation": "Descending order puts the largest amount first. LIMIT keeps that row. The result for the shop is 30."
+    }
+  ],
+  "Compare groups": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it calculate the total?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Class A');\nINSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1);\nSELECT SUM(amount) FROM entries;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "160",
+      "explanation": "SUM adds both stored amounts. The result for the school is 160."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it calculate the total?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Drinks');\nINSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1);\nSELECT SUM(amount) FROM entries;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "40",
+      "explanation": "SUM adds both stored amounts. The result for the shop is 40."
+    }
+  ],
+  "Join related tables": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it match the first entry to its group name?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Class A');\nINSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1);\nSELECT g.title FROM entries e JOIN teams g ON e.group_id = g.id WHERE e.id = 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "Class A",
+      "explanation": "The matching group id connects the entry to the title in teams. The result for the school is Class A."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it match the first entry to its group name?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Drinks');\nINSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1);\nSELECT g.title FROM entries e JOIN teams g ON e.group_id = g.id WHERE e.id = 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "Drinks",
+      "explanation": "The matching group id connects the entry to the title in teams. The result for the shop is Drinks."
+    }
+  ]
+}

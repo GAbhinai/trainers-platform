@@ -1,0 +1,308 @@
+{
+  "Tools and local server": [
+    {
+      "question": "How can a school serve a local welcome for Class A?",
+      "output": "Welcome Class A",
+      "explanation": "The server listens only on your computer. Opening the address sends a request and displays the reply.",
+      "lang": "server",
+      "run": "Save as app.js and run node app.js. Open http://127.0.0.1:4040 and stop the server with Ctrl+C after practice.",
+      "code": "const http = require(\"node:http\");\n\nhttp.createServer((req, res) => {\n  res.end(\"Welcome Class A\");\n}).listen(4040, \"127.0.0.1\");"
+    },
+    {
+      "question": "How can a shop serve a local welcome for Drinks?",
+      "output": "Welcome Drinks",
+      "explanation": "The server listens only on your computer. Opening the address sends a request and displays the reply.",
+      "lang": "server",
+      "run": "Save as app.js and run node app.js. Open http://127.0.0.1:4040 and stop the server with Ctrl+C after practice.",
+      "code": "const http = require(\"node:http\");\n\nhttp.createServer((req, res) => {\n  res.end(\"Welcome Drinks\");\n}).listen(4040, \"127.0.0.1\");"
+    }
+  ],
+  "URLs and HTTP": [
+    {
+      "question": "How can a school read Ana from a URL?",
+      "output": "Ana",
+      "explanation": "The URL object reads the label parameter without contacting a website.",
+      "lang": "js",
+      "run": "Save as lesson.js and run node lesson.js with Node 20 or later.",
+      "code": "const url = new URL(\"https://example.org/?label=Ana\");\nconsole.log(url.searchParams.get(\"label\"));"
+    },
+    {
+      "question": "How can a shop read Tea from a URL?",
+      "output": "Tea",
+      "explanation": "The URL object reads the label parameter without contacting a website.",
+      "lang": "js",
+      "run": "Save as lesson.js and run node lesson.js with Node 20 or later.",
+      "code": "const url = new URL(\"https://example.org/?label=Tea\");\nconsole.log(url.searchParams.get(\"label\"));"
+    }
+  ],
+  "Version control": [
+    {
+      "question": "How can a school check whether a new file for Class A is tracked by Git?",
+      "output": "?? notice.txt",
+      "explanation": "Git marks the new file with two question marks because it has not been added.",
+      "lang": "shell",
+      "run": "Run in a new empty practice directory outside any existing Git repository. The last line is shown.",
+      "code": "git init\necho Class A > notice.txt\ngit status --short"
+    },
+    {
+      "question": "How can a shop check whether a new file for Drinks is tracked by Git?",
+      "output": "?? notice.txt",
+      "explanation": "Git marks the new file with two question marks because it has not been added.",
+      "lang": "shell",
+      "run": "Run in a new empty practice directory outside any existing Git repository. The last line is shown.",
+      "code": "git init\necho Drinks > notice.txt\ngit status --short"
+    }
+  ],
+  "Semantic layout": [
+    {
+      "question": "How can a school create an accessible Class A heading?",
+      "output": "Class A",
+      "explanation": "The main element marks the main content. The heading names it.",
+      "lang": "html",
+      "run": "Save as index.html and open in a browser.",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <title>Practice</title>\n</head>\n<body>\n<main><h1>Class A</h1></main>\n</body>\n</html>"
+    },
+    {
+      "question": "How can a shop create an accessible Drinks heading?",
+      "output": "Drinks",
+      "explanation": "The main element marks the main content. The heading names it.",
+      "lang": "html",
+      "run": "Save as index.html and open in a browser.",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <title>Practice</title>\n</head>\n<body>\n<main><h1>Drinks</h1></main>\n</body>\n</html>"
+    }
+  ],
+  "Mobile styling": [
+    {
+      "question": "How can a school make a card for Ana fit a phone?",
+      "output": "A light blue card reading Ana.",
+      "explanation": "The card stops growing at 300 pixels but can shrink with the page.",
+      "lang": "html",
+      "run": "Save as index.html and open in a browser.",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <title>Practice</title>\n</head>\n<body>\n<style>p { max-width: 300px; background: lightblue; }</style>\n<p>Ana</p>\n</body>\n</html>"
+    },
+    {
+      "question": "How can a shop make a card for Tea fit a phone?",
+      "output": "A light blue card reading Tea.",
+      "explanation": "The card stops growing at 300 pixels but can shrink with the page.",
+      "lang": "html",
+      "run": "Save as index.html and open in a browser.",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <title>Practice</title>\n</head>\n<body>\n<style>p { max-width: 300px; background: lightblue; }</style>\n<p>Tea</p>\n</body>\n</html>"
+    }
+  ],
+  "Render and update": [
+    {
+      "question": "How can a school replace a loading message with Ana?",
+      "output": "Ana",
+      "explanation": "The script replaces the initial text once the paragraph exists.",
+      "lang": "html",
+      "run": "Save as index.html and open in a browser.",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <title>Practice</title>\n</head>\n<body>\n<p id=\"msg\">Loading</p>\n<script>document.getElementById(\"msg\").textContent = \"Ana\";</script>\n</body>\n</html>"
+    },
+    {
+      "question": "How can a shop replace a loading message with Tea?",
+      "output": "Tea",
+      "explanation": "The script replaces the initial text once the paragraph exists.",
+      "lang": "html",
+      "run": "Save as index.html and open in a browser.",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <title>Practice</title>\n</head>\n<body>\n<p id=\"msg\">Loading</p>\n<script>document.getElementById(\"msg\").textContent = \"Tea\";</script>\n</body>\n</html>"
+    }
+  ],
+  "Client-side filtering": [
+    {
+      "question": "How can a school select the larger amount from 70 and 90?",
+      "output": "90",
+      "explanation": "The filter keeps the one number above the cutoff.",
+      "lang": "js",
+      "run": "Save as lesson.js and run node lesson.js with Node 20 or later.",
+      "code": "const values = [70, 90];\nconsole.log(values.filter(x => x > 90 - 1)[0]);"
+    },
+    {
+      "question": "How can a shop select the larger amount from 30 and 10?",
+      "output": "30",
+      "explanation": "The filter keeps the one number above the cutoff.",
+      "lang": "js",
+      "run": "Save as lesson.js and run node lesson.js with Node 20 or later.",
+      "code": "const values = [30, 10];\nconsole.log(values.filter(x => x > 30 - 1)[0]);"
+    }
+  ],
+  "Form validation": [
+    {
+      "question": "How can a school require Ana before submitting?",
+      "output": "Click Go with an empty field to see a required-field message.",
+      "explanation": "A placeholder is a hint. The user must still enter a value.",
+      "lang": "html",
+      "run": "Save as index.html and open in a browser.",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <title>Practice</title>\n</head>\n<body>\n<form><label>Label <input required placeholder=\"Ana\"></label><button>Go</button></form>\n</body>\n</html>"
+    },
+    {
+      "question": "How can a shop require Tea before submitting?",
+      "output": "Click Go with an empty field to see a required-field message.",
+      "explanation": "A placeholder is a hint. The user must still enter a value.",
+      "lang": "html",
+      "run": "Save as index.html and open in a browser.",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <title>Practice</title>\n</head>\n<body>\n<form><label>Label <input required placeholder=\"Tea\"></label><button>Go</button></form>\n</body>\n</html>"
+    }
+  ],
+  "Routing and JSON": [
+    {
+      "question": "How can a school serve Ana in JSON?",
+      "output": "{\"label\":\"Ana\"}",
+      "explanation": "JSON.stringify converts the object to response text.",
+      "lang": "server",
+      "run": "Save as app.js and run node app.js. Open http://127.0.0.1:4040 and stop the server with Ctrl+C after practice.",
+      "code": "const http = require(\"node:http\");\n\nhttp.createServer((req, res) => {\n  res.setHeader(\"Content-Type\", \"application/json\");\n  res.end(JSON.stringify({label: \"Ana\"}));\n}).listen(4040, \"127.0.0.1\");"
+    },
+    {
+      "question": "How can a shop serve Tea in JSON?",
+      "output": "{\"label\":\"Tea\"}",
+      "explanation": "JSON.stringify converts the object to response text.",
+      "lang": "server",
+      "run": "Save as app.js and run node app.js. Open http://127.0.0.1:4040 and stop the server with Ctrl+C after practice.",
+      "code": "const http = require(\"node:http\");\n\nhttp.createServer((req, res) => {\n  res.setHeader(\"Content-Type\", \"application/json\");\n  res.end(JSON.stringify({label: \"Tea\"}));\n}).listen(4040, \"127.0.0.1\");"
+    }
+  ],
+  "Write endpoints": [
+    {
+      "question": "How can a school accept a form submission for Ana?",
+      "output": "Click Send Ana to see Received Ana.",
+      "explanation": "The page starts with a form. A click sends a POST that returns the confirmation.",
+      "lang": "server",
+      "run": "Save as app.js and run node app.js. Open http://127.0.0.1:4040 and stop the server with Ctrl+C after practice.",
+      "code": "const http = require(\"node:http\");\n\nhttp.createServer((req, res) => {\n  if (req.method === \"POST\") {\n    res.end(\"Received Ana\");\n  } else {\n    res.setHeader(\"Content-Type\", \"text/html\");\n    res.end('<form method=\"post\"><button>Send Ana</button></form>');\n  }\n}).listen(4040, \"127.0.0.1\");"
+    },
+    {
+      "question": "How can a shop accept a form submission for Tea?",
+      "output": "Click Send Tea to see Received Tea.",
+      "explanation": "The page starts with a form. A click sends a POST that returns the confirmation.",
+      "lang": "server",
+      "run": "Save as app.js and run node app.js. Open http://127.0.0.1:4040 and stop the server with Ctrl+C after practice.",
+      "code": "const http = require(\"node:http\");\n\nhttp.createServer((req, res) => {\n  if (req.method === \"POST\") {\n    res.end(\"Received Tea\");\n  } else {\n    res.setHeader(\"Content-Type\", \"text/html\");\n    res.end('<form method=\"post\"><button>Send Tea</button></form>');\n  }\n}).listen(4040, \"127.0.0.1\");"
+    }
+  ],
+  "Connecting the client": [
+    {
+      "question": "How can a school request Ana from a browser page?",
+      "output": "Ana",
+      "explanation": "The browser fetches the second route and fills the paragraph with its text.",
+      "lang": "server",
+      "run": "Save as app.js and run node app.js. Open http://127.0.0.1:4040 and stop the server with Ctrl+C after practice.",
+      "code": "const http = require(\"node:http\");\n\nhttp.createServer((req, res) => {\n  res.setHeader(\"Content-Type\", \"text/html\");\n  if (req.url === \"/data\") res.end(\"Ana\");\n  else res.end('<p id=\"result\"></p><script>fetch(\"/data\").then(r => r.text()).then(t => document.getElementById(\"result\").textContent = t)</script>');\n}).listen(4040, \"127.0.0.1\");"
+    },
+    {
+      "question": "How can a shop request Tea from a browser page?",
+      "output": "Tea",
+      "explanation": "The browser fetches the second route and fills the paragraph with its text.",
+      "lang": "server",
+      "run": "Save as app.js and run node app.js. Open http://127.0.0.1:4040 and stop the server with Ctrl+C after practice.",
+      "code": "const http = require(\"node:http\");\n\nhttp.createServer((req, res) => {\n  res.setHeader(\"Content-Type\", \"text/html\");\n  if (req.url === \"/data\") res.end(\"Tea\");\n  else res.end('<p id=\"result\"></p><script>fetch(\"/data\").then(r => r.text()).then(t => document.getElementById(\"result\").textContent = t)</script>');\n}).listen(4040, \"127.0.0.1\");"
+    }
+  ],
+  "Persistent storage": [
+    {
+      "question": "How can a school save Class A across page reloads?",
+      "output": "Class A",
+      "explanation": "The browser saves the text under practiceLabel on this local origin. Reading the same key retrieves it.",
+      "lang": "server",
+      "run": "Save as app.js and run node app.js. Open http://127.0.0.1:4040 and stop the server with Ctrl+C after practice.",
+      "code": "const http = require(\"node:http\");\n\nhttp.createServer((req, res) => {\n  res.setHeader(\"Content-Type\", \"text/html\");\n  res.end('<p id=\"label\"></p><script>localStorage.setItem(\"practiceLabel\",\"Class A\"); document.getElementById(\"label\").textContent = localStorage.getItem(\"practiceLabel\");</script>');\n}).listen(4040, \"127.0.0.1\");"
+    },
+    {
+      "question": "How can a shop save Drinks across page reloads?",
+      "output": "Drinks",
+      "explanation": "The browser saves the text under practiceLabel on this local origin. Reading the same key retrieves it.",
+      "lang": "server",
+      "run": "Save as app.js and run node app.js. Open http://127.0.0.1:4040 and stop the server with Ctrl+C after practice.",
+      "code": "const http = require(\"node:http\");\n\nhttp.createServer((req, res) => {\n  res.setHeader(\"Content-Type\", \"text/html\");\n  res.end('<p id=\"label\"></p><script>localStorage.setItem(\"practiceLabel\",\"Drinks\"); document.getElementById(\"label\").textContent = localStorage.getItem(\"practiceLabel\");</script>');\n}).listen(4040, \"127.0.0.1\");"
+    }
+  ],
+  "Authentication and permissions": [
+    {
+      "question": "How can a school show the effect of a read-only role on Class A?",
+      "output": "View Class A",
+      "explanation": "The viewer sees the read option. This fixed-role example only illustrates the decision.",
+      "lang": "js",
+      "run": "Save as lesson.js and run node lesson.js with Node 20 or later.",
+      "code": "const role = \"viewer\";\nconsole.log(role === \"admin\" ? \"Edit Class A\" : \"View Class A\");"
+    },
+    {
+      "question": "How can a shop show the effect of a read-only role on Drinks?",
+      "output": "View Drinks",
+      "explanation": "The viewer sees the read option. This fixed-role example only illustrates the decision.",
+      "lang": "js",
+      "run": "Save as lesson.js and run node lesson.js with Node 20 or later.",
+      "code": "const role = \"viewer\";\nconsole.log(role === \"admin\" ? \"Edit Drinks\" : \"View Drinks\");"
+    }
+  ],
+  "Accessibility and SEO": [
+    {
+      "question": "How can a school name a link to Class A clearly?",
+      "output": "Read about Class A followed by the heading Class A.",
+      "explanation": "The link names its destination and targets the matching heading.",
+      "lang": "html",
+      "run": "Save as index.html and open in a browser.",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <title>Practice</title>\n</head>\n<body>\n<a href=\"#info\">Read about Class A</a>\n<h2 id=\"info\">Class A</h2>\n</body>\n</html>"
+    },
+    {
+      "question": "How can a shop name a link to Drinks clearly?",
+      "output": "Read about Drinks followed by the heading Drinks.",
+      "explanation": "The link names its destination and targets the matching heading.",
+      "lang": "html",
+      "run": "Save as index.html and open in a browser.",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <title>Practice</title>\n</head>\n<body>\n<a href=\"#info\">Read about Drinks</a>\n<h2 id=\"info\">Drinks</h2>\n</body>\n</html>"
+    }
+  ],
+  "Performance and caching": [
+    {
+      "question": "How can a school allow caching of the Class A page for one minute?",
+      "output": "Class A",
+      "explanation": "The browser receives the label and a response header allowing 60 seconds of freshness.",
+      "lang": "server",
+      "run": "Save as app.js and run node app.js. Open http://127.0.0.1:4040 and stop the server with Ctrl+C after practice.",
+      "code": "const http = require(\"node:http\");\n\nhttp.createServer((req, res) => {\n  res.setHeader(\"Cache-Control\", \"max-age=60\");\n  res.end(\"Class A\");\n}).listen(4040, \"127.0.0.1\");"
+    },
+    {
+      "question": "How can a shop allow caching of the Drinks page for one minute?",
+      "output": "Drinks",
+      "explanation": "The browser receives the label and a response header allowing 60 seconds of freshness.",
+      "lang": "server",
+      "run": "Save as app.js and run node app.js. Open http://127.0.0.1:4040 and stop the server with Ctrl+C after practice.",
+      "code": "const http = require(\"node:http\");\n\nhttp.createServer((req, res) => {\n  res.setHeader(\"Cache-Control\", \"max-age=60\");\n  res.end(\"Drinks\");\n}).listen(4040, \"127.0.0.1\");"
+    }
+  ],
+  "Automated tests and release": [
+    {
+      "question": "How can a school test that a page title contains Ana?",
+      "output": "Passed",
+      "explanation": "The check confirms the expected name appears in the title.",
+      "lang": "js",
+      "run": "Save as lesson.js and run node lesson.js with Node 20 or later.",
+      "code": "const assert = require(\"node:assert/strict\");\nconst title = \"Welcome Ana\";\nassert.ok(title.includes(\"Ana\"));\nconsole.log(\"Passed\");"
+    },
+    {
+      "question": "How can a shop test that a page title contains Tea?",
+      "output": "Passed",
+      "explanation": "The check confirms the expected name appears in the title.",
+      "lang": "js",
+      "run": "Save as lesson.js and run node lesson.js with Node 20 or later.",
+      "code": "const assert = require(\"node:assert/strict\");\nconst title = \"Welcome Tea\";\nassert.ok(title.includes(\"Tea\"));\nconsole.log(\"Passed\");"
+    }
+  ],
+  "Publish a course directory": [
+    {
+      "question": "How can a school show two entries in the Class A directory?",
+      "output": "Class A above Ana and Ravi.",
+      "explanation": "Each list item holds one label under a shared heading.",
+      "lang": "html",
+      "run": "Save as index.html and open in a browser.",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <title>Practice</title>\n</head>\n<body>\n<main>\n  <h1>Class A</h1>\n  <ul><li>Ana</li><li>Ravi</li></ul>\n</main>\n</body>\n</html>"
+    },
+    {
+      "question": "How can a shop show two entries in the Drinks directory?",
+      "output": "Drinks above Tea and Milk.",
+      "explanation": "Each list item holds one label under a shared heading.",
+      "lang": "html",
+      "run": "Save as index.html and open in a browser.",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <title>Practice</title>\n</head>\n<body>\n<main>\n  <h1>Drinks</h1>\n  <ul><li>Tea</li><li>Milk</li></ul>\n</main>\n</body>\n</html>"
+    }
+  ]
+}

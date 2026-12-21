@@ -1,0 +1,22 @@
+<%-include('header')%>
+<section class="tint"><div class="wrap block quiz">
+  <a href="/courses">← All courses</a>
+  <h1><%=course.title%></h1>
+  <div class="card">
+    <div class="eyebrow"><%=result.passed?'Passed':'Keep practicing'%></div>
+    <h2><%=result.percent%>% · <%=result.score%> of <%=result.total%> correct</h2>
+    <p><%=trainer?'Score saved to your learning history.':'Practice result. This score was not saved.'%> The passing score is 80%.</p>
+    <div class="actions"><%if(typeof canRetry==='undefined'||canRetry){%><a class="btn small" href="<%=base%>/test">Retake test</a><%}%><a href="<%=base%>?lesson=1">Review lessons</a></div>
+  </div>
+  <%if(user?.role==='student'){%><a class="link" href="/leaderboard?course=<%=course.slug%>">View course leaderboard →</a><%}%><h2>Answer review</h2>
+  <%course.questions.forEach((q,i)=>{const correct=result.answers[i]===q.correct%>
+  <article class="card">
+    <strong class="<%=correct?'right':'danger'%>"><%=correct?'✓ Correct':'Incorrect'%></strong>
+    <h3><%=i+1%>. <%=q.prompt%></h3>
+    <p>Your answer — <%=q.options[result.answers[i]]%></p>
+    <%if(!correct){%><b>Correct answer — <%=q.options[q.correct]%></b><%}%>
+    <p><%=q.why%></p>
+  </article>
+  <%})%>
+</div></section>
+<%-include('footer')%>

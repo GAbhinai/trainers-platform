@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><%=title%> · <%=siteName%></title>
+<script src="/appearance.js?v=1"></script>
+<link rel="icon" href="/mark.svg">
+<link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=12">
+<link rel="stylesheet" href="/learning.css?v=5">
+<link rel="stylesheet" href="/studio.css?v=4">
+<%if(path.replace(/\/$/,'').endsWith('/login')){%><link rel="stylesheet" href="/login.css?v=2"><%}%>
+<link rel="stylesheet" href="/theme.css?v=8">
+<%if(user?.role==='admin' && path.startsWith('/manage')){%><link rel="stylesheet" href="/admin.css?v=3"><%}%>
+<link rel="stylesheet" href="/appearance.css?v=1">
+<%if(path.startsWith('/trainers') || /^\/manage\/\d+\/?$/.test(path)){%><link rel="stylesheet" href="/trainers.css?v=1"><%}%>
+<script type="module" src="/site.js?v=12"></script></head>
+<body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="defs" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+<symbol id="pencil" viewBox="0 0 24 24"><path d="M4 16 17 3l4 4-13 13-5 1zM14 6l4 4"/></symbol>
+<symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V4q0-1 1-1h6q1 0 1 1v3M2 12q10 5 20 0M12 13v3"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6"/></symbol>
+<symbol id="whatsapp" viewBox="0 0 24 24"><path d="M3.8 17A10 10 0 1 1 7 20.5L2 22Z"/><path fill="currentColor" stroke="none" d="M8 6.5q-3.5 2.5 1 7.5t8 2q1-1.5-.3-2.1l-2-1q-.6-.3-1 .35l-.9 1q-2.4-1-3.4-3.4l1-1q.4-.4.1-1L9.5 6.7Q9 6 8 6.5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+</svg>
+<a href="#content" class="skip">Skip to content</a>
+<%const studentView=user?.role==="student"%>
+<header><div class="wrap bar"><a class="brand" href="<%=studentView?'/courses':'/'%>"><img src="/mark.svg" width="38" height="38" alt=""><span class="brand-name"><%=siteName%></span></a>
+<nav id="navigation" aria-label="Main navigation"><% for(const [href,label] of studentView?[['/courses','Courses'],['/leaderboard','Leaderboard']]:[['/','Home'],['/trainers','Trainers'],['/courses','Courses'],['/contact','Contact']]){ %>
+<a href="<%=href%>" class="<%=path===href||href!=='/'&&path.startsWith(href+'/')?'active':''%>"><%=label%></a><% } %></nav>
+<div class="actions portals">
+<div class="appearance" hidden>
+  <svg class="defs" aria-hidden="true">
+    <symbol id="light-mode" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="dark-mode" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/></symbol>
+    <symbol id="system-mode" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></symbol>
+  </svg>
+  <button type="button" id="appearance-toggle" aria-controls="appearance-options" aria-expanded="false" aria-label="Appearance">
+    <svg aria-hidden="true"><use href="#system-mode"/></svg>
+  </button>
+  <div id="appearance-options" role="group" aria-label="Appearance" hidden>
+    <strong>Appearance</strong>
+    <% for(const [mode,label] of [['light','Light'],['dark','Dark'],['system','System']]){ %>
+      <button type="button" data-mode="<%=mode%>" aria-pressed="false">
+        <svg aria-hidden="true"><use href="#<%=mode%>-mode"/></svg><%=label%>
+      </button>
+    <% } %>
+    <small>System follows your device.</small>
+  </div>
+</div>
+<%if(!user){%>
+  <a class="btn small" href="/login">Login</a>
+<%}else{%>
+  <%if(!studentView){%><a class="btn small" href="/manage"><svg><use href="#person"/></svg>Dashboard</a><%}%>
+  <form method="post" action="/logout"><input type="hidden" name="csrf" value="<%=csrf%>"><button class="link">Log out</button></form>
+<%}%>
+<button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div>
+</div></header><main id="content">
+

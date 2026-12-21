@@ -1,0 +1,146 @@
+const express = require("express");
+const { rateLimit } = require("express-rate-limit");
+const auth = require("./controllers/auth");
+const website = require("./controllers/website");
+const c = require("./controllers/portfolio");
+const db = require("./models/db");
+const router = express.Router({ caseSensitive: true });
+const limit = (n) =>
+  rateLimit({
+    windowMs: 900000,
+    limit: n,
+    standardHeaders: true,
+    legacyHeaders: false,
+  });
+router.use((req, res, next) => {
+  res.locals.siteName = require("./models/website").name();
+  next();
+});
+router.use(auth.session);
+router.get("/homepage-images/:slot", website.image);
+router.use((req, res, next) => {
+  if (
+    req.session?.role !== "student" ||
+    /^\/courses(?:\/|$)/.test(req.path) ||
+    req.path === "/leaderboard" ||
+    req.path === "/logout"
+  )
+    return next();
+  if (
+    req.method === "GET" &&
+    ["/", "/login", "/student/login"].includes(req.path)
+  )
+    return res.redirect("/courses");
+  return res.sendStatus(403);
+});
+router.get("/leaderboard", auth.protect, require("./controllers/leaderboard"));
+const learn = require("./controllers/learning");
+router.get("/courses", learn.index);
+router.use("/courses/:slug", learn.load);
+router.get("/courses/:slug", learn.reader);
+router.post("/courses/:slug/complete", auth.protect, learn.complete);
+router.get("/courses/:slug/test", learn.test);
+router.post("/courses/:slug/test", limit(60), learn.test);
+router.get("/courses/:slug/results/:id", auth.protect, learn.result);
+router.get(["/", "/trainers"], c.directory);
+router.get("/trainers/:id", c.show);
+router.get("/trainers/:id/photo", c.photo);
+router.get("/thanks", (req, res) =>
+  res.render("notice", { title: "Thank you. We received your inquiry." }),
+);
+router.get("/contact", c.inquiry);
+router.post("/contact", limit(10), c.inquiry);
+const loginLimit = limit(
+  process.env.NODE_ENV === "test" && process.env.DATABASE === ":memory:"
+    ? 30
+    : 12,
+);
+const signIn = auth.login(null);
+router.route("/login").get(signIn).post(loginLimit, signIn);
+for (const role of ["admin", "trainer", "author", "student"]) {
+  const login = auth.login(role);
+  router
+    .route("/" + role + "/login")
+    .get(login)
+    .post(loginLimit, login);
+}
+router.post("/logout", auth.logout);
+router.use("/manage", auth.protect);
+router.route("/manage/website").all(auth.admin).get(website.settings).post(limit(30), website.settings);
+router
+  .route("/manage/password")
+  .all(auth.admin)
+  .get(auth.changePassword)
+  .post(limit(10), auth.changePassword);
+router.get("/manage", (req, res) =>
+  req.session.role === "author"
+    ? res.redirect("/manage/library")
+    : c.dashboard(req, res),
+);
+const authors = require("./controllers/authors");
+const students = require("./controllers/students");
+router.get("/manage/students", (req, res, next) =>
+  req.session.role === "trainer" ? students.list(req, res) : next(),
+);
+router.get("/manage/students/:id", (req, res, next) => {
+  if (!/^\d+$/.test(req.params.id)) return next();
+  if (!["admin", "trainer"].includes(req.session.role))
+    return res.sendStatus(403);
+  return students.detail(req, res);
+});
+router.use("/manage/students", auth.admin);
+const imports = require("./controllers/importStudents");
+router.route("/manage/students/import").get(imports.bulk).post(imports.bulk);
+router
+  .route("/manage/students/:id/college")
+  .get(imports.assign)
+  .post(imports.assign);
+router.get("/manage/students", authors.students.list);
+router
+  .route("/manage/students/new")
+  .get(authors.students.account)
+  .post(authors.students.account);
+router
+  .route("/manage/students/:id/reset")
+  .get(authors.students.account)
+  .post(authors.students.account);
+router.post("/manage/students/:id/status", authors.students.toggle);
+router.use("/manage/authors", auth.admin);
+router.get("/manage/authors", authors.list);
+router.route("/manage/authors/new").get(authors.account).post(authors.account);
+router
+  .route("/manage/authors/:id/reset")
+  .get(authors.account)
+  .post(authors.account);
+router.post("/manage/authors/:id/status", authors.toggle);
+router.get("/manage/activity", auth.admin, authors.history);
+const library = require("./controllers/library");
+router.use("/manage/library", (req, res, next) =>
+  ["admin", "author"].includes(req.session.role) ? next() : res.sendStatus(403),
+);
+router.get("/manage/library", library.list);
+router.route("/manage/library/new").get(library.create).post(library.create);
+router
+  .route("/manage/library/:id/edit")
+  .get(library.create)
+  .post(library.create);
+router.post("/manage/library/:id/visibility", auth.admin, library.visibility);
+router.use("/manage", (req, res, next) =>
+  req.session.role === "author" ? res.sendStatus(403) : next(),
+);
+router.route("/manage/new").all(auth.admin).get(c.edit).post(c.edit);
+router.post("/manage/messages/:mid/delete", auth.admin, (req, res) => {
+  db.run("DELETE FROM inquiries WHERE id=?", req.params.mid);
+  res.redirect(303, "/manage#inbox");
+});
+router.use("/manage/:id", c.owner);
+router.get("/manage/:id", (req, res) => {
+  req.managing = true;
+  return c.show(req, res);
+});
+router.post("/manage/:id/status", auth.admin, c.toggle);
+router.route("/manage/:id/edit").get(c.edit).post(c.edit);
+router.route("/manage/:id/:kind/:row").get(c.record).post(c.record);
+router.post("/manage/:id/:kind/:row/delete", c.record);
+router.use((req, res) => c.missing(res));
+module.exports = router;

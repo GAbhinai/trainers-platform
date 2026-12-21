@@ -1,0 +1,171 @@
+.trainer-search {
+  display: grid;
+  grid-template-columns: minmax(215px, 2fr) 1fr 1fr minmax(172px, 1.1fr) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 20px;
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel, white);
+  box-shadow: var(--shadow);
+}
+.trainer-search label {
+  min-width: 0;
+  font-size: 14px;
+}
+.trainer-search :is(input, select, .btn) {
+  height: 46px;
+  min-height: 46px;
+  margin: 6px 0 0;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+.trainer-search .btn {
+  padding: 0 20px;
+  gap: 8px;
+}
+.trainer-offer {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px;
+  margin-bottom: 20px;
+  background: var(--surface);
+  border-radius: 12px;
+}
+.trainer-offer svg {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.trainer-offer small {
+  font-size: 13px;
+}
+.trainer-offer strong {
+  display: block;
+  font-size: 15px;
+  margin-top: 3px;
+}
+.directory .trainer .person img,
+.profile-top .person img {
+  box-shadow:
+    0 0 0 3px var(--panel, white),
+    0 0 0 4px var(--line);
+}
+.profile-return {
+  display: inline-flex;
+  margin-bottom: 24px;
+  font-size: 15px;
+}
+.profile-top .block {
+  padding-top: 32px;
+}
+.profile-index {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.profile-index a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 13px;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel, white);
+  border-radius: 12px;
+}
+.profile-index a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.profile-index span {
+  color: var(--accent);
+  background: var(--surface);
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+.records section:target h2 {
+  color: var(--accent);
+}
+.records dt {
+  font-weight: 600;
+}
+@media (max-width: 1080px) {
+  .trainer-search {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .trainer-search label:first-child {
+    grid-column: 1/3;
+  }
+  .trainer-search .btn {
+    grid-column: 3;
+  }
+}
+@media (max-width: 650px) {
+  .trainer-search {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 14px;
+  }
+  .trainer-search .btn {
+    grid-column: 2;
+    grid-row: auto;
+  }
+  .trainer-search :is(input, select) {
+    font-size: 16px;
+    padding-inline: 6px;
+  }
+  .trainer-search select {
+    font-size: 14px;
+  }
+  .trainer-search .btn {
+    padding-inline: 8px;
+  }
+  .profile-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .profile-index a {
+    padding: 9px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .profile-index span {
+    padding-inline: 6px;
+  }
+  .profile-index a[href="#progress"] {
+    grid-column: 1/-1;
+  }
+  .profile-top .row,
+  .records .row {
+    flex-wrap: wrap;
+  }
+  .profile-top .actions {
+    flex-wrap: wrap;
+  }
+  .profile-top .actions .btn {
+    flex: 1 1 auto;
+  }
+  .directory .heading {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 380px) {
+  .trainer-search {
+    padding: 10px;
+    gap: 8px;
+  }
+  .trainer-search label {
+    font-size: 13px;
+  }
+  .trainer-search select {
+    font-size: 13px;
+  }
+}

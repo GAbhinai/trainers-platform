@@ -1,0 +1,22 @@
+<%-include('header')%>
+<section class="tint"><div class="wrap block quiz">
+  <a href="<%=base%>">← Back to lessons</a>
+  <%if(editUrl){%><a class="btn small" href="<%=editUrl%>?questions=1">Edit questions</a><%}%>
+  <h1><%=course.title%></h1>
+  <h3>Skill test · <%=course.questions.length%> <%=course.questions.length===1?"question":"questions"%></h3>
+  <p>Choose one answer per question. Score 80% to pass. You can retry anytime.</p>
+  <%if(!trainer){%><p>Practice mode. Scores are saved for signed-in students and trainers. <%if(!user){%><a href="/login">Login</a><%}%></p><%}else if(user.role==='student'){%><p>Your display name and best score will appear on the student leaderboard. Trainers can see your progress and scores. Your answers stay private.</p><%}else{%><p>You and your administrator can see your best score. Only you can review your answers.</p><%}%>
+  <%if(error){%><p role="alert">Select one answer for every question.</p><%}%>
+  <form method="post" action="<%=base%>/test">
+    <input type="hidden" name="revision" value="<%=course.revision||0%>"><input type="hidden" name="csrf" value="<%=csrf%>">
+    <%course.questions.forEach((q,i)=>{%>
+    <fieldset class="card"><legend><%=i+1%>. <%=q.prompt%></legend>
+      <%q.options.forEach((option,j)=>{%>
+      <label><input type="radio" name="q<%=i%>" value="<%=j%>" required <%=answers[i]===j?'checked':''%>><%=option%></label>
+      <%})%>
+    </fieldset>
+    <%})%>
+    <button class="btn">Submit test <svg><use href="#arrow"/></svg></button>
+  </form>
+</div></section>
+<%-include('footer')%>

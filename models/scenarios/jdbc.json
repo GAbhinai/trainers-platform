@@ -1,0 +1,290 @@
+{
+  "Driver setup": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it test the database driver?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Class A')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT 1\")) {\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "1",
+      "explanation": "Opening the connection loads the driver. SELECT 1 confirms that a query can run. The result for the school is 1."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it test the database driver?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Drinks')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT 1\")) {\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "1",
+      "explanation": "Opening the connection loads the driver. SELECT 1 confirms that a query can run. The result for the shop is 1."
+    }
+  ],
+  "Opening connections": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it display one saved number?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Class A')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT amount FROM entries WHERE id = ?\")) {\n                q.setInt(1, 1);\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "70",
+      "explanation": "WHERE keeps row 1. SELECT reads its amount. The result for the school is 70."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it display one saved number?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Drinks')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT amount FROM entries WHERE id = ?\")) {\n                q.setInt(1, 1);\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "30",
+      "explanation": "WHERE keeps row 1. SELECT reads its amount. The result for the shop is 30."
+    }
+  ],
+  "Schema and statements": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it look up one entry by its unique number?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Class A')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT label FROM entries WHERE id = 2\")) {\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "Ravi",
+      "explanation": "The primary key singles out row 2. The result for the school is Ravi."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it look up one entry by its unique number?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Drinks')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT label FROM entries WHERE id = 2\")) {\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "Milk",
+      "explanation": "The primary key singles out row 2. The result for the shop is Milk."
+    }
+  ],
+  "Binding values": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it bind id 1 to a query?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Class A')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT amount FROM entries WHERE id = ?\")) {\n                q.setInt(1, 1);\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "70",
+      "explanation": "The first placeholder receives 1 before execution. The result for the school is 70."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it bind id 1 to a query?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Drinks')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT amount FROM entries WHERE id = ?\")) {\n                q.setInt(1, 1);\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "30",
+      "explanation": "The first placeholder receives 1 before execution. The result for the shop is 30."
+    }
+  ],
+  "Result sets": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it read the first saved label?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Class A')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT label FROM entries ORDER BY id LIMIT 1\")) {\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "Ana",
+      "explanation": "Sorting by id puts the earliest entry first. The result for the school is Ana."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it read the first saved label?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Drinks')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT label FROM entries ORDER BY id LIMIT 1\")) {\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "Tea",
+      "explanation": "Sorting by id puts the earliest entry first. The result for the shop is Tea."
+    }
+  ],
+  "Conditional writes": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it increase the first amount by one?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Class A')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1)\");\n            st.execute(\"UPDATE entries SET amount = amount + 1 WHERE id = 1\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT amount FROM entries WHERE id = ?\")) {\n                q.setInt(1, 1);\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "71",
+      "explanation": "Only id 1 changes. Reading the row again confirms the increase. The result for the school is 71."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it increase the first amount by one?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Drinks')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1)\");\n            st.execute(\"UPDATE entries SET amount = amount + 1 WHERE id = 1\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT amount FROM entries WHERE id = ?\")) {\n                q.setInt(1, 1);\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "31",
+      "explanation": "Only id 1 changes. Reading the row again confirms the increase. The result for the shop is 31."
+    }
+  ],
+  "Null handling": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it replace an absent value with zero?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Class A')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT COALESCE(MAX(amount), 0) FROM entries WHERE id = 9\")) {\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "0",
+      "explanation": "No entry has id 9. COALESCE supplies a fallback. The result for the school is 0."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it replace an absent value with zero?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Drinks')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT COALESCE(MAX(amount), 0) FROM entries WHERE id = 9\")) {\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "0",
+      "explanation": "No entry has id 9. COALESCE supplies a fallback. The result for the shop is 0."
+    }
+  ],
+  "Generated keys": [
+    {
+      "question": "Which generated id does the first entry for Ana receive?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws SQLException {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TABLE entries (id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, label VARCHAR(30))\");\n            try (PreparedStatement add = db.prepareStatement(\n                    \"INSERT INTO entries (label) VALUES (?)\", Statement.RETURN_GENERATED_KEYS)) {\n                add.setString(1, \"Ana\");\n                add.executeUpdate();\n                try (ResultSet keys = add.getGeneratedKeys()) {\n                    if (keys.next()) System.out.println(keys.getInt(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "1",
+      "explanation": "The database assigns the first identity value. getGeneratedKeys reads the id produced by this insert, even if another row is added later."
+    },
+    {
+      "question": "Which generated id does the first entry for Tea receive?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws SQLException {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TABLE entries (id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, label VARCHAR(30))\");\n            try (PreparedStatement add = db.prepareStatement(\n                    \"INSERT INTO entries (label) VALUES (?)\", Statement.RETURN_GENERATED_KEYS)) {\n                add.setString(1, \"Tea\");\n                add.executeUpdate();\n                try (ResultSet keys = add.getGeneratedKeys()) {\n                    if (keys.next()) System.out.println(keys.getInt(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "1",
+      "explanation": "The database assigns the first identity value. getGeneratedKeys reads the id produced by this insert, even if another row is added later."
+    }
+  ],
+  "DAO and mapping": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it match the first entry to its group name?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Class A')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT g.title FROM entries e JOIN teams g ON e.group_id = g.id WHERE e.id = ?\")) {\n                q.setInt(1, 1);\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "Class A",
+      "explanation": "The matching group id connects the entry to the title in teams. The result for the school is Class A."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it match the first entry to its group name?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Drinks')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT g.title FROM entries e JOIN teams g ON e.group_id = g.id WHERE e.id = ?\")) {\n                q.setInt(1, 1);\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "Drinks",
+      "explanation": "The matching group id connects the entry to the title in teams. The result for the shop is Drinks."
+    }
+  ],
+  "Paging": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it find the largest amount?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Class A')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT amount FROM entries ORDER BY amount DESC LIMIT 1\")) {\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "90",
+      "explanation": "Descending order puts the largest amount first. LIMIT keeps that row. The result for the school is 90."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it find the largest amount?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Drinks')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT amount FROM entries ORDER BY amount DESC LIMIT 1\")) {\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "30",
+      "explanation": "Descending order puts the largest amount first. LIMIT keeps that row. The result for the shop is 30."
+    }
+  ],
+  "Transactions": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it undo a trial change?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Class A')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1)\");\n            st.execute(\"SET AUTOCOMMIT FALSE\");\n            st.execute(\"UPDATE entries SET amount = 0 WHERE id = 1\");\n            st.execute(\"ROLLBACK\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT amount FROM entries WHERE id = ?\")) {\n                q.setInt(1, 1);\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "70",
+      "explanation": "Rollback cancels the change to zero. The original amount remains. The result for the school is 70."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it undo a trial change?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Drinks')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1)\");\n            st.execute(\"SET AUTOCOMMIT FALSE\");\n            st.execute(\"UPDATE entries SET amount = 0 WHERE id = 1\");\n            st.execute(\"ROLLBACK\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT amount FROM entries WHERE id = ?\")) {\n                q.setInt(1, 1);\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "30",
+      "explanation": "Rollback cancels the change to zero. The original amount remains. The result for the shop is 30."
+    }
+  ],
+  "Savepoints": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it undo one change after a checkpoint?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Class A')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1)\");\n            st.execute(\"SET AUTOCOMMIT FALSE\");\n            st.execute(\"SAVEPOINT before_edit\");\n            st.execute(\"UPDATE entries SET amount = 0\");\n            st.execute(\"ROLLBACK TO SAVEPOINT before_edit\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT amount FROM entries WHERE id = ?\")) {\n                q.setInt(1, 1);\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "70",
+      "explanation": "Rolling back to the savepoint restores the first amount. The result for the school is 70."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it undo one change after a checkpoint?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Drinks')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1)\");\n            st.execute(\"SET AUTOCOMMIT FALSE\");\n            st.execute(\"SAVEPOINT before_edit\");\n            st.execute(\"UPDATE entries SET amount = 0\");\n            st.execute(\"ROLLBACK TO SAVEPOINT before_edit\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT amount FROM entries WHERE id = ?\")) {\n                q.setInt(1, 1);\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "30",
+      "explanation": "Rolling back to the savepoint restores the first amount. The result for the shop is 30."
+    }
+  ],
+  "Batching": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it count the entries assigned to a group?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.addBatch(\"INSERT INTO teams VALUES (1, 'Class A')\");\n            st.addBatch(\"INSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1)\");\n            st.executeBatch();\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT COUNT(*) FROM entries WHERE group_id = 1\")) {\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "2",
+      "explanation": "Queue both inserts and execute the batch. The entries table gets two rows."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it count the entries assigned to a group?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.addBatch(\"INSERT INTO teams VALUES (1, 'Drinks')\");\n            st.addBatch(\"INSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1)\");\n            st.executeBatch();\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT COUNT(*) FROM entries WHERE group_id = 1\")) {\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "2",
+      "explanation": "Queue both inserts and execute the batch. The entries table gets two rows."
+    }
+  ],
+  "Pools and timeouts": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it find the label above the average?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Class A')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT label FROM entries WHERE amount > (SELECT AVG(amount) FROM entries)\")) {\n                q.setQueryTimeout(3);\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "Ravi",
+      "explanation": "The inner query finds the mean. Only the larger value exceeds it. The result for the school is Ravi."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it find the label above the average?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Drinks')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT label FROM entries WHERE amount > (SELECT AVG(amount) FROM entries)\")) {\n                q.setQueryTimeout(3);\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "Tea",
+      "explanation": "The inner query finds the mean. Only the larger value exceeds it. The result for the shop is Tea."
+    }
+  ],
+  "Diagnostics and integration tests": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it calculate the total?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Class A')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT SUM(amount) FROM entries\")) {\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "160",
+      "explanation": "SUM adds both stored amounts. The result for the school is 160."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it calculate the total?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Drinks')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT SUM(amount) FROM entries\")) {\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "40",
+      "explanation": "SUM adds both stored amounts. The result for the shop is 40."
+    }
+  ],
+  "Booking repository": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it look up the group of entry 1?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Class A')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT group_id FROM entries WHERE id = ?\")) {\n                q.setInt(1, 1);\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "1",
+      "explanation": "Both entries can share one group number. The group name is stored separately. The result for the school is 1."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it look up the group of entry 1?",
+      "code": "//DEPS com.h2database:h2:2.2.224\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection db = DriverManager.getConnection(\"jdbc:h2:mem:demo\");\n             Statement st = db.createStatement()) {\n            st.execute(\"CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30))\");\n            st.execute(\"CREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT)\");\n            st.execute(\"INSERT INTO teams VALUES (1, 'Drinks')\");\n            st.execute(\"INSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1)\");\n            try (PreparedStatement q = db.prepareStatement(\n                    \"SELECT group_id FROM entries WHERE id = ?\")) {\n                q.setInt(1, 1);\n                try (ResultSet rows = q.executeQuery()) {\n                    if (rows.next()) System.out.println(rows.getString(1));\n                }\n            }\n        }\n    }\n}",
+      "run": "Save as Main.java. Run jbang Main.java with Java 17 and JBang. H2 runs in memory. First use downloads the driver.",
+      "lang": "jbang",
+      "output": "1",
+      "explanation": "Both entries can share one group number. The group name is stored separately. The result for the shop is 1."
+    }
+  ]
+}

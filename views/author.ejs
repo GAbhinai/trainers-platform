@@ -1,0 +1,55 @@
+<%-include('header')%>
+<section class="tint"><div class="wrap block studio">
+  <a href="/manage/library">← My course library</a>
+  <div class="row library-title"><h1><%=title%></h1><button type="button" id="preview" class="btn small outline">Preview course</button></div>
+  <%if(error){%><p role="alert"><%=error%></p><%}%>
+  <form method="post" class="author" id="course-editor">
+    <%if(editing){%><div class="row edit-toolbar"><strong><%=values.title%></strong><button type="submit" class="btn small">Save changes</button></div><p>Learners keep progress on unchanged lessons. Changes to published courses are visible immediately.</p><%}%>
+    <input type="hidden" name="csrf" value="<%=csrf%>">
+    <input type="hidden" name="revision" value="<%=revision%>">
+    <div class="studio-steps">
+      <%for(const [i,text] of ['Details','Lessons','Questions'].entries()){%>
+        <button type="button" data-step="<%=i%>"><span><%=i+1%></span><%=text%></button>
+      <%}%>
+    </div>
+    <section class="panel" data-page="0">
+      <h2>Course details</h2>
+      <p>Give your course a name and describe what learners will be able to do.</p>
+      <div class="card fields">
+        <label class="wide">Course title<input name="title" required maxlength="100" value="<%=values.title%>" placeholder="Excel for business"></label>
+        <label>Category<input name="category" list="subjects" required maxlength="50" value="<%=values.category%>" placeholder="Choose a category"></label>
+        <datalist id="subjects"><%for(const name of ['Business','Programming','Data analysis','Communication','Cloud computing','Facilitation','Leadership']){%><option value="<%=name%>"><%}%></datalist>
+        <label>Duration in minutes<input name="minutes" type="number" required min="1" max="10080" value="<%=values.minutes??30%>"></label>
+        <label class="wide">Summary<textarea name="summary" required maxlength="350" rows="3" placeholder="Build a monthly budget using formulas and charts."><%=values.summary%></textarea></label>
+      </div>
+    </section>
+    <%for(const [group,label,entries,min,max] of [['lessons','lesson',lessons,1,50],['questions','question',questions,0,30]]){%>
+      <section class="panel" data-page="<%=min?1:2%>" data-group="<%=group%>" data-min="<%=min%>" data-max="<%=max%>">
+        <div class="row"><h2><%=min?'Lessons':'Skill test (optional)'%></h2><small class="count"></small></div>
+        <p><%=min?'Add one lesson at a time or paste an outline. Learners see the lessons in this order.':'Add questions individually or paste a whole set. Learners pass with 80%.'%></p>
+        <details class="bulk">
+          <summary><%=min?'Paste multiple lessons':'Paste questions from text or Excel'%></summary>
+          <p><%=min?'Start each lesson with ## and a space followed by its title. Put the lesson text on the lines below.':'Use one row per question. Separate the columns with tabs or |. Enter the question, three or four choices, the correct letter and an optional explanation. Leave off the header row.'%></p>
+          <textarea rows="5" aria-label="Paste <%=group%>" placeholder="<%=min?'## First lesson\nPaste the lesson text here.':'Question | A | B | C | Answer letter | Explanation'%>"></textarea>
+          <div class="actions"><button type="button" class="btn small import">Import <%=group%></button><button type="button" class="link sample">Use example</button></div>
+          <small role="alert"></small>
+        </details>
+        <div class="entries">
+          <%for(const entry of entries){%><%-include('entry',{entry,group,label})%><%}%>
+        </div>
+        <template><%-include('entry',{entry:{},group,label})%></template>
+        <button class="btn small outline add-entry" type="button">+ Add <%=label%></button>
+      </section>
+    <%}%>
+    <div class="row publish">
+      <button type="button" id="back-step" class="link">← Back</button>
+      <a href="/manage/library">Cancel</a>
+      <button type="button" id="next-step" class="btn">Next →</button>
+      <button id="publish" class="btn" data-editing="<%=editing%>"><%=editing?'Save changes':'Publish course'%> <svg><use href="#arrow"/></svg></button>
+    </div>
+    <small id="publication"><%=editing&&!values.published&&values.id?'This course stays hidden until an admin publishes it.':'Published content is immediately visible to everyone.'%></small>
+  </form>
+  <dialog id="course-preview"><form method="dialog"><button class="btn small outline">Close preview</button></form><section></section></dialog>
+</div></section>
+<script src="/import.js" defer></script><script src="/author.js?v=4" defer></script>
+<%-include('footer')%>

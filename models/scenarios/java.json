@@ -1,0 +1,326 @@
+{
+  "JDK and JVM": [
+    {
+      "question": "How can we greet Ana at login?",
+      "code": "public class Main {\n    public static void main(String[] args) throws Exception {\n        System.out.println(\"Hello Ana\");\n    }\n}",
+      "output": "Hello Ana",
+      "explanation": "Java starts in main. println displays the greeting and ends the line.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    },
+    {
+      "question": "How can we greet Ravi at login?",
+      "code": "public class Main {\n    public static void main(String[] args) throws Exception {\n        System.out.println(\"Hello Ravi\");\n    }\n}",
+      "output": "Hello Ravi",
+      "explanation": "Java starts in main. println displays the greeting and ends the line.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    }
+  ],
+  "Primitives and conversion": [
+    {
+      "question": "What is the average of 4 and 5 marks?",
+      "code": "public class Main {\n    public static void main(String[] args) throws Exception {\n        int total = 4 + 5;\n        System.out.println(total / 2.0);\n    }\n}",
+      "output": "4.5",
+      "explanation": "Dividing by 2.0 keeps the half in 9 divided by 2.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    },
+    {
+      "question": "What is the average of 7 and 8 runs?",
+      "code": "public class Main {\n    public static void main(String[] args) throws Exception {\n        int total = 7 + 8;\n        System.out.println(total / 2.0);\n    }\n}",
+      "output": "7.5",
+      "explanation": "Dividing by 2.0 keeps the half in 15 divided by 2.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    }
+  ],
+  "Input and branching": [
+    {
+      "question": "Can a visitor aged 16 enter an age 18 event?",
+      "code": "import java.util.*;\nimport java.util.concurrent.*;\nimport java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Scanner input = new Scanner(\"16\");\n        int age = input.nextInt();\n        System.out.println(age >= 18 ? \"Enter\" : \"Wait\");\n    }\n}",
+      "output": "Wait",
+      "explanation": "The scanner reads the sample age. 16 is too young.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    },
+    {
+      "question": "Can a visitor aged 21 enter an age 18 event?",
+      "code": "import java.util.*;\nimport java.util.concurrent.*;\nimport java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Scanner input = new Scanner(\"21\");\n        int age = input.nextInt();\n        System.out.println(age >= 18 ? \"Enter\" : \"Wait\");\n    }\n}",
+      "output": "Enter",
+      "explanation": "The scanner reads the sample age. 21 meets the requirement.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    }
+  ],
+  "Loops and arrays": [
+    {
+      "question": "How many apples are in two bags?",
+      "code": "public class Main {\n    public static void main(String[] args) throws Exception {\n        int[] counts = {2, 4};\n        int total = 0;\n        for (int n : counts) total += n;\n        System.out.println(total);\n    }\n}",
+      "output": "6",
+      "explanation": "Start at zero. Add 2 and 4 to get the total.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    },
+    {
+      "question": "How many books are in two boxes?",
+      "code": "public class Main {\n    public static void main(String[] args) throws Exception {\n        int[] counts = {5, 3};\n        int total = 0;\n        for (int n : counts) total += n;\n        System.out.println(total);\n    }\n}",
+      "output": "8",
+      "explanation": "Start at zero. Add 5 and 3 to get the total.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    }
+  ],
+  "Methods and strings": [
+    {
+      "question": "How do we print a city in capital letters?",
+      "code": "public class Main {\n    static String label(String text) {\n        return text.toUpperCase();\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(label(\"Pune\"));\n    }\n}",
+      "output": "PUNE",
+      "explanation": "The method receives text, changes its case and returns the new label.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    },
+    {
+      "question": "How do we print a name in capital letters?",
+      "code": "public class Main {\n    static String label(String text) {\n        return text.toUpperCase();\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(label(\"Ana\"));\n    }\n}",
+      "output": "ANA",
+      "explanation": "The method receives text, changes its case and returns the new label.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    }
+  ],
+  "Classes and constructors": [
+    {
+      "question": "What name is saved on a pet card?",
+      "code": "public class Main {\n    static class Card {\n        String name;\n        Card(String name) { this.name = name; }\n    }\n\n    public static void main(String[] args) throws Exception {\n        Card card = new Card(\"Max\");\n        System.out.println(card.name);\n    }\n}",
+      "output": "Max",
+      "explanation": "The constructor copies the supplied name into the card. The dot reads it.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    },
+    {
+      "question": "What name is saved on a student card?",
+      "code": "public class Main {\n    static class Card {\n        String name;\n        Card(String name) { this.name = name; }\n    }\n\n    public static void main(String[] args) throws Exception {\n        Card card = new Card(\"Ravi\");\n        System.out.println(card.name);\n    }\n}",
+      "output": "Ravi",
+      "explanation": "The constructor copies the supplied name into the card. The dot reads it.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    }
+  ],
+  "Inheritance and dispatch": [
+    {
+      "question": "What sound does a dog make?",
+      "code": "public class Main {\n    static class Pet { String sound() { return \"?\"; } }\n    static class Dog extends Pet {\n        String sound() { return \"Woof\"; }\n    }\n\n    public static void main(String[] args) throws Exception {\n        Pet p = new Dog();\n        System.out.println(p.sound());\n    }\n}",
+      "output": "Woof",
+      "explanation": "The actual object is a Dog, so Java uses its version of sound.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    },
+    {
+      "question": "What sound does a cat make?",
+      "code": "public class Main {\n    static class Pet { String sound() { return \"?\"; } }\n    static class Cat extends Pet {\n        String sound() { return \"Meow\"; }\n    }\n\n    public static void main(String[] args) throws Exception {\n        Pet p = new Cat();\n        System.out.println(p.sound());\n    }\n}",
+      "output": "Meow",
+      "explanation": "The actual object is a Cat, so Java uses its version of sound.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    }
+  ],
+  "Interfaces and composition": [
+    {
+      "question": "How can a school choose its alert sound?",
+      "code": "public class Main {\n    interface Alert { void play(); }\n\n    public static void main(String[] args) throws Exception {\n        Alert bell = () -> System.out.println(\"Ring\");\n        bell.play();\n    }\n}",
+      "output": "Ring",
+      "explanation": "Alert describes one action. The arrow supplies the action that runs when play is called.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    },
+    {
+      "question": "How can a shop choose its alert sound?",
+      "code": "public class Main {\n    interface Alert { void play(); }\n\n    public static void main(String[] args) throws Exception {\n        Alert bell = () -> System.out.println(\"Beep\");\n        bell.play();\n    }\n}",
+      "output": "Beep",
+      "explanation": "Alert describes one action. The arrow supplies the action that runs when play is called.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    }
+  ],
+  "Records and equality": [
+    {
+      "question": "Are two ticket numbers both 5 equal?",
+      "code": "public class Main {\n    record Ticket(int id) {}\n\n    public static void main(String[] args) throws Exception {\n        Ticket a = new Ticket(5);\n        Ticket b = new Ticket(5);\n        System.out.println(a.equals(b));\n    }\n}",
+      "output": "true",
+      "explanation": "Record equality compares the id values. These ids match.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    },
+    {
+      "question": "Are two ticket numbers 5 and 6 equal?",
+      "code": "public class Main {\n    record Ticket(int id) {}\n\n    public static void main(String[] args) throws Exception {\n        Ticket a = new Ticket(5);\n        Ticket b = new Ticket(6);\n        System.out.println(a.equals(b));\n    }\n}",
+      "output": "false",
+      "explanation": "Record equality compares the id values. These ids differ.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    }
+  ],
+  "Exceptions and cleanup": [
+    {
+      "question": "What happens if a cashier enters 12 as a number?",
+      "code": "public class Main {\n    public static void main(String[] args) throws Exception {\n        try {\n            System.out.println(Integer.parseInt(\"12\"));\n        } catch (NumberFormatException error) {\n            System.out.println(\"Use digits\");\n        }\n    }\n}",
+      "output": "12",
+      "explanation": "12 converts to an integer so it prints directly.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    },
+    {
+      "question": "What happens if a teacher enters abc as a number?",
+      "code": "public class Main {\n    public static void main(String[] args) throws Exception {\n        try {\n            System.out.println(Integer.parseInt(\"abc\"));\n        } catch (NumberFormatException error) {\n            System.out.println(\"Use digits\");\n        }\n    }\n}",
+      "output": "Use digits",
+      "explanation": "abc is not a number so the catch block prints a friendly message.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    }
+  ],
+  "Generics and collections": [
+    {
+      "question": "Which student is first on the list?",
+      "code": "import java.util.*;\nimport java.util.concurrent.*;\nimport java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        List<String> names = List.of(\"Ana\", \"Ravi\");\n        System.out.println(names.get(0));\n    }\n}",
+      "output": "Ana",
+      "explanation": "The first list position is 0. Reading it gives Ana.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    },
+    {
+      "question": "Which product is first on the list?",
+      "code": "import java.util.*;\nimport java.util.concurrent.*;\nimport java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        List<String> names = List.of(\"Tea\", \"Milk\");\n        System.out.println(names.get(0));\n    }\n}",
+      "output": "Tea",
+      "explanation": "The first list position is 0. Reading it gives Tea.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    }
+  ],
+  "Wildcards and sorting": [
+    {
+      "question": "What is the lowest price?",
+      "code": "import java.util.*;\nimport java.util.concurrent.*;\nimport java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        int[] values = {40, 10, 30};\n        Arrays.sort(values);\n        System.out.println(values[0]);\n    }\n}",
+      "output": "10",
+      "explanation": "Sorting places the smallest number first.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    },
+    {
+      "question": "What is the lowest mark?",
+      "code": "import java.util.*;\nimport java.util.concurrent.*;\nimport java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        int[] values = {80, 70, 90};\n        Arrays.sort(values);\n        System.out.println(values[0]);\n    }\n}",
+      "output": "70",
+      "explanation": "Sorting places the smallest number first.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    }
+  ],
+  "Lambdas and streams": [
+    {
+      "question": "How many orders are at least 50?",
+      "code": "import java.util.*;\nimport java.util.concurrent.*;\nimport java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        var values = List.of(20, 50, 60);\n        long count = values.stream().filter(n -> n >= 50).count();\n        System.out.println(count);\n    }\n}",
+      "output": "2",
+      "explanation": "The filter keeps 50 and 60. Count reports how many remain.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    },
+    {
+      "question": "How many marks are at least 50?",
+      "code": "import java.util.*;\nimport java.util.concurrent.*;\nimport java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        var values = List.of(45, 30, 90);\n        long count = values.stream().filter(n -> n >= 50).count();\n        System.out.println(count);\n    }\n}",
+      "output": "1",
+      "explanation": "The filter keeps only 90. Count reports how many remain.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    }
+  ],
+  "Files and resources": [
+    {
+      "question": "How can we save and read a temporary note?",
+      "code": "import java.util.*;\nimport java.util.concurrent.*;\nimport java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Path file = Files.createTempFile(\"demo\", \".txt\");\n        try {\n            Files.writeString(file, \"Hello\");\n            System.out.println(Files.readString(file));\n        } finally {\n            Files.deleteIfExists(file);\n        }\n    }\n}",
+      "output": "Hello",
+      "explanation": "The program reads back the same text. The finally block removes the temporary file.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    },
+    {
+      "question": "How can we save and read a temporary receipt?",
+      "code": "import java.util.*;\nimport java.util.concurrent.*;\nimport java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Path file = Files.createTempFile(\"demo\", \".txt\");\n        try {\n            Files.writeString(file, \"Paid\");\n            System.out.println(Files.readString(file));\n        } finally {\n            Files.deleteIfExists(file);\n        }\n    }\n}",
+      "output": "Paid",
+      "explanation": "The program reads back the same text. The finally block removes the temporary file.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    }
+  ],
+  "Threads and shared state": [
+    {
+      "question": "How can a worker announce that printing finished?",
+      "code": "public class Main {\n    public static void main(String[] args) throws Exception {\n        Thread job = new Thread(() -> System.out.println(\"Printed\"));\n        job.start();\n        job.join();\n    }\n}",
+      "output": "Printed",
+      "explanation": "start runs the worker. The main thread waits at join until the worker finishes.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    },
+    {
+      "question": "How can a worker announce that uploading finished?",
+      "code": "public class Main {\n    public static void main(String[] args) throws Exception {\n        Thread job = new Thread(() -> System.out.println(\"Uploaded\"));\n        job.start();\n        job.join();\n    }\n}",
+      "output": "Uploaded",
+      "explanation": "start runs the worker. The main thread waits at join until the worker finishes.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    }
+  ],
+  "Futures and errors": [
+    {
+      "question": "What result arrives after doubling 3 points?",
+      "code": "import java.util.*;\nimport java.util.concurrent.*;\nimport java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        var job = CompletableFuture.supplyAsync(() -> 3 * 2);\n        System.out.println(job.join());\n    }\n}",
+      "output": "6",
+      "explanation": "The background calculation doubles 3. join retrieves the answer.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    },
+    {
+      "question": "What result arrives after doubling 5 coins?",
+      "code": "import java.util.*;\nimport java.util.concurrent.*;\nimport java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        var job = CompletableFuture.supplyAsync(() -> 5 * 2);\n        System.out.println(job.join());\n    }\n}",
+      "output": "10",
+      "explanation": "The background calculation doubles 5. join retrieves the answer.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    }
+  ],
+  "Build and test": [
+    {
+      "question": "Does a bill of 3 + 4 match the expected total?",
+      "code": "public class Main {\n    public static void main(String[] args) throws Exception {\n        int actual = 3 + 4;\n        if (actual != 7) throw new AssertionError();\n        System.out.println(\"Passed\");\n    }\n}",
+      "output": "Passed",
+      "explanation": "The sum equals 7, so the test reaches the success message.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    },
+    {
+      "question": "Does a score of 4 + 5 match the expected total?",
+      "code": "public class Main {\n    public static void main(String[] args) throws Exception {\n        int actual = 4 + 5;\n        if (actual != 9) throw new AssertionError();\n        System.out.println(\"Passed\");\n    }\n}",
+      "output": "Passed",
+      "explanation": "The sum equals 9, so the test reaches the success message.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    }
+  ],
+  "Booking service": [
+    {
+      "question": "Can we book a seat if 2 remain?",
+      "code": "public class Main {\n    public static void main(String[] args) throws Exception {\n        int seats = 2;\n        if (seats > 0) {\n            seats--;\n            System.out.println(\"Booked\");\n        } else System.out.println(\"Full\");\n    }\n}",
+      "output": "Booked",
+      "explanation": "One of two seats is reserved.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    },
+    {
+      "question": "Can we book a seat if none remain?",
+      "code": "public class Main {\n    public static void main(String[] args) throws Exception {\n        int seats = 0;\n        if (seats > 0) {\n            seats--;\n            System.out.println(\"Booked\");\n        } else System.out.println(\"Full\");\n    }\n}",
+      "output": "Full",
+      "explanation": "Zero seats means the booking is declined.",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later.",
+      "lang": "java"
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "Run a script": [
+    {
+      "question": "How can a school greet a visitor?",
+      "code": "print(\"Welcome to our school\")",
+      "output": "Welcome to our school",
+      "explanation": "print shows the words inside the quotes.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    },
+    {
+      "question": "How can a shop greet a visitor?",
+      "code": "print(\"Welcome to our shop\")",
+      "output": "Welcome to our shop",
+      "explanation": "print shows the words inside the quotes.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    }
+  ],
+  "Numbers and types": [
+    {
+      "question": "What is the cost of 3 pens at 5 each?",
+      "code": "price = 5\nquantity = 3\nprint(price * quantity)",
+      "output": "15",
+      "explanation": "Multiply 5 by 3 for the total.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    },
+    {
+      "question": "What is the cost of 2 books at 20 each?",
+      "code": "price = 20\nquantity = 2\nprint(price * quantity)",
+      "output": "40",
+      "explanation": "Multiply 20 by 2 for the total.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    }
+  ],
+  "Booleans and branches": [
+    {
+      "question": "Did a learner with 70 marks pass the cutoff of 40?",
+      "code": "score = 70\nif score >= 40:\n    print(\"Pass\")\nelse:\n    print(\"Retry\")",
+      "output": "Pass",
+      "explanation": "70 reaches the cutoff.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    },
+    {
+      "question": "Did a learner with 30 marks pass the cutoff of 40?",
+      "code": "score = 30\nif score >= 40:\n    print(\"Pass\")\nelse:\n    print(\"Retry\")",
+      "output": "Retry",
+      "explanation": "30 falls below the cutoff.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    }
+  ],
+  "Iteration": [
+    {
+      "question": "How do we number three tickets?",
+      "code": "for n in range(1, 4):\n    print(n)",
+      "output": "1\n2\n3",
+      "explanation": "range stops before 4, so the last number is 3.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    },
+    {
+      "question": "How do we number two shelves?",
+      "code": "for n in range(1, 3):\n    print(n)",
+      "output": "1\n2",
+      "explanation": "range stops before 3, so the last number is 2.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    }
+  ],
+  "Strings and slices": [
+    {
+      "question": "What are the first two letters of Delhi?",
+      "code": "text = \"Delhi\"\nprint(text[:2])",
+      "output": "De",
+      "explanation": "The slice takes positions 0 and 1 and stops before position 2.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    },
+    {
+      "question": "What are the first two letters of Ravi?",
+      "code": "text = \"Ravi\"\nprint(text[:2])",
+      "output": "Ra",
+      "explanation": "The slice takes positions 0 and 1 and stops before position 2.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    }
+  ],
+  "Lists and tuples": [
+    {
+      "question": "Which fruit comes last?",
+      "code": "items = [\"Apple\", \"Mango\"]\nprint(items[-1])",
+      "output": "Mango",
+      "explanation": "The index -1 reads the last list item.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    },
+    {
+      "question": "Which city comes last?",
+      "code": "items = [\"Pune\", \"Delhi\"]\nprint(items[-1])",
+      "output": "Delhi",
+      "explanation": "The index -1 reads the last list item.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    }
+  ],
+  "Dictionaries and sets": [
+    {
+      "question": "What is Ana's score?",
+      "code": "person = {\"score\": 90}\nprint(person[\"score\"])",
+      "output": "90",
+      "explanation": "The dictionary pairs the key score with its value.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    },
+    {
+      "question": "What is Ravi's age?",
+      "code": "person = {\"age\": 18}\nprint(person[\"age\"])",
+      "output": "18",
+      "explanation": "The dictionary pairs the key age with its value.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    }
+  ],
+  "Functions and defaults": [
+    {
+      "question": "How do we greet a guest?",
+      "code": "def greet(name=\"Guest\"):\n    print(\"Hi\", name)\n\ngreet( )",
+      "output": "Hi Guest",
+      "explanation": "No argument was supplied so the default Guest is used.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    },
+    {
+      "question": "How do we greet Ana?",
+      "code": "def greet(name=\"Guest\"):\n    print(\"Hi\", name)\n\ngreet(\"Ana\")",
+      "output": "Hi Ana",
+      "explanation": "The supplied name Ana replaces the default.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    }
+  ],
+  "Comprehensions and ordering": [
+    {
+      "question": "How can we double two prices?",
+      "code": "values = [3, 5]\nprint([x * 2 for x in values])",
+      "output": "[6, 10]",
+      "explanation": "Each item is multiplied by two. The order stays the same.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    },
+    {
+      "question": "How can we double two scores?",
+      "code": "values = [2, 4]\nprint([x * 2 for x in values])",
+      "output": "[4, 8]",
+      "explanation": "Each item is multiplied by two. The order stays the same.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    }
+  ],
+  "Modules and environments": [
+    {
+      "question": "How long is the side of a square garden of area 25?",
+      "code": "import math\nprint(math.sqrt(25))",
+      "output": "5.0",
+      "explanation": "5 times 5 is 25. The square root gives the side length.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    },
+    {
+      "question": "How long is the side of a square tile of area 9?",
+      "code": "import math\nprint(math.sqrt(9))",
+      "output": "3.0",
+      "explanation": "3 times 3 is 9. The square root gives the side length.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    }
+  ],
+  "Exceptions": [
+    {
+      "question": "Can we read 12 as a number of seats?",
+      "code": "try:\n    print(int(\"12\"))\nexcept ValueError:\n    print(\"Use digits\")",
+      "output": "12",
+      "explanation": "12 is already written using digits.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    },
+    {
+      "question": "Can we read ten as a number of seats?",
+      "code": "try:\n    print(int(\"ten\"))\nexcept ValueError:\n    print(\"Use digits\")",
+      "output": "Use digits",
+      "explanation": "The word ten cannot be parsed by int so the exception handler runs.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    }
+  ],
+  "Files and CSV": [
+    {
+      "question": "What is the first student in this CSV row?",
+      "code": "import csv\nfrom io import StringIO\nfile = StringIO(\"Ana,80\")\nrow = next(csv.reader(file))\nprint(row[0])",
+      "output": "Ana",
+      "explanation": "An in-memory file holds one row. The comma separates the fields. Read the first field.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    },
+    {
+      "question": "What is the first product in this CSV row?",
+      "code": "import csv\nfrom io import StringIO\nfile = StringIO(\"Tea,10\")\nrow = next(csv.reader(file))\nprint(row[0])",
+      "output": "Tea",
+      "explanation": "An in-memory file holds one row. The comma separates the fields. Read the first field.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    }
+  ],
+  "JSON and serialization": [
+    {
+      "question": "What city did a form send?",
+      "code": "import json\ndata = json.loads('{\"city\":\"Pune\"}')\nprint(data[\"city\"])",
+      "output": "Pune",
+      "explanation": "Decode the JSON into a dictionary and look up the requested field.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    },
+    {
+      "question": "What name did a form send?",
+      "code": "import json\ndata = json.loads('{\"name\":\"Ana\"}')\nprint(data[\"name\"])",
+      "output": "Ana",
+      "explanation": "Decode the JSON into a dictionary and look up the requested field.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    }
+  ],
+  "Classes and dataclasses": [
+    {
+      "question": "How can we give a pet a name?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Card:\n    name: str\n\ncard = Card(\"Max\")\nprint(card.name)",
+      "output": "Max",
+      "explanation": "The dataclass stores the supplied name on a card.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    },
+    {
+      "question": "How can we give a student a name?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Card:\n    name: str\n\ncard = Card(\"Ravi\")\nprint(card.name)",
+      "output": "Ravi",
+      "explanation": "The dataclass stores the supplied name on a card.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    }
+  ],
+  "Generators and iteration": [
+    {
+      "question": "Which ticket number comes first?",
+      "code": "def numbers():\n    yield 10\n    yield 11\n\nprint(next(numbers()))",
+      "output": "10",
+      "explanation": "The first call to next stops at the first yield.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    },
+    {
+      "question": "Which seat number comes first?",
+      "code": "def numbers():\n    yield 4\n    yield 5\n\nprint(next(numbers()))",
+      "output": "4",
+      "explanation": "The first call to next stops at the first yield.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    }
+  ],
+  "Closures and decorators": [
+    {
+      "question": "How does a label remember the city?",
+      "code": "def make_label(text):\n    def read():\n        return text\n    return read\n\nlabel = make_label(\"Pune\")\nprint(label())",
+      "output": "Pune",
+      "explanation": "The inner function remembers the supplied text after make_label finishes.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    },
+    {
+      "question": "How does a label remember the name?",
+      "code": "def make_label(text):\n    def read():\n        return text\n    return read\n\nlabel = make_label(\"Ana\")\nprint(label())",
+      "output": "Ana",
+      "explanation": "The inner function remembers the supplied text after make_label finishes.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    }
+  ],
+  "Async tasks": [
+    {
+      "question": "How can a task announce that a meal is ready?",
+      "code": "import asyncio\n\nasync def ready():\n    await asyncio.sleep(0)\n    print(\"Meal ready\")\n\nasyncio.run(ready())",
+      "output": "Meal ready",
+      "explanation": "The event loop starts the task. It pauses briefly, resumes and prints the message.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    },
+    {
+      "question": "How can a task announce that a file is ready?",
+      "code": "import asyncio\n\nasync def ready():\n    await asyncio.sleep(0)\n    print(\"File ready\")\n\nasyncio.run(ready())",
+      "output": "File ready",
+      "explanation": "The event loop starts the task. It pauses briefly, resumes and prints the message.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    }
+  ],
+  "Type hints and tests": [
+    {
+      "question": "Does the total of two scores match 7?",
+      "code": "def add(a: int, b: int) -> int:\n    return a + b\n\nassert add(3, 4) == 7\nprint(\"Passed\")",
+      "output": "Passed",
+      "explanation": "The integer inputs add up to 7. The assertion passes and the message appears.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    },
+    {
+      "question": "Does the total of two prices match 12?",
+      "code": "def add(a: int, b: int) -> int:\n    return a + b\n\nassert add(5, 7) == 12\nprint(\"Passed\")",
+      "output": "Passed",
+      "explanation": "The integer inputs add up to 12. The assertion passes and the message appears.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    }
+  ],
+  "Results processor": [
+    {
+      "question": "What is the average of two test scores?",
+      "code": "scores = [70, 90]\nprint(sum(scores) / len(scores))",
+      "output": "80.0",
+      "explanation": "The total is 160. Divide by the two scores.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    },
+    {
+      "question": "What is the average of two game scores?",
+      "code": "scores = [10, 20]\nprint(sum(scores) / len(scores))",
+      "output": "15.0",
+      "explanation": "The total is 30. Divide by the two scores.",
+      "run": "Save as lesson.py and run python lesson.py with Python 3.10 or later.",
+      "lang": "python"
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+.portals {
+  position: relative;
+}
+.appearance {
+  display: flex;
+  align-items: center;
+}
+#appearance-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0;
+  border-radius: 12px;
+}
+#appearance-toggle:hover,
+#appearance-toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+#appearance-options {
+  position: absolute;
+  z-index: 12;
+  top: calc(100% + 9px);
+  right: 0;
+  padding: 10px;
+  width: min(226px, 90vw);
+  background: var(--panel, white);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 36px #031c2533;
+  border-radius: 16px;
+}
+#appearance-options strong,
+#appearance-options small {
+  display: block;
+  padding: 6px 10px;
+}
+#appearance-options strong {
+  font-size: 15px;
+}
+#appearance-options small {
+  font-size: 13px;
+}
+#appearance-options button {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  padding: 11px;
+  gap: 12px;
+  border-radius: 9px;
+  font-size: 15px;
+}
+#appearance-options button:hover {
+  background: var(--surface);
+}
+#appearance-options [aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--selected, #e3f4f0);
+}
+#appearance-options [aria-pressed="true"]::after {
+  content: "✓";
+  margin-left: auto;
+}
+@media (max-width: 1120px) {
+  .bar .portals {
+    gap: 8px;
+  }
+  .bar .portals .btn {
+    padding-inline: 12px;
+  }
+  .bar:has(form) {
+    display: flex;
+  }
+}
+@media (min-width: 801px) and (max-width: 960px) {
+  .bar nav {
+    gap: 14px;
+  }
+  .bar nav a {
+    font-size: 14px;
+  }
+  .bar .small svg {
+    display: none;
+  }
+  .bar {
+    gap: 10px;
+  }
+}
+@media (min-width: 701px) and (max-width: 800px) {
+  .bar:not(:has(form)) nav {
+    gap: 14px;
+  }
+}
+@media (max-width: 480px) {
+  .bar:has(form) .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .bar:has(form) .portals {
+    gap: 7px;
+  }
+  .bar .menu {
+    width: 35px;
+  }
+  .bar .portals .btn {
+    padding-inline: 9px;
+  }
+  #appearance-toggle {
+    width: 36px;
+    height: 38px;
+  }
+}
+@media (max-width: 350px) {
+  .bar .brand {
+    font-size: 17px;
+    gap: 3px;
+  }
+  .bar .portals,
+  .bar:has(form) .portals {
+    gap: 5px;
+  }
+  .bar .small {
+    font-size: 13px;
+  }
+  .bar .small svg {
+    display: none;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #ecf6f5;
+  --grey: #b3c8c7;
+  --accent: #7de3cd;
+  --navy: #154945;
+  --surface: #192f35;
+  --panel: #12252c;
+  --canvas: #0b181e;
+  --selected: #16423f;
+  --line: #30474f;
+  --shadow: 0 5px 20px #040b1024;
+  color: var(--ink);
+  background: var(--canvas);
+}
+[data-theme="dark"] :focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+[data-theme="dark"] header {
+  background: #102127;
+  box-shadow: 0 1px var(--line);
+}
+[data-theme="dark"] header .brand img {
+  filter: brightness(0) invert(1);
+}
+[data-theme="dark"] .bar nav {
+  background: #102127;
+}
+[data-theme="dark"] .bar nav a {
+  color: var(--grey);
+}
+[data-theme="dark"] .bar nav a:is(:hover, .active) {
+  color: var(--accent);
+}
+[data-theme="dark"] .bar nav a.active {
+  background: transparent;
+}
+[data-theme="dark"]
+  :is(
+    .card,
+    .skip,
+    .search,
+    .contact-layout,
+    .path-grid a,
+    .profile-links a.link,
+    .studio .bulk,
+    #course-preview,
+    .study aside,
+    .study > section,
+    .study .lesson-list,
+    .scenario,
+    .hub-metrics a,
+    .hub-panel
+  ) {
+  background: var(--panel);
+  border-color: var(--line);
+}
+[data-theme="dark"] :is(.admin-space, main:has(> .study)) {
+  background: var(--canvas);
+}
+[data-theme="dark"]
+  :is(.spotlight, .page-top, .profile-top, main:has(.login-hub)) {
+  background: linear-gradient(118deg, #102429, #112f32 64%, #143c3b);
+}
+[data-theme="dark"] .spotlight .intro :is(em, .eyebrow) {
+  color: var(--accent);
+}
+[data-theme="dark"] .spotlight .intro p {
+  color: var(--grey);
+}
+[data-theme="dark"] :is(.btn, .intro .btn.gold, .portals .btn) {
+  color: #092922;
+  background: var(--accent);
+  border-color: transparent;
+}
+[data-theme="dark"] :is(.btn, .intro .btn.gold, .portals .btn):hover {
+  color: #092922;
+  background: #a3f6df;
+}
+[data-theme="dark"]
+  :is(.btn.outline, .intro .btn.glass, .hub-actions .outline, .hub-controls a) {
+  background: transparent;
+  border-color: #4c716f;
+  color: var(--ink);
+}
+[data-theme="dark"]
+  :is(
+    .btn.outline,
+    .intro .btn.glass,
+    .hub-actions .outline,
+    .hub-controls a,
+    .hub-links a
+  ):hover {
+  background: var(--selected);
+  color: var(--accent);
+}
+[data-theme="dark"]
+  :is(.booking, .study .practice, .initial:not([hidden]), .total) {
+  background: #372e1d;
+  border-color: #6e5831;
+  color: #ffe8ae;
+}
+[data-theme="dark"]
+  :is(.booking .eyebrow, .practice h3 svg, .practice summary) {
+  color: #ffda83;
+}
+[data-theme="dark"]
+  :is(
+    .tags span,
+    .profile-top .tags span,
+    .expert .tags span,
+    .status.enabled,
+    .hub-state.is-active,
+    .rankings .mine,
+    .lesson-meta span,
+    .syllabus a[aria-current],
+    .quiz label:has(:checked)
+  ) {
+  background: var(--selected);
+  color: var(--accent);
+  border-color: #2d6862;
+}
+[data-theme="dark"]
+  :is(
+    .role-card .role-icon,
+    .role-card.student .role-icon,
+    .path-grid a:nth-child(n) svg:first-child,
+    .hub-metrics a:nth-child(n) .hub-icon
+  ) {
+  background: #1b4343;
+  color: #86e9d8;
+}
+[data-theme="dark"] .hub-metrics a:nth-child(2) .hub-icon {
+  background: #1a3854;
+  color: #97cbff;
+}
+[data-theme="dark"] .hub-metrics a:nth-child(3) .hub-icon {
+  background: #352f55;
+  color: #c9b8ff;
+}
+[data-theme="dark"] .hub-metrics a:nth-child(4) .hub-icon {
+  background: #44351c;
+  color: var(--gold);
+}
+[data-theme="dark"] :is(input, textarea, select) {
+  background-color: #0e2026;
+  border-color: #48636c;
+  color: var(--ink);
+}
+[data-theme="dark"] .search input {
+  background: transparent;
+}
+[data-theme="dark"] :is(input, textarea)::placeholder {
+  color: #99b2b5;
+}
+[data-theme="dark"]
+  :is(.danger, [role="alert"], #remove-photo, .hub-controls .link:hover) {
+  color: #ff9c9c;
+}
+[data-theme="dark"]
+  :is(
+    .hub-state,
+    .account-row .status,
+    .studio-steps,
+    .studio-steps span,
+    .photo-frame,
+    .scenario summary
+  ) {
+  background: #203740;
+  color: var(--ink);
+}
+[data-theme="dark"]
+  :is(
+    .hub-links a,
+    .hub-inbox article,
+    .hub-trainer,
+    .study .lesson-list,
+    .scenario summary,
+    .hub-empty
+  ) {
+  border-color: var(--line);
+}
+[data-theme="dark"] .hub-metrics a:hover {
+  border-color: var(--accent);
+}
+[data-theme="dark"]
+  :is(
+    .hub-links svg:last-child,
+    .reader-bar span,
+    .lesson-meta,
+    .study p,
+    .studio-steps button,
+    .lesson-walkthrough .prose,
+    .study .basic-example p
+  ) {
+  color: var(--grey);
+}
+[data-theme="dark"]
+  :is(
+    .studio-steps button[aria-current="step"],
+    .study .basic-example,
+    .lesson-walkthrough,
+    .study .scenario-body .scenario-output
+  ) {
+  background: #123331;
+  color: var(--accent);
+  border-color: #305b55;
+}
+[data-theme="dark"]
+  :is(.studio-steps [aria-current="step"] span, .syllabus [aria-current] span) {
+  color: var(--canvas);
+  background: var(--accent);
+}
+[data-theme="dark"]
+  :is(
+    .study .basic-example h2,
+    .lesson-walkthrough h2,
+    .extended-example > summary,
+    .scenario summary span
+  ) {
+  color: var(--accent);
+}
+[data-theme="dark"] .study .basic-example pre {
+  background: var(--canvas);
+  border-color: var(--line);
+  color: var(--ink);
+}
+[data-theme="dark"] .library .cover:is(.java-dsa, .python-dsa) strong:after {
+  color: #112f31;
+}
+[data-theme="dark"] footer {
+  background: #091519;
+  border-top: 1px solid var(--line);
+}
+[data-theme="dark"]
+  :is(.metrics, .shared-library, .contact-panel, .course-head) {
+  background:
+    radial-gradient(ellipse at top right, #185952, transparent 75%), #0b3034;
+}

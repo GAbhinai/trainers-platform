@@ -1,0 +1,4 @@
+<div class="person">
+<% if(t.photo||t.portrait){%><img src="<%=t.photo||t.portrait%>" referrerpolicy="no-referrer" alt=""><%}%>
+<span class="initial" <%=t.photo||t.portrait?'hidden':''%>><%=t.name[0]%></span>
+<div><%if(detail){%><h1><%=t.name%></h1><%}else{%><h3><%=t.name%></h3><%}%><div class="subtitle"><%=t.title%></div></div></div>

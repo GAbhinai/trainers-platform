@@ -1,0 +1,290 @@
+{
+  "Documents and collections": [
+    {
+      "question": "How can a school read the first document for Ana?",
+      "output": "Ana",
+      "explanation": "Find the document with id 1 and read its label.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Ana\", amount: 70, tags: [\"new\", \"Ana\"],\n       group: {title: \"Class A\"}, link: 2},\n      {_id: 2, label: \"Ravi\", amount: 90, tags: [\"new\", \"Ravi\"],\n       group: {title: \"Class A\"}}\n    ]);\n    print(c.findOne({_id: 1}).label);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    },
+    {
+      "question": "How can a shop read the first document for Tea?",
+      "output": "Tea",
+      "explanation": "Find the document with id 1 and read its label.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Tea\", amount: 30, tags: [\"new\", \"Tea\"],\n       group: {title: \"Drinks\"}, link: 2},\n      {_id: 2, label: \"Milk\", amount: 10, tags: [\"new\", \"Milk\"],\n       group: {title: \"Drinks\"}}\n    ]);\n    print(c.findOne({_id: 1}).label);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    }
+  ],
+  "BSON and batches": [
+    {
+      "question": "How can a school count a batch containing Ana and Ravi?",
+      "output": "2",
+      "explanation": "insertMany creates two documents in one call.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Ana\", amount: 70, tags: [\"new\", \"Ana\"],\n       group: {title: \"Class A\"}, link: 2},\n      {_id: 2, label: \"Ravi\", amount: 90, tags: [\"new\", \"Ravi\"],\n       group: {title: \"Class A\"}}\n    ]);\n    print(c.countDocuments({}));\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    },
+    {
+      "question": "How can a shop count a batch containing Tea and Milk?",
+      "output": "2",
+      "explanation": "insertMany creates two documents in one call.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Tea\", amount: 30, tags: [\"new\", \"Tea\"],\n       group: {title: \"Drinks\"}, link: 2},\n      {_id: 2, label: \"Milk\", amount: 10, tags: [\"new\", \"Milk\"],\n       group: {title: \"Drinks\"}}\n    ]);\n    print(c.countDocuments({}));\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    }
+  ],
+  "Filters and projection": [
+    {
+      "question": "How can a school read only the amount for Ana?",
+      "output": "70",
+      "explanation": "Select the document by label and ask for the amount field.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Ana\", amount: 70, tags: [\"new\", \"Ana\"],\n       group: {title: \"Class A\"}, link: 2},\n      {_id: 2, label: \"Ravi\", amount: 90, tags: [\"new\", \"Ravi\"],\n       group: {title: \"Class A\"}}\n    ]);\n    print(c.findOne({label: \"Ana\"}, {amount: 1}).amount);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    },
+    {
+      "question": "How can a shop read only the amount for Tea?",
+      "output": "30",
+      "explanation": "Select the document by label and ask for the amount field.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Tea\", amount: 30, tags: [\"new\", \"Tea\"],\n       group: {title: \"Drinks\"}, link: 2},\n      {_id: 2, label: \"Milk\", amount: 10, tags: [\"new\", \"Milk\"],\n       group: {title: \"Drinks\"}}\n    ]);\n    print(c.findOne({label: \"Tea\"}, {amount: 1}).amount);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    }
+  ],
+  "Ordering and pagination": [
+    {
+      "question": "How can a school show the label with the highest amount?",
+      "output": "Ravi",
+      "explanation": "Sorting 70 and 90 from highest to lowest puts Ravi first.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Ana\", amount: 70, tags: [\"new\", \"Ana\"],\n       group: {title: \"Class A\"}, link: 2},\n      {_id: 2, label: \"Ravi\", amount: 90, tags: [\"new\", \"Ravi\"],\n       group: {title: \"Class A\"}}\n    ]);\n    print(c.find().sort({amount: -1}).limit(1).next().label);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    },
+    {
+      "question": "How can a shop show the label with the highest amount?",
+      "output": "Tea",
+      "explanation": "Sorting 30 and 10 from highest to lowest puts Tea first.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Tea\", amount: 30, tags: [\"new\", \"Tea\"],\n       group: {title: \"Drinks\"}, link: 2},\n      {_id: 2, label: \"Milk\", amount: 10, tags: [\"new\", \"Milk\"],\n       group: {title: \"Drinks\"}}\n    ]);\n    print(c.find().sort({amount: -1}).limit(1).next().label);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    }
+  ],
+  "Updates and removal": [
+    {
+      "question": "How can a school add one to the amount for Ana?",
+      "output": "71",
+      "explanation": "The increment changes 70 to 71.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Ana\", amount: 70, tags: [\"new\", \"Ana\"],\n       group: {title: \"Class A\"}, link: 2},\n      {_id: 2, label: \"Ravi\", amount: 90, tags: [\"new\", \"Ravi\"],\n       group: {title: \"Class A\"}}\n    ]);\n    c.updateOne({_id: 1}, {$inc: {amount: 1}});\n    print(c.findOne({_id: 1}).amount);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    },
+    {
+      "question": "How can a shop add one to the amount for Tea?",
+      "output": "31",
+      "explanation": "The increment changes 30 to 31.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Tea\", amount: 30, tags: [\"new\", \"Tea\"],\n       group: {title: \"Drinks\"}, link: 2},\n      {_id: 2, label: \"Milk\", amount: 10, tags: [\"new\", \"Milk\"],\n       group: {title: \"Drinks\"}}\n    ]);\n    c.updateOne({_id: 1}, {$inc: {amount: 1}});\n    print(c.findOne({_id: 1}).amount);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    }
+  ],
+  "Embedding and references": [
+    {
+      "question": "How can a school read an embedded group title for Ana?",
+      "output": "Class A",
+      "explanation": "The group lives inside the document. A second dot reaches its title.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Ana\", amount: 70, tags: [\"new\", \"Ana\"],\n       group: {title: \"Class A\"}, link: 2},\n      {_id: 2, label: \"Ravi\", amount: 90, tags: [\"new\", \"Ravi\"],\n       group: {title: \"Class A\"}}\n    ]);\n    print(c.findOne({_id: 1}).group.title);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    },
+    {
+      "question": "How can a shop read an embedded group title for Tea?",
+      "output": "Drinks",
+      "explanation": "The group lives inside the document. A second dot reaches its title.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Tea\", amount: 30, tags: [\"new\", \"Tea\"],\n       group: {title: \"Drinks\"}, link: 2},\n      {_id: 2, label: \"Milk\", amount: 10, tags: [\"new\", \"Milk\"],\n       group: {title: \"Drinks\"}}\n    ]);\n    print(c.findOne({_id: 1}).group.title);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    }
+  ],
+  "Array operators": [
+    {
+      "question": "How can a school count entries with the Ana tag?",
+      "output": "1",
+      "explanation": "Only the first tags list contains Ana.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Ana\", amount: 70, tags: [\"new\", \"Ana\"],\n       group: {title: \"Class A\"}, link: 2},\n      {_id: 2, label: \"Ravi\", amount: 90, tags: [\"new\", \"Ravi\"],\n       group: {title: \"Class A\"}}\n    ]);\n    print(c.countDocuments({tags: \"Ana\"}));\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    },
+    {
+      "question": "How can a shop count entries with the Tea tag?",
+      "output": "1",
+      "explanation": "Only the first tags list contains Tea.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Tea\", amount: 30, tags: [\"new\", \"Tea\"],\n       group: {title: \"Drinks\"}, link: 2},\n      {_id: 2, label: \"Milk\", amount: 10, tags: [\"new\", \"Milk\"],\n       group: {title: \"Drinks\"}}\n    ]);\n    print(c.countDocuments({tags: \"Tea\"}));\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    }
+  ],
+  "Validation": [
+    {
+      "question": "How can a school test whether Ana has a numeric amount?",
+      "output": "1",
+      "explanation": "The stored amount 70 is numeric, so one document matches.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Ana\", amount: 70, tags: [\"new\", \"Ana\"],\n       group: {title: \"Class A\"}, link: 2},\n      {_id: 2, label: \"Ravi\", amount: 90, tags: [\"new\", \"Ravi\"],\n       group: {title: \"Class A\"}}\n    ]);\n    print(c.countDocuments({_id: 1, amount: {$type: \"number\"}}));\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    },
+    {
+      "question": "How can a shop test whether Tea has a numeric amount?",
+      "output": "1",
+      "explanation": "The stored amount 30 is numeric, so one document matches.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Tea\", amount: 30, tags: [\"new\", \"Tea\"],\n       group: {title: \"Drinks\"}, link: 2},\n      {_id: 2, label: \"Milk\", amount: 10, tags: [\"new\", \"Milk\"],\n       group: {title: \"Drinks\"}}\n    ]);\n    print(c.countDocuments({_id: 1, amount: {$type: \"number\"}}));\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    }
+  ],
+  "Aggregation stages": [
+    {
+      "question": "How can a school total the amounts 70 and 90?",
+      "output": "160",
+      "explanation": "One group collects both amounts. Adding them gives 160.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Ana\", amount: 70, tags: [\"new\", \"Ana\"],\n       group: {title: \"Class A\"}, link: 2},\n      {_id: 2, label: \"Ravi\", amount: 90, tags: [\"new\", \"Ravi\"],\n       group: {title: \"Class A\"}}\n    ]);\n    print(c.aggregate([{$group: {_id: null, total: {$sum: \"$amount\"}}}]).next().total);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    },
+    {
+      "question": "How can a shop total the amounts 30 and 10?",
+      "output": "40",
+      "explanation": "One group collects both amounts. Adding them gives 40.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Tea\", amount: 30, tags: [\"new\", \"Tea\"],\n       group: {title: \"Drinks\"}, link: 2},\n      {_id: 2, label: \"Milk\", amount: 10, tags: [\"new\", \"Milk\"],\n       group: {title: \"Drinks\"}}\n    ]);\n    print(c.aggregate([{$group: {_id: null, total: {$sum: \"$amount\"}}}]).next().total);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    }
+  ],
+  "Unwind and group": [
+    {
+      "question": "How can a school count the tags after expanding both documents?",
+      "output": "4",
+      "explanation": "Each of two documents has two tags. Expanding them produces four rows.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Ana\", amount: 70, tags: [\"new\", \"Ana\"],\n       group: {title: \"Class A\"}, link: 2},\n      {_id: 2, label: \"Ravi\", amount: 90, tags: [\"new\", \"Ravi\"],\n       group: {title: \"Class A\"}}\n    ]);\n    print(c.aggregate([{$unwind: \"$tags\"}, {$count: \"n\"}]).next().n);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    },
+    {
+      "question": "How can a shop count the tags after expanding both documents?",
+      "output": "4",
+      "explanation": "Each of two documents has two tags. Expanding them produces four rows.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Tea\", amount: 30, tags: [\"new\", \"Tea\"],\n       group: {title: \"Drinks\"}, link: 2},\n      {_id: 2, label: \"Milk\", amount: 10, tags: [\"new\", \"Milk\"],\n       group: {title: \"Drinks\"}}\n    ]);\n    print(c.aggregate([{$unwind: \"$tags\"}, {$count: \"n\"}]).next().n);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    }
+  ],
+  "Lookup joins": [
+    {
+      "question": "How can a school link Ana to the label with id 2?",
+      "output": "Ravi",
+      "explanation": "The first link equals the second id. The joined document has label Ravi.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Ana\", amount: 70, tags: [\"new\", \"Ana\"],\n       group: {title: \"Class A\"}, link: 2},\n      {_id: 2, label: \"Ravi\", amount: 90, tags: [\"new\", \"Ravi\"],\n       group: {title: \"Class A\"}}\n    ]);\n    print(c.aggregate([{$match: {_id: 1}}, {$lookup: {from: c.getName(), localField: \"link\", foreignField: \"_id\", as: \"related\"}}]).next().related[0].label);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    },
+    {
+      "question": "How can a shop link Tea to the label with id 2?",
+      "output": "Milk",
+      "explanation": "The first link equals the second id. The joined document has label Milk.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Tea\", amount: 30, tags: [\"new\", \"Tea\"],\n       group: {title: \"Drinks\"}, link: 2},\n      {_id: 2, label: \"Milk\", amount: 10, tags: [\"new\", \"Milk\"],\n       group: {title: \"Drinks\"}}\n    ]);\n    print(c.aggregate([{$match: {_id: 1}}, {$lookup: {from: c.getName(), localField: \"link\", foreignField: \"_id\", as: \"related\"}}]).next().related[0].label);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    }
+  ],
+  "Indexes and explain": [
+    {
+      "question": "How can a school find Ana using an indexed label?",
+      "output": "70",
+      "explanation": "The label index supports lookup. The amount remains 70.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Ana\", amount: 70, tags: [\"new\", \"Ana\"],\n       group: {title: \"Class A\"}, link: 2},\n      {_id: 2, label: \"Ravi\", amount: 90, tags: [\"new\", \"Ravi\"],\n       group: {title: \"Class A\"}}\n    ]);\n    c.createIndex({label: 1});\n    print(c.findOne({label: \"Ana\"}).amount);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    },
+    {
+      "question": "How can a shop find Tea using an indexed label?",
+      "output": "30",
+      "explanation": "The label index supports lookup. The amount remains 30.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Tea\", amount: 30, tags: [\"new\", \"Tea\"],\n       group: {title: \"Drinks\"}, link: 2},\n      {_id: 2, label: \"Milk\", amount: 10, tags: [\"new\", \"Milk\"],\n       group: {title: \"Drinks\"}}\n    ]);\n    c.createIndex({label: 1});\n    print(c.findOne({label: \"Tea\"}).amount);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    }
+  ],
+  "Atomic reservations": [
+    {
+      "question": "How can a school reserve one of 70 units for Ana?",
+      "output": "69",
+      "explanation": "The same operation verifies availability and subtracts one from 70.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Ana\", amount: 70, tags: [\"new\", \"Ana\"],\n       group: {title: \"Class A\"}, link: 2},\n      {_id: 2, label: \"Ravi\", amount: 90, tags: [\"new\", \"Ravi\"],\n       group: {title: \"Class A\"}}\n    ]);\n    c.updateOne({_id: 1, amount: {$gt: 0}}, {$inc: {amount: -1}});\n    print(c.findOne({_id: 1}).amount);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    },
+    {
+      "question": "How can a shop reserve one of 30 units for Tea?",
+      "output": "29",
+      "explanation": "The same operation verifies availability and subtracts one from 30.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Tea\", amount: 30, tags: [\"new\", \"Tea\"],\n       group: {title: \"Drinks\"}, link: 2},\n      {_id: 2, label: \"Milk\", amount: 10, tags: [\"new\", \"Milk\"],\n       group: {title: \"Drinks\"}}\n    ]);\n    c.updateOne({_id: 1, amount: {$gt: 0}}, {$inc: {amount: -1}});\n    print(c.findOne({_id: 1}).amount);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    }
+  ],
+  "Transactions and replication": [
+    {
+      "question": "How can a school keep a consistent total when moving one point between two fields?",
+      "output": "70",
+      "explanation": "One document updates both fields together. The decrease and increase cancel. Multiple documents would need a transaction.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Ana\", amount: 70, tags: [\"new\", \"Ana\"],\n       group: {title: \"Class A\"}, link: 2},\n      {_id: 2, label: \"Ravi\", amount: 90, tags: [\"new\", \"Ravi\"],\n       group: {title: \"Class A\"}}\n    ]);\n    c.updateOne({_id: 1}, {$inc: {amount: -1, moved: 1}});\n    const row = c.findOne({_id: 1});\n    print(row.amount + row.moved);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    },
+    {
+      "question": "How can a shop keep a consistent total when moving one point between two fields?",
+      "output": "30",
+      "explanation": "One document updates both fields together. The decrease and increase cancel. Multiple documents would need a transaction.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Tea\", amount: 30, tags: [\"new\", \"Tea\"],\n       group: {title: \"Drinks\"}, link: 2},\n      {_id: 2, label: \"Milk\", amount: 10, tags: [\"new\", \"Milk\"],\n       group: {title: \"Drinks\"}}\n    ]);\n    c.updateOne({_id: 1}, {$inc: {amount: -1, moved: 1}});\n    const row = c.findOne({_id: 1});\n    print(row.amount + row.moved);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    }
+  ],
+  "Sharding and recovery": [
+    {
+      "question": "How can a school find only entries belonging to Class A?",
+      "output": "2",
+      "explanation": "Both documents use the same group value. This is a simple key lookup before introducing cluster configuration.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Ana\", amount: 70, tags: [\"new\", \"Ana\"],\n       group: {title: \"Class A\"}, link: 2},\n      {_id: 2, label: \"Ravi\", amount: 90, tags: [\"new\", \"Ravi\"],\n       group: {title: \"Class A\"}}\n    ]);\n    print(c.countDocuments({\"group.title\": \"Class A\"}));\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    },
+    {
+      "question": "How can a shop find only entries belonging to Drinks?",
+      "output": "2",
+      "explanation": "Both documents use the same group value. This is a simple key lookup before introducing cluster configuration.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Tea\", amount: 30, tags: [\"new\", \"Tea\"],\n       group: {title: \"Drinks\"}, link: 2},\n      {_id: 2, label: \"Milk\", amount: 10, tags: [\"new\", \"Milk\"],\n       group: {title: \"Drinks\"}}\n    ]);\n    print(c.countDocuments({\"group.title\": \"Drinks\"}));\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    }
+  ],
+  "Workshop analytics": [
+    {
+      "question": "How can a school report the largest value in Class A?",
+      "output": "90",
+      "explanation": "Compare 70 with 90 inside the group. The maximum is 90.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Ana\", amount: 70, tags: [\"new\", \"Ana\"],\n       group: {title: \"Class A\"}, link: 2},\n      {_id: 2, label: \"Ravi\", amount: 90, tags: [\"new\", \"Ravi\"],\n       group: {title: \"Class A\"}}\n    ]);\n    print(c.aggregate([{$group: {_id: \"$group.title\", best: {$max: \"$amount\"}}}]).next().best);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    },
+    {
+      "question": "How can a shop report the largest value in Drinks?",
+      "output": "30",
+      "explanation": "Compare 30 with 10 inside the group. The maximum is 30.",
+      "code": "{\n  const c = db.getCollection(\"practice_\" + new ObjectId().toHexString());\n  try {\n    c.insertMany([\n      {_id: 1, label: \"Tea\", amount: 30, tags: [\"new\", \"Tea\"],\n       group: {title: \"Drinks\"}, link: 2},\n      {_id: 2, label: \"Milk\", amount: 10, tags: [\"new\", \"Milk\"],\n       group: {title: \"Drinks\"}}\n    ]);\n    print(c.aggregate([{$group: {_id: \"$group.title\", best: {$max: \"$amount\"}}}]).next().best);\n  } finally {\n    c.drop();\n  }\n}",
+      "lang": "mongosh",
+      "run": "In mongosh select a local practice database with write access. Paste the entire block. It removes its uniquely named practice collection on completion."
+    }
+  ]
+}

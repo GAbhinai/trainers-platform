@@ -1,0 +1,290 @@
+{
+  "Generate a project": [
+    {
+      "question": "How can a school build its first Class A page?",
+      "output": "Welcome to Class A",
+      "explanation": "Spring starts the web server. Visiting the demo path returns a welcome message.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return \"Welcome to Class A\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    },
+    {
+      "question": "How can a shop build its first Drinks page?",
+      "output": "Welcome to Drinks",
+      "explanation": "Spring starts the web server. Visiting the demo path returns a welcome message.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return \"Welcome to Drinks\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    }
+  ],
+  "Startup and auto-configuration": [
+    {
+      "question": "How can a school check which web application started for Ana?",
+      "output": "Main for Ana",
+      "explanation": "The controller class is Main. Its method adds the label to the class name.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return getClass().getSimpleName() + \" for Ana\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    },
+    {
+      "question": "How can a shop check which web application started for Tea?",
+      "output": "Main for Tea",
+      "explanation": "The controller class is Main. Its method adds the label to the class name.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return getClass().getSimpleName() + \" for Tea\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    }
+  ],
+  "Configuration properties": [
+    {
+      "question": "How can a school give the Class A page a default title?",
+      "output": "Class A",
+      "explanation": "The placeholder uses Class A when the practice.title setting is absent.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @Value(\"${practice.title:Class A}\") String title;\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return title;\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    },
+    {
+      "question": "How can a shop give the Drinks page a default title?",
+      "output": "Drinks",
+      "explanation": "The placeholder uses Drinks when the practice.title setting is absent.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @Value(\"${practice.title:Drinks}\") String title;\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return title;\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    }
+  ],
+  "First endpoint": [
+    {
+      "question": "How can a school answer a request for Ana?",
+      "output": "Hi Ana",
+      "explanation": "The GET mapping connects the browser address to this method.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return \"Hi Ana\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    },
+    {
+      "question": "How can a shop answer a request for Tea?",
+      "output": "Hi Tea",
+      "explanation": "The GET mapping connects the browser address to this method.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return \"Hi Tea\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    }
+  ],
+  "Requests and validation": [
+    {
+      "question": "How can a school validate an amount of 70 against a minimum of 50?",
+      "output": "Accepted",
+      "explanation": "The controller compares 70 with 50 before returning a message.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        int amount = 70;\n        if (amount < 50) return \"Below minimum\";\n        return \"Accepted\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    },
+    {
+      "question": "How can a shop validate an amount of 30 against a minimum of 50?",
+      "output": "Below minimum",
+      "explanation": "The controller compares 30 with 50 before returning a message.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        int amount = 30;\n        if (amount < 50) return \"Below minimum\";\n        return \"Accepted\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    }
+  ],
+  "Datasource and migrations": [
+    {
+      "question": "How can a school create a practice table and read Ana?",
+      "output": "Ana",
+      "explanation": "Spring configures H2. The table receives one row. A query reads its label back.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\n//DEPS org.springframework.boot:spring-boot-starter-jdbc:3.3.5\n//DEPS com.h2database:h2:2.2.224\nimport org.springframework.jdbc.core.JdbcTemplate;\nimport org.springframework.transaction.support.TransactionTemplate;\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @Autowired JdbcTemplate jdbc;\n    @Autowired TransactionTemplate tx;\n    @GetMapping(\"/demo\")\n    public String demo() {\n        jdbc.execute(\"CREATE TABLE IF NOT EXISTS labels (id INT PRIMARY KEY, label VARCHAR(40))\");\n        jdbc.update(\"MERGE INTO labels KEY(id) VALUES (1, ?)\", \"Ana\");\n        return jdbc.queryForObject(\"SELECT label FROM labels WHERE id = 1\", String.class);\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    },
+    {
+      "question": "How can a shop create a practice table and read Tea?",
+      "output": "Tea",
+      "explanation": "Spring configures H2. The table receives one row. A query reads its label back.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\n//DEPS org.springframework.boot:spring-boot-starter-jdbc:3.3.5\n//DEPS com.h2database:h2:2.2.224\nimport org.springframework.jdbc.core.JdbcTemplate;\nimport org.springframework.transaction.support.TransactionTemplate;\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @Autowired JdbcTemplate jdbc;\n    @Autowired TransactionTemplate tx;\n    @GetMapping(\"/demo\")\n    public String demo() {\n        jdbc.execute(\"CREATE TABLE IF NOT EXISTS labels (id INT PRIMARY KEY, label VARCHAR(40))\");\n        jdbc.update(\"MERGE INTO labels KEY(id) VALUES (1, ?)\", \"Tea\");\n        return jdbc.queryForObject(\"SELECT label FROM labels WHERE id = 1\", String.class);\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    }
+  ],
+  "Entities and repositories": [
+    {
+      "question": "How can a school find Ana by id in a tiny repository?",
+      "output": "Ana",
+      "explanation": "The map is an in-memory stand-in for a repository. Looking up id 1 gives the entry.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    record Entry(int id, String label) {}\n    Map<Integer, Entry> entries = Map.of(1, new Entry(1, \"Ana\"));\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return entries.get(1).label();\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    },
+    {
+      "question": "How can a shop find Tea by id in a tiny repository?",
+      "output": "Tea",
+      "explanation": "The map is an in-memory stand-in for a repository. Looking up id 1 gives the entry.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    record Entry(int id, String label) {}\n    Map<Integer, Entry> entries = Map.of(1, new Entry(1, \"Tea\"));\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return entries.get(1).label();\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    }
+  ],
+  "Service transactions": [
+    {
+      "question": "How can a school total 70 and 90 inside a transaction?",
+      "output": "160",
+      "explanation": "The transaction template runs the query and completes the transaction before returning 160.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\n//DEPS org.springframework.boot:spring-boot-starter-jdbc:3.3.5\n//DEPS com.h2database:h2:2.2.224\nimport org.springframework.jdbc.core.JdbcTemplate;\nimport org.springframework.transaction.support.TransactionTemplate;\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @Autowired JdbcTemplate jdbc;\n    @Autowired TransactionTemplate tx;\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return tx.execute(status -> {\n            Integer total = jdbc.queryForObject(\"SELECT 70 + 90\", Integer.class);\n            return total.toString();\n        });\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    },
+    {
+      "question": "How can a shop total 30 and 10 inside a transaction?",
+      "output": "40",
+      "explanation": "The transaction template runs the query and completes the transaction before returning 40.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\n//DEPS org.springframework.boot:spring-boot-starter-jdbc:3.3.5\n//DEPS com.h2database:h2:2.2.224\nimport org.springframework.jdbc.core.JdbcTemplate;\nimport org.springframework.transaction.support.TransactionTemplate;\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @Autowired JdbcTemplate jdbc;\n    @Autowired TransactionTemplate tx;\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return tx.execute(status -> {\n            Integer total = jdbc.queryForObject(\"SELECT 30 + 10\", Integer.class);\n            return total.toString();\n        });\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    }
+  ],
+  "Pagination and sorting": [
+    {
+      "question": "How can a school show just the largest amount for Class A?",
+      "output": "90",
+      "explanation": "Sort the two numbers from high to low. A page size of one keeps 90.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return List.of(70, 90).stream()\n            .sorted(Comparator.reverseOrder())\n            .limit(1).findFirst().orElseThrow().toString();\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    },
+    {
+      "question": "How can a shop show just the largest amount for Drinks?",
+      "output": "30",
+      "explanation": "Sort the two numbers from high to low. A page size of one keeps 30.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return List.of(30, 10).stream()\n            .sorted(Comparator.reverseOrder())\n            .limit(1).findFirst().orElseThrow().toString();\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    }
+  ],
+  "Errors and API contracts": [
+    {
+      "question": "How can a school report an unavailable Ana record?",
+      "output": "{\"error\":\"Ana unavailable\"}",
+      "explanation": "The response text uses one predictable error field. This example demonstrates the body only.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return \"{\\\"error\\\":\\\"Ana unavailable\\\"}\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    },
+    {
+      "question": "How can a shop report an unavailable Tea record?",
+      "output": "{\"error\":\"Tea unavailable\"}",
+      "explanation": "The response text uses one predictable error field. This example demonstrates the body only.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return \"{\\\"error\\\":\\\"Tea unavailable\\\"}\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    }
+  ],
+  "Authorization": [
+    {
+      "question": "How can a school decide whether a sample Class A viewer may edit?",
+      "output": "Read only",
+      "explanation": "A viewer fails the admin check. This fixed role illustrates a decision only and does not authenticate users.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        String role = \"VIEWER\";\n        return role.equals(\"ADMIN\") ? \"Edit\" : \"Read only\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    },
+    {
+      "question": "Can the shop administrator edit the drinks list under this rule?",
+      "output": "Edit",
+      "explanation": "The sample role matches ADMIN, so the edit option appears. A real system must verify the role on the server.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        String role = \"ADMIN\";\n        return role.equals(\"ADMIN\") ? \"Edit\" : \"Read only\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    }
+  ],
+  "Profiles and test data": [
+    {
+      "question": "How can a school show the default environment for Ana?",
+      "output": "Demo Ana",
+      "explanation": "With no active profiles, the first branch displays the demonstration label.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @Autowired org.springframework.core.env.Environment env;\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return env.getActiveProfiles().length == 0 ? \"Demo Ana\" : \"Other\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    },
+    {
+      "question": "How can a shop show the default environment for Tea?",
+      "output": "Demo Tea",
+      "explanation": "With no active profiles, the first branch displays the demonstration label.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @Autowired org.springframework.core.env.Environment env;\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return env.getActiveProfiles().length == 0 ? \"Demo Tea\" : \"Other\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    }
+  ],
+  "Automated tests": [
+    {
+      "question": "How can a school verify the total for Ana and Ravi?",
+      "output": "Test passed",
+      "explanation": "Compare the calculation with 160 before returning the result.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        int total = 70 + 90;\n        if (total != 160) throw new AssertionError();\n        return \"Test passed\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    },
+    {
+      "question": "How can a shop verify the total for Tea and Milk?",
+      "output": "Test passed",
+      "explanation": "Compare the calculation with 40 before returning the result.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        int total = 30 + 10;\n        if (total != 40) throw new AssertionError();\n        return \"Test passed\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    }
+  ],
+  "Health and observability": [
+    {
+      "question": "How can a school show a simple status for Class A?",
+      "output": "Class A online",
+      "explanation": "Receiving the response confirms the endpoint can answer. It does not check other services.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return \"Class A online\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    },
+    {
+      "question": "How can a shop show a simple status for Drinks?",
+      "output": "Drinks online",
+      "explanation": "Receiving the response confirms the endpoint can answer. It does not check other services.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return \"Drinks online\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    }
+  ],
+  "Packaging and deployment": [
+    {
+      "question": "How can a school check that the Ana build is running?",
+      "output": "Ana version 1",
+      "explanation": "A version label helps confirm which build is responding.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return \"Ana version 1\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    },
+    {
+      "question": "How can a shop check that the Tea build is running?",
+      "output": "Tea version 1",
+      "explanation": "A version label helps confirm which build is responding.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return \"Tea version 1\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    }
+  ],
+  "Release a course API": [
+    {
+      "question": "How can a school return the labels in Class A as a JSON array?",
+      "output": "[\"Ana\",\"Ravi\"]",
+      "explanation": "The brackets enclose two labels. The browser displays the response text.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return \"[\\\"Ana\\\",\\\"Ravi\\\"]\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    },
+    {
+      "question": "How can a shop return the labels in Drinks as a JSON array?",
+      "output": "[\"Tea\",\"Milk\"]",
+      "explanation": "The brackets enclose two labels. The browser displays the response text.",
+      "code": "//DEPS org.springframework.boot:spring-boot-starter-web:3.3.5\nimport org.springframework.boot.*;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.*;\nimport java.util.*;\n\n@SpringBootConfiguration\n@EnableAutoConfiguration\n@RestController\npublic class Main {\n    public static void main(String[] args) {\n        var app = new SpringApplication(Main.class);\n        app.setDefaultProperties(Map.of(\"server.address\", \"127.0.0.1\"));\n        app.run(args);\n    }\n\n    @GetMapping(\"/demo\")\n    public String demo() {\n        return \"[\\\"Tea\\\",\\\"Milk\\\"]\";\n    }\n}",
+      "lang": "jbang",
+      "run": "Save as Main.java. Use Java 17 and run jbang Main.java in a terminal. JBang downloads the dependencies. Open http://localhost:8080/demo after startup. Stop the practice server with Ctrl+C before running another."
+    }
+  ]
+}

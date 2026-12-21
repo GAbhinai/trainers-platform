@@ -1,0 +1,650 @@
+{
+  "Inputs and outputs": [
+    {
+      "question": "How many marks reach 60 in 40, 60, 90?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int count=0;\n    for(int x:new int[]{40,60,90}) if(x>=60) count++;\n    System.out.println(count);\n  }\n}",
+      "output": "2",
+      "explanation": "Write the scores 40, 60 and 90 on paper. Begin with count zero. Skip 40, count 60 because equality is allowed, then count 90. The final count is two. Keep the threshold separate from the scores.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "How many orders reach 60 in 20, 45, 70?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int count=0;\n    for(int x:new int[]{20,45,70}) if(x>=60) count++;\n    System.out.println(count);\n  }\n}",
+      "output": "1",
+      "explanation": "Only 70 meets the limit. The counter increases once.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Time and space complexity": [
+    {
+      "question": "How many halvings take a pile of 16 coins down to zero, rounding down?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int steps=0;\n    for(int n=16;n>0;n/=2) steps++;\n    System.out.println(steps);\n  }\n}",
+      "output": "5",
+      "explanation": "Start with 16. The values before each division are 16, 8, 4, 2 and 1. The next value is zero so the loop stops after five passes. Doubling the starting number adds just one pass.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "How many halvings empty a box of 7 pens?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int steps=0;\n    for(int n=7;n>0;n/=2) steps++;\n    System.out.println(steps);\n  }\n}",
+      "output": "3",
+      "explanation": "The pile goes from 7 to 3 to 1 to 0. That takes three steps.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Nested loops and invariants": [
+    {
+      "question": "How many pairs can four students make?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int pairs=0;\n    for(int i=0;i<4;i++)\n      for(int j=i+1;j<4;j++) pairs++;\n    System.out.println(pairs);\n  }\n}",
+      "output": "6",
+      "explanation": "Label four students A through D. A pairs with B, C and D. B adds C and D. C adds D. D adds nothing. That is six pairs without counting AB again as BA.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "How many matches do three teams play if each pair meets once?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int pairs=0;\n    for(int i=0;i<3;i++)\n      for(int j=i+1;j<3;j++) pairs++;\n    System.out.println(pairs);\n  }\n}",
+      "output": "3",
+      "explanation": "Team A plays B and C. B plays C once more. Each pair appears only once.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Dynamic arrays": [
+    {
+      "question": "After inserting stop 6 between stops 4 and 8, what is last?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    var a=new ArrayList<>(List.of(4,8));\n    a.add(1,6);\n    System.out.println(a.get(2));\n  }\n}",
+      "output": "8",
+      "explanation": "Start with 4 and 8. To insert 6 at index 1, move 8 to index 2 and put 6 in the gap. Read index 2 after the operation. Its value came from the old index 1.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "Insert page 6 between 4 and 9. What is the final page?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    var a=new ArrayList<>(List.of(4,9));\n    a.add(1,6);\n    System.out.println(a.get(2));\n  }\n}",
+      "output": "9",
+      "explanation": "Insertion moves the old last item to index 2. Its value stays 9.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Linear search": [
+    {
+      "question": "Where does ticket 2 first appear in 7, 2, 2, counting from zero?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] a={7,2,2}; int hit=-1;\n    for(int i=0;i<a.length;i++)\n      if(a[i]==2){hit=i;break;}\n    System.out.println(hit);\n  }\n}",
+      "output": "1",
+      "explanation": "Look for 2 in 7, 2, 2. Index zero fails. Index one matches and the search ends immediately. If the target were 5, all three checks would fail and the initial missing marker would remain.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "Where is book 2 in 1, 4, 2?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] a={1,4,2}; int hit=-1;\n    for(int i=0;i<a.length;i++)\n      if(a[i]==2){hit=i;break;}\n    System.out.println(hit);\n  }\n}",
+      "output": "2",
+      "explanation": "Skip 1 and 4. Book 2 is the third item, at index 2.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Prefix sums": [
+    {
+      "question": "What did a shop sell on days two and three of 3, 5, 2, 8?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] a={3,5,2,8}, p=new int[5];\n    for(int i=0;i<a.length;i++) p[i+1]=p[i]+a[i];\n    System.out.println(p[3]-p[1]);\n  }\n}",
+      "output": "7",
+      "explanation": "For 3, 5, 2 and 8, write totals at the five boundaries as 0, 3, 8, 10 and 18. To keep just 5 and 2, subtract the total before 5 from the total after 2. That gives 10 minus 3.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "What is the middle two days' attendance in 4, 3, 6, 2?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] a={4,3,6,2}, p=new int[5];\n    for(int i=0;i<a.length;i++) p[i+1]=p[i]+a[i];\n    System.out.println(p[3]-p[1]);\n  }\n}",
+      "output": "9",
+      "explanation": "The first three total 13. Remove the first 4 to leave 9.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Two pointers": [
+    {
+      "question": "Can two prices from 1, 3, 4, 8 total 7?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] a={1,3,4,8}; int l=0,r=3;\n    while(l<r){\n      int s=a[l]+a[r];\n      if(s==7) break;\n      if(s<7) l++; else r--;\n    }\n    System.out.println(l<r);\n  }\n}",
+      "output": "true",
+      "explanation": "For target 7, try 1+8=9 and move the right index inward. Now 1+4=5 is too small, so move the left index. The remaining pair 3+4 works. Sorting makes each elimination safe.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "Can two weights from 1, 2, 4, 9 total 7?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] a={1,2,4,9}; int l=0,r=3;\n    while(l<r){\n      int s=a[l]+a[r];\n      if(s==7) break;\n      if(s<7) l++; else r--;\n    }\n    System.out.println(l<r);\n  }\n}",
+      "output": "false",
+      "explanation": "9 is too heavy. The two biggest remaining weights add to just 6.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Sliding window": [
+    {
+      "question": "What is the best two-day sales total in 3, 1, 6, 2?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] a={3,1,6,2};\n    int sum=a[0]+a[1],best=sum;\n    for(int i=2;i<a.length;i++){\n      sum+=a[i]-a[i-2]; best=Math.max(best,sum);\n    }\n    System.out.println(best);\n  }\n}",
+      "output": "8",
+      "explanation": "With width two the first sum is 3+1=4. Remove 3 and add 6 to get 7. Then remove 1 and add 2 to get 8. Keep the largest sum separately from the current one.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "Which two-day total is largest for 5, 4, 1, 2 visitors?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] a={5,4,1,2};\n    int sum=a[0]+a[1],best=sum;\n    for(int i=2;i<a.length;i++){\n      sum+=a[i]-a[i-2]; best=Math.max(best,sum);\n    }\n    System.out.println(best);\n  }\n}",
+      "output": "9",
+      "explanation": "The consecutive sums are 9, 5 and 3. Keep the largest.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Character frequencies and hashing": [
+    {
+      "question": "How many a letters are in banana?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    var counts=new HashMap<Character,Integer>();\n    for(char c:\"banana\".toCharArray()) counts.merge(c,1,Integer::sum);\n    System.out.println(counts.get('a'));\n  }\n}",
+      "output": "3",
+      "explanation": "Read banana from left to right. The first b starts at one. The three visits to a produce 1, 2 and 3. The two visits to n produce 1 and 2. The counts total six, matching the input length.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "How often does a occur in mango?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    var counts=new HashMap<Character,Integer>();\n    for(char c:\"mango\".toCharArray()) counts.merge(c,1,Integer::sum);\n    System.out.println(counts.get('a'));\n  }\n}",
+      "output": "1",
+      "explanation": "Only the second letter is a. Its count increases once.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Linked lists": [
+    {
+      "question": "Which stop follows 4 on the route 4 to 8?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    class Node {int x; Node next;\n      Node(int v,Node n){x=v;next=n;}}\n    Node head=new Node(4,new Node(8,null));\n    System.out.println(head.next.x);\n  }\n}",
+      "output": "8",
+      "explanation": "Draw 4 pointing to 8 and 8 pointing to an empty marker. The head refers to 4. Following one next reference reaches 8. A second step reaches the marker, where traversal must stop.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "Which page follows 4 in a booklet linked to page 9?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    class Node {int x; Node next;\n      Node(int v,Node n){x=v;next=n;}}\n    Node head=new Node(4,new Node(9,null));\n    System.out.println(head.next.x);\n  }\n}",
+      "output": "9",
+      "explanation": "The link from page 4 points directly to page 9.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Reversing links": [
+    {
+      "question": "Which car leads after reversing 1 then 2?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    class N {int x; N next; N(int v){x=v;}}\n    N cur=new N(1),prev=null; cur.next=new N(2);\n    while(cur!=null){\n      N rest=cur.next; cur.next=prev; prev=cur; cur=rest;\n    }\n    System.out.println(prev.x);\n  }\n}",
+      "output": "2",
+      "explanation": "For 1 followed by 2, save 2 first. Point 1 to the empty marker and remember 1. Now point 2 to 1. The remembered node 2 becomes the new head.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "Which wagon leads after reversing 1 then 7?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    class N {int x; N next; N(int v){x=v;}}\n    N cur=new N(1),prev=null; cur.next=new N(7);\n    while(cur!=null){\n      N rest=cur.next; cur.next=prev; prev=cur; cur=rest;\n    }\n    System.out.println(prev.x);\n  }\n}",
+      "output": "7",
+      "explanation": "The last wagon becomes the first after the links change direction.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Stacks": [
+    {
+      "question": "How many opening brackets remain unmatched in (())?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    var s=new ArrayDeque<Character>();\n    for(char c:\"(())\".toCharArray()){\n      if(c=='(') s.push(c);\n      else if(s.isEmpty()) throw new IllegalArgumentException();\n      else s.pop();\n    }\n    System.out.println(s.size());\n  }\n}",
+      "output": "0",
+      "explanation": "For two opening parentheses followed by two closing ones, the stack sizes after each character are 1, 2, 1 and 0. A closing parenthesis at size zero signals an error immediately.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "How many open boxes remain if (( means open two and ) closes one?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    var s=new ArrayDeque<Character>();\n    for(char c:\"(()\".toCharArray()){\n      if(c=='(') s.push(c);\n      else if(s.isEmpty()) throw new IllegalArgumentException();\n      else s.pop();\n    }\n    System.out.println(s.size());\n  }\n}",
+      "output": "1",
+      "explanation": "Push twice and remove one. One box remains open.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Queues and deques": [
+    {
+      "question": "Which customer is served first if 4 and then 7 arrive?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    var q=new ArrayDeque<Integer>();\n    q.addLast(4); q.addLast(7);\n    System.out.println(q.removeFirst());\n  }\n}",
+      "output": "4",
+      "explanation": "After 4 arrives and then 7, the front is 4 and the back is 7. Removing from the front returns 4. Removing from the back instead would return 7 and reverse the service policy.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "Which print job leaves first if 9 and then 7 arrive?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    var q=new ArrayDeque<Integer>();\n    q.addLast(9); q.addLast(7);\n    System.out.println(q.removeFirst());\n  }\n}",
+      "output": "9",
+      "explanation": "A queue removes the earliest arrival. Job 9 arrived before job 7.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Monotonic stacks": [
+    {
+      "question": "For temperatures 3, 1, 4, what is each next warmer reading? Use -1 if none.",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] a={3,1,4},out={-1,-1,-1};\n    var s=new ArrayDeque<Integer>();\n    for(int i=0;i<a.length;i++){\n      while(!s.isEmpty() && a[s.peek()]<a[i]) out[s.pop()]=a[i];\n      s.push(i);\n    }\n    System.out.println(Arrays.toString(out));\n  }\n}",
+      "output": "[4, 4, -1]",
+      "explanation": "Push the position of 3, then the position of 1. When 4 arrives, it resolves 1 first and then 3. Both answers become 4. Nothing larger follows 4 so its answer remains missing.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "For prices 1, 2, 3, what is each next higher price?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] a={1,2,3},out={-1,-1,-1};\n    var s=new ArrayDeque<Integer>();\n    for(int i=0;i<a.length;i++){\n      while(!s.isEmpty() && a[s.peek()]<a[i]) out[s.pop()]=a[i];\n      s.push(i);\n    }\n    System.out.println(Arrays.toString(out));\n  }\n}",
+      "output": "[2, 3, -1]",
+      "explanation": "2 follows 1 and 3 follows 2. Nothing follows 3.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Binary search and lower bounds": [
+    {
+      "question": "At which zero-based index do scores reach 3 in 1, 3, 3, 8?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] a={1,3,3,8}; int lo=0,hi=a.length;\n    while(lo<hi){\n      int m=lo+(hi-lo)/2;\n      if(a[m]<3) lo=m+1; else hi=m;\n    }\n    System.out.println(lo);\n  }\n}",
+      "output": "1",
+      "explanation": "For 1, 3, 3, 8 and target 3, the first midpoint is index 2. Keep searching to its left because an earlier 3 may exist. Index 1 matches and index 0 is too small. The boundary is 1.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "Where do prices first reach 3 in 1, 2, 4, 8?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] a={1,2,4,8}; int lo=0,hi=a.length;\n    while(lo<hi){\n      int m=lo+(hi-lo)/2;\n      if(a[m]<3) lo=m+1; else hi=m;\n    }\n    System.out.println(lo);\n  }\n}",
+      "output": "2",
+      "explanation": "The first qualifying price is 4 at index 2.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Insertion sort": [
+    {
+      "question": "Sort the bib numbers 4, 1, 3 from smallest to largest.",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] a={4,1,3};\n    for(int i=1;i<a.length;i++){\n      int key=a[i],j=i;\n      while(j>0 && a[j-1]>key){a[j]=a[j-1];j--;}\n      a[j]=key;\n    }\n    System.out.println(Arrays.toString(a));\n  }\n}",
+      "output": "[1, 3, 4]",
+      "explanation": "For 4, 1, 3 the first item is already sorted. Hold 1 aside, shift 4 and insert 1. Next hold 3, shift 4 once and place 3 after 1. The final order is 1, 3, 4.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "Sort shelf labels 6, 2, 5.",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] a={6,2,5};\n    for(int i=1;i<a.length;i++){\n      int key=a[i],j=i;\n      while(j>0 && a[j-1]>key){a[j]=a[j-1];j--;}\n      a[j]=key;\n    }\n    System.out.println(Arrays.toString(a));\n  }\n}",
+      "output": "[2, 5, 6]",
+      "explanation": "Slide 2 before 6, then insert 5 between them.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Recursion and call frames": [
+    {
+      "question": "How many stars are in rows of 1 through 4 stars?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    class Sum {int run(int n){return n==0?0:n+run(n-1);}}\n    System.out.println(new Sum().run(4));\n  }\n}",
+      "output": "10",
+      "explanation": "To sum through four, write 4 plus the answer for three. Continue until zero. The innermost call returns zero, then the waiting additions produce 1, 3, 6 and 10.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "How many seats are in rows of 1 through 3 seats?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    class Sum {int run(int n){return n==0?0:n+run(n-1);}}\n    System.out.println(new Sum().run(3));\n  }\n}",
+      "output": "6",
+      "explanation": "The calls add 3, 2 and 1 before stopping at zero.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Merge sort": [
+    {
+      "question": "Sort scores 5, 1, 4, 2 by merging smaller lists.",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    class Sort {int[] go(int[] a){\n      int n=a.length; if(n<2) return a;\n      int[] l=go(Arrays.copyOfRange(a,0,n/2));\n      int[] r=go(Arrays.copyOfRange(a,n/2,n));\n      int i=0,j=0;\n      for(int k=0;k<n;k++) a[k]=j==r.length || (i<l.length && l[i]<=r[j])?l[i++]:r[j++];\n      return a;\n    }}\n    System.out.println(Arrays.toString(new Sort().go(new int[]{5,1,4,2})));\n  }\n}",
+      "output": "[1, 2, 4, 5]",
+      "explanation": "Split 5,1,4,2 into 5,1 and 4,2. Sort each pair to obtain 1,5 and 2,4. Pick 1, then 2, then 4. The only remaining value is 5. No earlier choice needs revisiting.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "Sort prices 7, 2, 6, 3.",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    class Sort {int[] go(int[] a){\n      int n=a.length; if(n<2) return a;\n      int[] l=go(Arrays.copyOfRange(a,0,n/2));\n      int[] r=go(Arrays.copyOfRange(a,n/2,n));\n      int i=0,j=0;\n      for(int k=0;k<n;k++) a[k]=j==r.length || (i<l.length && l[i]<=r[j])?l[i++]:r[j++];\n      return a;\n    }}\n    System.out.println(Arrays.toString(new Sort().go(new int[]{7,2,6,3})));\n  }\n}",
+      "output": "[2, 3, 6, 7]",
+      "explanation": "Sort each half into 2, 7 and 3, 6. Repeatedly take the smaller front item.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Quicksort and partitioning": [
+    {
+      "question": "Partition boxes 5, 1, 4, 3 around the last weight.",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] a={5,1,4,3}; int i=0;\n    for(int j=0;j<3;j++) if(a[j]<a[3]){\n      int t=a[i]; a[i++]=a[j]; a[j]=t;\n    }\n    int t=a[i]; a[i]=a[3]; a[3]=t;\n    System.out.println(Arrays.toString(a));\n  }\n}",
+      "output": "[1, 3, 4, 5]",
+      "explanation": "Choose 3 from 5,1,4,3. Only 1 belongs before the pivot. Swap it to the front, then place 3 immediately after it. Here the right side happens to be ordered already. Try a different input to see why recursion matters.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "Partition prices 8, 2, 5, 4 around 4.",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] a={8,2,5,4}; int i=0;\n    for(int j=0;j<3;j++) if(a[j]<a[3]){\n      int t=a[i]; a[i++]=a[j]; a[j]=t;\n    }\n    int t=a[i]; a[i]=a[3]; a[3]=t;\n    System.out.println(Arrays.toString(a));\n  }\n}",
+      "output": "[2, 4, 5, 8]",
+      "explanation": "Only 2 is below 4. Move 2 first and put 4 right behind it.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Counting sort": [
+    {
+      "question": "Sort star ratings 3, 1, 3, 0.",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] freq=new int[4];\n    for(int x:new int[]{3,1,3,0}) freq[x]++;\n    var out=new ArrayList<Integer>();\n    for(int x=0;x<4;x++) for(int i=0;i<freq[x];i++) out.add(x);\n    System.out.println(out);\n  }\n}",
+      "output": "[0, 1, 3, 3]",
+      "explanation": "Read 3,1,3,0 and write counts for keys 0 through 3. They are 1,1,0,2. Emit zero once, one once, skip two and emit three twice. The number of output values must equal the original length.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "Sort quiz scores 2, 0, 2, 1.",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] freq=new int[4];\n    for(int x:new int[]{2,0,2,1}) freq[x]++;\n    var out=new ArrayList<Integer>();\n    for(int x=0;x<4;x++) for(int i=0;i<freq[x];i++) out.add(x);\n    System.out.println(out);\n  }\n}",
+      "output": "[0, 1, 2, 2]",
+      "explanation": "Count one zero, one one and two twos. Print them in order.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Binary trees and traversals": [
+    {
+      "question": "Read the shelf tree left, root, right for root 2 and children 1 and 3.",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    class Tree {int x; Tree l,r; Tree(int v){x=v;}\n      void visit(){if(l!=null) l.visit(); System.out.print(x); if(r!=null) r.visit();}}\n    Tree t=new Tree(2); t.l=new Tree(1); t.r=new Tree(3); t.visit();\n  }\n}",
+      "output": "123",
+      "explanation": "Draw root 2 with left child 1 and right child 3. An inorder walk completes the left subtree, prints 2 and completes the right subtree. The result 123 is sorted here because this tree also satisfies the search ordering rule.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "Read the same shelf with right child 4 instead.",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    class Tree {int x; Tree l,r; Tree(int v){x=v;}\n      void visit(){if(l!=null) l.visit(); System.out.print(x); if(r!=null) r.visit();}}\n    Tree t=new Tree(2); t.l=new Tree(1); t.r=new Tree(4); t.visit();\n  }\n}",
+      "output": "124",
+      "explanation": "Visit 1, then 2, then 4. Printing without spaces gives 124.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Binary search trees": [
+    {
+      "question": "Can the search tree find locker 3 under node 2?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    var tree=Map.of(5,new int[]{2,8},2,new int[]{1,3});\n    int x=5;\n    while(x!=3 && tree.containsKey(x)) x=tree.get(x)[3<x?0:1];\n    System.out.println(x==3);\n  }\n}",
+      "output": "true",
+      "explanation": "To find 3, begin at 5 and move left because 3 is smaller. At 2 move right because 3 is larger. The next node matches. The branch containing 8 is never visited.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "Can the tree find key 3 if node 2 has children 1 and 4?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    var tree=Map.of(5,new int[]{2,8},2,new int[]{1,4});\n    int x=5;\n    while(x!=3 && tree.containsKey(x)) x=tree.get(x)[3<x?0:1];\n    System.out.println(x==3);\n  }\n}",
+      "output": "false",
+      "explanation": "Go left from 5, then right from 2. The leaf is 4, so 3 is missing.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Heaps and top k": [
+    {
+      "question": "Which score is second largest in 8, 1, 5, 9?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    var h=new PriorityQueue<Integer>();\n    for(int x:new int[]{8,1,5,9}){h.add(x); if(h.size()>2) h.remove();}\n    System.out.println(h.peek());\n  }\n}",
+      "output": "8",
+      "explanation": "Keep two values. Start with 8 and 1. Add 5 and discard 1. Add 9 and discard 5. The remaining winners are 8 and 9. Their smaller member is the second largest overall.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "Which bid is second largest in 3, 1, 5, 9?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    var h=new PriorityQueue<Integer>();\n    for(int x:new int[]{3,1,5,9}){h.add(x); if(h.size()>2) h.remove();}\n    System.out.println(h.peek());\n  }\n}",
+      "output": "5",
+      "explanation": "The two highest bids are 9 and 5. The smaller of these is 5.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Tries and prefixes": [
+    {
+      "question": "A dictionary stores cat. Is ca a complete entry?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    class Node {Map<Character,Node> kids=new HashMap<>(); boolean end;}\n    Node root=new Node(),p=root;\n    for(char c:\"cat\".toCharArray()) p=p.kids.computeIfAbsent(c,k->new Node());\n    p.end=true;\n    System.out.println(root.kids.get('c').kids.get('a').end);\n  }\n}",
+      "output": "false",
+      "explanation": "Insert cat by following c, then a, then t. Mark only the last node. Looking for ca reaches a real node, but its flag is false. It is a valid prefix and still missing as a complete word.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "A contact list stores ca. Is ca a complete entry?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    class Node {Map<Character,Node> kids=new HashMap<>(); boolean end;}\n    Node root=new Node(),p=root;\n    for(char c:\"ca\".toCharArray()) p=p.kids.computeIfAbsent(c,k->new Node());\n    p.end=true;\n    System.out.println(root.kids.get('c').kids.get('a').end);\n  }\n}",
+      "output": "true",
+      "explanation": "The end marker now sits on the letter a, so ca is a complete entry.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Adjacency lists and breadth-first search": [
+    {
+      "question": "How many hops from station 0 to each station if 0 leads to 1 and 2, and both lead to 3?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[][] g={{1,2},{3},{3},{}}; int[] d={0,-1,-1,-1};\n    var q=new ArrayDeque<Integer>(); q.add(0);\n    while(!q.isEmpty()){\n      int u=q.remove();\n      for(int v:g[u]) if(d[v]<0){d[v]=d[u]+1;q.add(v);}\n    }\n    System.out.println(Arrays.toString(d));\n  }\n}",
+      "output": "[0, 1, 1, 2]",
+      "explanation": "Start at vertex 0 with distance zero. Discover 1 and 2 at distance one. Processing 1 discovers 3 at distance two. When 2 also reaches 3, its distance is already recorded. The first discovery used the fewest edges.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "How far is each room if 0 leads only to 1, and 1 and 2 lead to 3?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[][] g={{1},{3},{3},{}}; int[] d={0,-1,-1,-1};\n    var q=new ArrayDeque<Integer>(); q.add(0);\n    while(!q.isEmpty()){\n      int u=q.remove();\n      for(int v:g[u]) if(d[v]<0){d[v]=d[u]+1;q.add(v);}\n    }\n    System.out.println(Arrays.toString(d));\n  }\n}",
+      "output": "[0, 1, -1, 2]",
+      "explanation": "Room 1 takes one hop and room 3 takes two. Room 2 cannot be reached from 0.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Depth-first search and components": [
+    {
+      "question": "How many groups are there with pairs 0–1, 2–3 and a lone 4?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[][] g={{1},{0},{3},{2},{}}; int count=0;\n    var seen=new HashSet<Integer>(); var s=new ArrayDeque<Integer>();\n    for(int i=0;i<g.length;i++) if(seen.add(i)){\n      count++; s.push(i);\n      while(!s.isEmpty()) for(int v:g[s.pop()]) if(seen.add(v)) s.push(v);\n    }\n    System.out.println(count);\n  }\n}",
+      "output": "3",
+      "explanation": "Starting at 0 marks 0 and 1. Skip the already visited 1. Starting at 2 marks 2 and 3. Vertex 4 has no neighbors but still counts as a component of its own. The total is three.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "How many groups if 4 also joins 3?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[][] g={{1},{0},{3},{2,4},{3}}; int count=0;\n    var seen=new HashSet<Integer>(); var s=new ArrayDeque<Integer>();\n    for(int i=0;i<g.length;i++) if(seen.add(i)){\n      count++; s.push(i);\n      while(!s.isEmpty()) for(int v:g[s.pop()]) if(seen.add(v)) s.push(v);\n    }\n    System.out.println(count);\n  }\n}",
+      "output": "2",
+      "explanation": "The two groups are 0 with 1 and 2 with 3 and 4.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Topological ordering": [
+    {
+      "question": "Which task order works when 0 and 1 precede 2, then 2 precedes 3?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[][] g={{2},{2},{3},{}}; int[] deg=new int[4];\n    for(int[] row:g) for(int v:row) deg[v]++;\n    var q=new ArrayDeque<Integer>(); var order=new ArrayList<Integer>();\n    for(int i=0;i<4;i++) if(deg[i]==0) q.add(i);\n    while(!q.isEmpty()){int u=q.remove();order.add(u);\n      for(int v:g[u]) if(--deg[v]==0) q.add(v);\n    }\n    System.out.println(order);\n  }\n}",
+      "output": "[0, 1, 2, 3]",
+      "explanation": "Tasks 0 and 1 are immediately available. Task 2 waits for both. Completing only 0 leaves one requirement outstanding. Completing 1 unlocks 2, and completing 2 unlocks 3. Either starting order is valid.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "What order works if task 0 must wait for 1, then 2 waits for 0, then 3 waits for 2?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[][] g={{2},{0},{3},{}}; int[] deg=new int[4];\n    for(int[] row:g) for(int v:row) deg[v]++;\n    var q=new ArrayDeque<Integer>(); var order=new ArrayList<Integer>();\n    for(int i=0;i<4;i++) if(deg[i]==0) q.add(i);\n    while(!q.isEmpty()){int u=q.remove();order.add(u);\n      for(int v:g[u]) if(--deg[v]==0) q.add(v);\n    }\n    System.out.println(order);\n  }\n}",
+      "output": "[1, 0, 2, 3]",
+      "explanation": "Only task 1 starts free. It unlocks 0, then 2 and finally 3.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Dijkstra shortest paths": [
+    {
+      "question": "Which fare is cheaper to stop 1, direct at 7 or via stop 2 at 2 plus 1?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[][][] g={{{1,7},{2,2}},{},{{1,1}}};\n    int[] d={0,Integer.MAX_VALUE,Integer.MAX_VALUE};\n    var q=new PriorityQueue<int[]>(Comparator.comparingInt(a->a[0]));\n    q.add(new int[]{0,0});\n    while(!q.isEmpty()){\n      int[] item=q.remove(); int u=item[1]; if(item[0]!=d[u]) continue;\n      for(int[] e:g[u]){int v=e[0],cost=d[u]+e[1];\n        if(cost<d[v]){d[v]=cost;q.add(new int[]{cost,v});}\n      }\n    }\n    System.out.println(d[1]);\n  }\n}",
+      "output": "3",
+      "explanation": "From 0 the direct route to 1 costs 7. Reaching 2 costs 2 and continuing to 1 costs 1 more. Update the best known cost to 3. The older entry with cost 7 can now be ignored.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "What is the cheapest trip when the direct ticket costs 2 and the transfer costs 3?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[][][] g={{{1,2},{2,2}},{},{{1,1}}};\n    int[] d={0,Integer.MAX_VALUE,Integer.MAX_VALUE};\n    var q=new PriorityQueue<int[]>(Comparator.comparingInt(a->a[0]));\n    q.add(new int[]{0,0});\n    while(!q.isEmpty()){\n      int[] item=q.remove(); int u=item[1]; if(item[0]!=d[u]) continue;\n      for(int[] e:g[u]){int v=e[0],cost=d[u]+e[1];\n        if(cost<d[v]){d[v]=cost;q.add(new int[]{cost,v});}\n      }\n    }\n    System.out.println(d[1]);\n  }\n}",
+      "output": "2",
+      "explanation": "Taking the direct link costs 2. The detour would cost 3.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Disjoint sets and minimum spanning trees": [
+    {
+      "question": "What is the minimum cable cost for three houses with links costing 1, 2 and 4?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    class Groups {int[] p={0,1,2};\n      int root(int i){if(i!=p[i]) p[i]=root(p[i]); return p[i];}}\n    Groups g=new Groups(); int sum=0;\n    for(int[] e:new int[][]{{1,0,1},{2,1,2},{4,0,2}}){\n      int a=g.root(e[1]),b=g.root(e[2]);\n      if(a!=b){g.p[b]=a;sum+=e[0];}\n    }\n    System.out.println(sum);\n  }\n}",
+      "output": "3",
+      "explanation": "Join 0 and 1 for cost 1. Then join 1 and 2 for cost 2. All three now share a component. The edge from 0 to 2 would form a cycle, so skip it. Total cost is 3.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "What is the minimum road cost when the links cost 1, 3 and 4?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    class Groups {int[] p={0,1,2};\n      int root(int i){if(i!=p[i]) p[i]=root(p[i]); return p[i];}}\n    Groups g=new Groups(); int sum=0;\n    for(int[] e:new int[][]{{1,0,1},{3,1,2},{4,0,2}}){\n      int a=g.root(e[1]),b=g.root(e[2]);\n      if(a!=b){g.p[b]=a;sum+=e[0];}\n    }\n    System.out.println(sum);\n  }\n}",
+      "output": "4",
+      "explanation": "Join 0 to 1 for 1 and 1 to 2 for 3. Skip the redundant road.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Greedy interval scheduling": [
+    {
+      "question": "How many meetings fit in slots 0–5, 1–2, 2–4 and 4–6?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[][] a={{0,5},{1,2},{2,4},{4,6}};\n    Arrays.sort(a,Comparator.comparingInt(x->x[1]));\n    int end=-1,n=0;\n    for(int[] x:a) if(x[0]>=end){end=x[1];n++;}\n    System.out.println(n);\n  }\n}",
+      "output": "3",
+      "explanation": "Choose the session ending at 2. The next can start at 2 and finish at 4, followed by the session from 4 to 6. Choosing the session from 0 to 5 first would block those shorter sessions.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "How many classes fit if the last slot becomes 3–6?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[][] a={{0,5},{1,2},{2,4},{3,6}};\n    Arrays.sort(a,Comparator.comparingInt(x->x[1]));\n    int end=-1,n=0;\n    for(int[] x:a) if(x[0]>=end){end=x[1];n++;}\n    System.out.println(n);\n  }\n}",
+      "output": "2",
+      "explanation": "Take 1–2 and 2–4. The class starting at 3 overlaps the second.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Backtracking and subsets": [
+    {
+      "question": "How many subsets of coins 1, 2, 3 make 3?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    class Search {int count(int[] a,int i,int sum){\n      if(i==a.length) return sum==3?1:0;\n      return count(a,i+1,sum)+count(a,i+1,sum+a[i]);\n    }}\n    System.out.println(new Search().count(new int[]{1,2,3},0,0));\n  }\n}",
+      "output": "2",
+      "explanation": "For values 1,2,3 and target 3, include 1 and 2 but skip 3 for one solution. Skipping the first two and taking 3 gives another. Count only after considering every position.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "How many selections of weights 1, 2, 4 make 3?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    class Search {int count(int[] a,int i,int sum){\n      if(i==a.length) return sum==3?1:0;\n      return count(a,i+1,sum)+count(a,i+1,sum+a[i]);\n    }}\n    System.out.println(new Search().count(new int[]{1,2,4},0,0));\n  }\n}",
+      "output": "1",
+      "explanation": "Only 1 plus 2 works. The item weighing 4 is too heavy.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Memoization and dynamic programming": [
+    {
+      "question": "How many ways can you climb five steps taking one or two at a time?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    class Ways {Map<Integer,Long> memo=new HashMap<>();\n      long go(int n){if(n<2) return 1;\n        if(!memo.containsKey(n)) memo.put(n,go(n-1)+go(n-2));\n        return memo.get(n);}}\n    System.out.println(new Ways().go(5));\n  }\n}",
+      "output": "8",
+      "explanation": "There is one way to stay at step zero and one way to reach step one. Add the previous two counts for each new step. The sequence 1,1,2,3,5,8 reaches eight ways at step five.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "How many ways can a robot move three squares using jumps of one or two?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    class Ways {Map<Integer,Long> memo=new HashMap<>();\n      long go(int n){if(n<2) return 1;\n        if(!memo.containsKey(n)) memo.put(n,go(n-1)+go(n-2));\n        return memo.get(n);}}\n    System.out.println(new Ways().go(3));\n  }\n}",
+      "output": "3",
+      "explanation": "The possibilities are three singles, one then two, or two then one.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Zero-one knapsack": [
+    {
+      "question": "With capacity 5, which value is best for weight and value pairs (2,3), (3,4), (4,5)?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] dp=new int[6];\n    for(int[] item:new int[][]{{2,3},{3,4},{4,5}})\n      for(int c=5;c>=item[0];c--) dp[c]=Math.max(dp[c],dp[c-item[0]]+item[1]);\n    System.out.println(dp[5]);\n  }\n}",
+      "output": "7",
+      "explanation": "Capacity five can hold weight four worth five points. But weights two and three fit together and earn three plus four points. Comparing these choices gives seven, even though neither item alone has the highest value.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "If the last parcel is worth 9, which value is best?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] dp=new int[6];\n    for(int[] item:new int[][]{{2,3},{3,4},{4,9}})\n      for(int c=5;c>=item[0];c--) dp[c]=Math.max(dp[c],dp[c-item[0]]+item[1]);\n    System.out.println(dp[5]);\n  }\n}",
+      "output": "9",
+      "explanation": "Taking the last parcel alone earns 9. The other two together earn 7.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Longest common subsequence": [
+    {
+      "question": "How many letters can codes abcde and ace keep in the same order?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    String a=\"abcde\",b=\"ace\"; int[][] dp=new int[6][4];\n    for(int i=1;i<=a.length();i++) for(int j=1;j<=b.length();j++)\n      dp[i][j]=a.charAt(i-1)==b.charAt(j-1)?1+dp[i-1][j-1]:Math.max(dp[i-1][j],dp[i][j-1]);\n    System.out.println(dp[5][3]);\n  }\n}",
+      "output": "3",
+      "explanation": "Compare abcde with ace. Match a, skip b, match c, skip d and match e. The result has length three. Because the shorter input has only three characters, no longer result is possible.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "How many letters can abcde and axe keep in order?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    String a=\"abcde\",b=\"axe\"; int[][] dp=new int[6][4];\n    for(int i=1;i<=a.length();i++) for(int j=1;j<=b.length();j++)\n      dp[i][j]=a.charAt(i-1)==b.charAt(j-1)?1+dp[i-1][j-1]:Math.max(dp[i-1][j],dp[i][j-1]);\n    System.out.println(dp[5][3]);\n  }\n}",
+      "output": "2",
+      "explanation": "Keep a and e. The first code has no x.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Fenwick trees": [
+    {
+      "question": "Seven visitors entered on day 3. What is the total through day 5 if all other days are empty?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] bit=new int[6];\n    for(int i=3;i<bit.length;i+=i&-i) bit[i]+=7;\n    int sum=0;\n    for(int i=5;i>0;i-=i&-i) sum+=bit[i];\n    System.out.println(sum);\n  }\n}",
+      "output": "7",
+      "explanation": "Position 3 covers itself. Adding seven there also changes position 4, which summarizes positions 1 through 4. To read through 5, combine slot 5 and slot 4. The update is counted exactly once.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "Four books arrived on day 3 and none on the other days. How many by day 5?",
+      "code": "import java.util.*;\nclass Main {\n  public static void main(String[] args) {\n    int[] bit=new int[6];\n    for(int i=3;i<bit.length;i+=i&-i) bit[i]+=4;\n    int sum=0;\n    for(int i=5;i>0;i-=i&-i) sum+=bit[i];\n    System.out.println(sum);\n  }\n}",
+      "output": "4",
+      "explanation": "The update puts four in the block covering day 3. The sum through day 5 includes that block once.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ],
+  "Course route planner": [
+    {
+      "question": "A 2 day course is followed by a three-day project. How many days in all?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        int course = 2;\n        int project = 3;\n        System.out.println(course + project);\n    }\n}",
+      "output": "5",
+      "explanation": "The project waits until the course ends. Add 2 and 3 to get 5 days.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    },
+    {
+      "question": "A 4 day course is followed by a three-day project. How many days in all?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        int course = 4;\n        int project = 3;\n        System.out.println(course + project);\n    }\n}",
+      "output": "7",
+      "explanation": "The project waits until the course ends. Add 4 and 3 to get 7 days.",
+      "lang": "java",
+      "run": "Save as Main.java and run java Main.java with JDK 17 or later."
+    }
+  ]
+}

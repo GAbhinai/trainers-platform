@@ -1,0 +1,290 @@
+{
+  "Local workspace": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it display one saved number?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Class A');\nINSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1);\nSELECT amount FROM entries WHERE id = 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "70",
+      "explanation": "WHERE keeps row 1. SELECT reads its amount. The result for the school is 70."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it display one saved number?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Drinks');\nINSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1);\nSELECT amount FROM entries WHERE id = 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "30",
+      "explanation": "WHERE keeps row 1. SELECT reads its amount. The result for the shop is 30."
+    }
+  ],
+  "Types and keys": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it look up one entry by its unique number?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Class A');\nINSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1);\nSELECT label FROM entries WHERE id = 2;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "Ravi",
+      "explanation": "The primary key singles out row 2. The result for the school is Ravi."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it look up one entry by its unique number?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Drinks');\nINSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1);\nSELECT label FROM entries WHERE id = 2;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "Milk",
+      "explanation": "The primary key singles out row 2. The result for the shop is Milk."
+    }
+  ],
+  "Insert and read": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it read the first saved label?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Class A');\nINSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1);\nSELECT label FROM entries ORDER BY id LIMIT 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "Ana",
+      "explanation": "Sorting by id puts the earliest entry first. The result for the school is Ana."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it read the first saved label?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Drinks');\nINSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1);\nSELECT label FROM entries ORDER BY id LIMIT 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "Tea",
+      "explanation": "Sorting by id puts the earliest entry first. The result for the shop is Tea."
+    }
+  ],
+  "Filtering and sorting": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it find the largest amount?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Class A');\nINSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1);\nSELECT amount FROM entries ORDER BY amount DESC LIMIT 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "90",
+      "explanation": "Descending order puts the largest amount first. LIMIT keeps that row. The result for the school is 90."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it find the largest amount?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Drinks');\nINSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1);\nSELECT amount FROM entries ORDER BY amount DESC LIMIT 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "30",
+      "explanation": "Descending order puts the largest amount first. LIMIT keeps that row. The result for the shop is 30."
+    }
+  ],
+  "Updates and deletes": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it increase the first amount by one?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Class A');\nINSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1);\nUPDATE entries SET amount = amount + 1 WHERE id = 1;\nSELECT amount FROM entries WHERE id = 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "71",
+      "explanation": "Only id 1 changes. Reading the row again confirms the increase. The result for the school is 71."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it increase the first amount by one?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Drinks');\nINSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1);\nUPDATE entries SET amount = amount + 1 WHERE id = 1;\nSELECT amount FROM entries WHERE id = 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "31",
+      "explanation": "Only id 1 changes. Reading the row again confirms the increase. The result for the shop is 31."
+    }
+  ],
+  "Relationships and normalization": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it look up the group of entry 1?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Class A');\nINSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1);\nSELECT group_id FROM entries WHERE id = 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "1",
+      "explanation": "Both entries can share one group number. The group name is stored separately. The result for the school is 1."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it look up the group of entry 1?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Drinks');\nINSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1);\nSELECT group_id FROM entries WHERE id = 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "1",
+      "explanation": "Both entries can share one group number. The group name is stored separately. The result for the shop is 1."
+    }
+  ],
+  "Joins": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it match the first entry to its group name?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Class A');\nINSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1);\nSELECT g.title FROM entries e JOIN teams g ON e.group_id = g.id WHERE e.id = 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "Class A",
+      "explanation": "The matching group id connects the entry to the title in teams. The result for the school is Class A."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it match the first entry to its group name?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Drinks');\nINSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1);\nSELECT g.title FROM entries e JOIN teams g ON e.group_id = g.id WHERE e.id = 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "Drinks",
+      "explanation": "The matching group id connects the entry to the title in teams. The result for the shop is Drinks."
+    }
+  ],
+  "Aggregation": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it calculate the total?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Class A');\nINSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1);\nSELECT SUM(amount) FROM entries;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "160",
+      "explanation": "SUM adds both stored amounts. The result for the school is 160."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it calculate the total?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Drinks');\nINSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1);\nSELECT SUM(amount) FROM entries;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "40",
+      "explanation": "SUM adds both stored amounts. The result for the shop is 40."
+    }
+  ],
+  "Subqueries and CTEs": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it find the label above the average?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Class A');\nINSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1);\nSELECT label FROM entries WHERE amount > (SELECT AVG(amount) FROM entries);",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "Ravi",
+      "explanation": "The inner query finds the mean. Only the larger value exceeds it. The result for the school is Ravi."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it find the label above the average?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Drinks');\nINSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1);\nSELECT label FROM entries WHERE amount > (SELECT AVG(amount) FROM entries);",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "Tea",
+      "explanation": "The inner query finds the mean. Only the larger value exceeds it. The result for the shop is Tea."
+    }
+  ],
+  "Set operations and views": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it list the shared group number once?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Class A');\nINSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1);\nSELECT group_id FROM entries WHERE id = 1 UNION SELECT group_id FROM entries WHERE id = 2;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "1",
+      "explanation": "UNION removes the repeated group id. The result for the school is 1."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it list the shared group number once?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Drinks');\nINSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1);\nSELECT group_id FROM entries WHERE id = 1 UNION SELECT group_id FROM entries WHERE id = 2;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "1",
+      "explanation": "UNION removes the repeated group id. The result for the shop is 1."
+    }
+  ],
+  "Window functions": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it rank the larger amount first?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Class A');\nINSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1);\nSELECT label FROM (SELECT label, ROW_NUMBER() OVER (ORDER BY amount DESC) AS pos FROM entries) ranked WHERE pos = 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "Ravi",
+      "explanation": "Number the rows from largest to smallest. Read the label at position 1. The result for the school is Ravi."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it rank the larger amount first?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Drinks');\nINSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1);\nSELECT label FROM (SELECT label, ROW_NUMBER() OVER (ORDER BY amount DESC) AS pos FROM entries) ranked WHERE pos = 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "Tea",
+      "explanation": "Number the rows from largest to smallest. Read the label at position 1. The result for the shop is Tea."
+    }
+  ],
+  "Indexes and plans": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it find a label after indexing it?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Class A');\nINSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1);\nCREATE INDEX by_label ON entries(label);\nSELECT amount FROM entries WHERE label = 'Ana';",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "70",
+      "explanation": "The index organizes labels for lookup. The matching row contains the original value. The result for the school is 70."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it find a label after indexing it?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Drinks');\nINSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1);\nCREATE INDEX by_label ON entries(label);\nSELECT amount FROM entries WHERE label = 'Tea';",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "30",
+      "explanation": "The index organizes labels for lookup. The matching row contains the original value. The result for the shop is 30."
+    }
+  ],
+  "Transactions and locking": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it undo a trial change?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Class A');\nINSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1);\nSTART TRANSACTION;\nUPDATE entries SET amount = 0 WHERE id = 1;\nROLLBACK;\nSELECT amount FROM entries WHERE id = 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "70",
+      "explanation": "Rollback cancels the change to zero. The original amount remains. The result for the school is 70."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it undo a trial change?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Drinks');\nINSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1);\nSTART TRANSACTION;\nUPDATE entries SET amount = 0 WHERE id = 1;\nROLLBACK;\nSELECT amount FROM entries WHERE id = 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "30",
+      "explanation": "Rollback cancels the change to zero. The original amount remains. The result for the shop is 30."
+    }
+  ],
+  "Routines and triggers": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it calculate a total inside a reusable query?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Class A');\nINSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1);\nWITH totals AS (SELECT SUM(amount) AS n FROM entries) SELECT n FROM totals;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "160",
+      "explanation": "The named query totals the amounts. The outer query reads that value. The result for the school is 160."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it calculate a total inside a reusable query?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Drinks');\nINSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1);\nWITH totals AS (SELECT SUM(amount) AS n FROM entries) SELECT n FROM totals;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "40",
+      "explanation": "The named query totals the amounts. The outer query reads that value. The result for the shop is 40."
+    }
+  ],
+  "Backups and permissions": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it check the row count in a temporary backup?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Class A');\nINSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1);\nCREATE TEMPORARY TABLE backup_demo AS SELECT * FROM entries;\nSELECT COUNT(*) FROM backup_demo;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "2",
+      "explanation": "The copy contains both rows. A temporary copy disappears when the session ends. The result for the school is 2."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it check the row count in a temporary backup?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Drinks');\nINSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1);\nCREATE TEMPORARY TABLE backup_demo AS SELECT * FROM entries;\nSELECT COUNT(*) FROM backup_demo;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "2",
+      "explanation": "The copy contains both rows. A temporary copy disappears when the session ends. The result for the shop is 2."
+    }
+  ],
+  "Enrollment database": [
+    {
+      "question": "A school records Ana (70) and Ravi (90). How can it count the entries assigned to a group?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Class A');\nINSERT INTO entries VALUES (1, 'Ana', 70, 1), (2, 'Ravi', 90, 1);\nSELECT COUNT(*) FROM entries WHERE group_id = 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "2",
+      "explanation": "Both rows share group 1, so the count is two. The result for the school is 2."
+    },
+    {
+      "question": "A shop records Tea (30) and Milk (10). How can it count the entries assigned to a group?",
+      "code": "CREATE TEMPORARY TABLE teams (id INT PRIMARY KEY, title VARCHAR(30));\nCREATE TEMPORARY TABLE entries (id INT PRIMARY KEY, label VARCHAR(30), amount INT, group_id INT);\nINSERT INTO teams VALUES (1, 'Drinks');\nINSERT INTO entries VALUES (1, 'Tea', 30, 1), (2, 'Milk', 10, 1);\nSELECT COUNT(*) FROM entries WHERE group_id = 1;",
+      "run": "Use a fresh MySQL 8 session in a selected practice database. Read the final result cell.",
+      "lang": "sql",
+      "output": "2",
+      "explanation": "Both rows share group 1, so the count is two. The result for the shop is 2."
+    }
+  ]
+}

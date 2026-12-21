@@ -1,0 +1,290 @@
+{
+  "Document anatomy": [
+    {
+      "question": "How can a school create a page with its name on the tab?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n</head>\n<body>\n  <p>Welcome to our school</p>\n</body>\n</html>",
+      "output": "Tab title • School. Page text • Welcome to our school.",
+      "explanation": "The title belongs to the browser tab. The paragraph in the body appears on the page.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe create a page with its name on the tab?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n</head>\n<body>\n  <p>Welcome to our cafe</p>\n</body>\n</html>",
+      "output": "Tab title • Cafe. Page text • Welcome to our cafe.",
+      "explanation": "The title belongs to the browser tab. The paragraph in the body appears on the page.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Headings and text": [
+    {
+      "question": "How can a school show a heading and a short notice?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n</head>\n<body>\n  <h1>Exam</h1>\n  <p>Monday</p>\n</body>\n</html>",
+      "output": "Exam above Monday",
+      "explanation": "The heading introduces the notice. The paragraph starts on its own line.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe show a heading and a short notice?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n</head>\n<body>\n  <h1>Menu</h1>\n  <p>Tea today</p>\n</body>\n</html>",
+      "output": "Menu above Tea today",
+      "explanation": "The heading introduces the notice. The paragraph starts on its own line.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Lists and definitions": [
+    {
+      "question": "How can a school list two subjects?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n</head>\n<body>\n  <ul>\n    <li>Math</li>\n    <li>Art</li>\n  </ul>\n</body>\n</html>",
+      "output": "Two bullets for Math and Art.",
+      "explanation": "Every li is one item in the list.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe list two drinks?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n</head>\n<body>\n  <ul>\n    <li>Tea</li>\n    <li>Coffee</li>\n  </ul>\n</body>\n</html>",
+      "output": "Two bullets for Tea and Coffee.",
+      "explanation": "Every li is one item in the list.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Links and paths": [
+    {
+      "question": "How can a school link to its fees on the same page?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n</head>\n<body>\n  <a href=\"#cost\">See fees</a>\n  <h2 id=\"cost\">Fee 500</h2>\n</body>\n</html>",
+      "output": "Click the link. The address ends with #cost and targets Fee 500.",
+      "explanation": "The link and heading share the same target name.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe link to its prices on the same page?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n</head>\n<body>\n  <a href=\"#cost\">See prices</a>\n  <h2 id=\"cost\">Tea 10</h2>\n</body>\n</html>",
+      "output": "Click the link. The address ends with #cost and targets Tea 10.",
+      "explanation": "The link and heading share the same target name.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Semantic landmarks": [
+    {
+      "question": "How can a school separate the page banner from its main content?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n</head>\n<body>\n  <header>School</header>\n  <main>Classes</main>\n</body>\n</html>",
+      "output": "School above Classes",
+      "explanation": "The header introduces the page. The main region holds the content visitors came for.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe separate the page banner from its main content?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n</head>\n<body>\n  <header>Cafe</header>\n  <main>Menu</main>\n</body>\n</html>",
+      "output": "Cafe above Menu",
+      "explanation": "The header introduces the page. The main region holds the content visitors came for.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Images and captions": [
+    {
+      "question": "How can a school show a simple picture with a caption?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n</head>\n<body>\n  <figure>\n    <svg width=\"60\" height=\"60\" role=\"img\" aria-label=\"Blue circle\">\n      <circle cx=\"30\" cy=\"30\" r=\"25\" fill=\"blue\"/>\n    </svg>\n    <figcaption>Team badge</figcaption>\n  </figure>\n</body>\n</html>",
+      "output": "A blue circle above the words Team badge.",
+      "explanation": "The picture is drawn inside the page. The caption names it without requiring an image file.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe show a simple picture with a caption?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n</head>\n<body>\n  <figure>\n    <svg width=\"60\" height=\"60\" role=\"img\" aria-label=\"Red circle\">\n      <circle cx=\"30\" cy=\"30\" r=\"25\" fill=\"red\"/>\n    </svg>\n    <figcaption>Cafe logo</figcaption>\n  </figure>\n</body>\n</html>",
+      "output": "A red circle above the words Cafe logo.",
+      "explanation": "The picture is drawn inside the page. The caption names it without requiring an image file.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Tables": [
+    {
+      "question": "How can a school show one row of marks?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n</head>\n<body>\n  <table>\n    <tr><th>Subject</th><th>Marks</th></tr>\n    <tr><td>Math</td><td>90</td></tr>\n  </table>\n</body>\n</html>",
+      "output": "Subject and Marks above Math and 90",
+      "explanation": "The first row labels the two columns. The next row supplies their values.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe show one row of prices?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n</head>\n<body>\n  <table>\n    <tr><th>Drink</th><th>Cost</th></tr>\n    <tr><td>Tea</td><td>10</td></tr>\n  </table>\n</body>\n</html>",
+      "output": "Drink and Cost above Tea and 10",
+      "explanation": "The first row labels the two columns. The next row supplies their values.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Form submission": [
+    {
+      "question": "How can a school send a student name in the address?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n</head>\n<body>\n  <form method=\"get\">\n    <label>Name <input name=\"item\" value=\"Ana\"></label>\n    <button>Send</button>\n  </form>\n</body>\n</html>",
+      "output": "Click Send. The address contains item=Ana.",
+      "explanation": "GET sends the named input value in the address.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe send a drink order in the address?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n</head>\n<body>\n  <form method=\"get\">\n    <label>Drink <input name=\"item\" value=\"Tea\"></label>\n    <button>Send</button>\n  </form>\n</body>\n</html>",
+      "output": "Click Send. The address contains item=Tea.",
+      "explanation": "GET sends the named input value in the address.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Choices and groups": [
+    {
+      "question": "How can a school let a visitor select a club?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n</head>\n<body>\n  <label><input type=\"checkbox\"> Art club</label>\n</body>\n</html>",
+      "output": "Click Art club to show a check mark.",
+      "explanation": "The label and checkbox act together. Click again to undo the choice.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe let a visitor select an extra?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n</head>\n<body>\n  <label><input type=\"checkbox\"> More milk</label>\n</body>\n</html>",
+      "output": "Click More milk to show a check mark.",
+      "explanation": "The label and checkbox act together. Click again to undo the choice.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Validation and feedback": [
+    {
+      "question": "How can a school require a roll number?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n</head>\n<body>\n  <form>\n    <label>Roll <input type=\"number\" required></label>\n    <button>Send</button>\n  </form>\n</body>\n</html>",
+      "output": "Click Send with an empty field. The browser asks for a number.",
+      "explanation": "The required field blocks an empty submission. The number type limits the input.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe require a table number?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n</head>\n<body>\n  <form>\n    <label>Table <input type=\"number\" required></label>\n    <button>Send</button>\n  </form>\n</body>\n</html>",
+      "output": "Click Send with an empty field. The browser asks for a number.",
+      "explanation": "The required field blocks an empty submission. The number type limits the input.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Responsive sources": [
+    {
+      "question": "How can a school scale a badge on a narrow screen?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n</head>\n<body>\n  <svg viewBox=\"0 0 100 20\" width=\"100%\" role=\"img\" aria-label=\"Banner\">\n    <rect width=\"100\" height=\"20\" fill=\"blue\"/>\n  </svg>\n</body>\n</html>",
+      "output": "A blue banner shrinks when you narrow the window.",
+      "explanation": "The viewBox sets the drawing proportions. A percentage width adapts to the screen.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe scale a logo on a narrow screen?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n</head>\n<body>\n  <svg viewBox=\"0 0 100 20\" width=\"100%\" role=\"img\" aria-label=\"Banner\">\n    <rect width=\"100\" height=\"20\" fill=\"green\"/>\n  </svg>\n</body>\n</html>",
+      "output": "A green banner shrinks when you narrow the window.",
+      "explanation": "The viewBox sets the drawing proportions. A percentage width adapts to the screen.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Audio and video": [
+    {
+      "question": "How can a school play a short class bell without an audio file?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n</head>\n<body>\n  <button id=\"play\">Play</button>\n  <script>\n  document.getElementById(\"play\").onclick = () => {\n    const audio = new AudioContext();\n    const tone = audio.createOscillator();\n    tone.frequency.value = 440;\n    tone.connect(audio.destination);\n    tone.start();\n    tone.stop(audio.currentTime + 0.2);\n    tone.onended = () => audio.close();\n  };\n  </script>\n</body>\n</html>",
+      "output": "Click Play to hear a short 440 Hz tone with audio enabled.",
+      "explanation": "The click starts a tone and stops it after one fifth of a second.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe play a short order tone without an audio file?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n</head>\n<body>\n  <button id=\"play\">Play</button>\n  <script>\n  document.getElementById(\"play\").onclick = () => {\n    const audio = new AudioContext();\n    const tone = audio.createOscillator();\n    tone.frequency.value = 660;\n    tone.connect(audio.destination);\n    tone.start();\n    tone.stop(audio.currentTime + 0.2);\n    tone.onended = () => audio.close();\n  };\n  </script>\n</body>\n</html>",
+      "output": "Click Play to hear a short 660 Hz tone with audio enabled.",
+      "explanation": "The click starts a tone and stops it after one fifth of a second.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Disclosure and dialogs": [
+    {
+      "question": "How can a school hide a quiz answer until clicked?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n</head>\n<body>\n  <details>\n    <summary>Answer</summary>\n    Four\n  </details>\n</body>\n</html>",
+      "output": "Click Answer to see Four.",
+      "explanation": "The summary stays visible. The remaining text expands on demand.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe hide a recipe tip until clicked?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n</head>\n<body>\n  <details>\n    <summary>Tip</summary>\n    Add milk\n  </details>\n</body>\n</html>",
+      "output": "Click Tip to see Add milk.",
+      "explanation": "The summary stays visible. The remaining text expands on demand.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Templates and scripts": [
+    {
+      "question": "How can a school reuse a class label?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n</head>\n<body>\n  <template id=\"card\"><p>Math</p></template>\n  <script>\n  const card = document.getElementById(\"card\");\n  document.body.append(card.content.cloneNode(true));\n  </script>\n</body>\n</html>",
+      "output": "One paragraph showing Math.",
+      "explanation": "The template stores a hidden design. The script copies it to the visible page.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe reuse a menu label?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n</head>\n<body>\n  <template id=\"card\"><p>Tea</p></template>\n  <script>\n  const card = document.getElementById(\"card\");\n  document.body.append(card.content.cloneNode(true));\n  </script>\n</body>\n</html>",
+      "output": "One paragraph showing Tea.",
+      "explanation": "The template stores a hidden design. The script copies it to the visible page.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Metadata and accessibility audit": [
+    {
+      "question": "How can a school give its registration button a clear name?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n</head>\n<body>\n  <button>Register for art</button>\n</body>\n</html>",
+      "output": "A button labeled Register for art.",
+      "explanation": "The button text describes its action to readers and assistive software. This example only draws the control.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe give its order button a clear name?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n</head>\n<body>\n  <button>Order tea</button>\n</body>\n</html>",
+      "output": "A button labeled Order tea.",
+      "explanation": "The button text describes its action to readers and assistive software. This example only draws the control.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ],
+  "Conference microsite": [
+    {
+      "question": "How can a school announce a science fair?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>School</title>\n</head>\n<body>\n  <main>\n    <h1>Science Fair</h1>\n    <p>Friday at 10 am</p>\n    <a href=\"#room\">Location</a>\n    <p id=\"room\">Lab</p>\n  </main>\n</body>\n</html>",
+      "output": "Science Fair on Friday in the Lab with a location link.",
+      "explanation": "The heading names the event, the paragraph gives the time and the link targets the location.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    },
+    {
+      "question": "How can a cafe announce a tasting?",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Cafe</title>\n</head>\n<body>\n  <main>\n    <h1>Tea Tasting</h1>\n    <p>Sunday at 10 am</p>\n    <a href=\"#room\">Location</a>\n    <p id=\"room\">Main hall</p>\n  </main>\n</body>\n</html>",
+      "output": "Tea Tasting on Sunday in the Main hall with a location link.",
+      "explanation": "The heading names the event, the paragraph gives the time and the link targets the location.",
+      "lang": "html",
+      "run": "Save as index.html and open it in a browser."
+    }
+  ]
+}

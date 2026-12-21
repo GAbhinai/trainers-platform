@@ -1,0 +1,29 @@
+<section class="spotlight" aria-roledescription="carousel" aria-label="Training options">
+  <div aria-live="polite">
+    <%for(const [i,slide] of [
+      ['speaker','Trainer leading a workshop for business professionals','Corporate & campus training','Learn from','industry','experts.','Find a trainer for your team or college, or build your own skills with practical, self-paced courses.','Explore trainers','/trainers','Browse courses','/courses'],
+      ['mentor','Mentor guiding a learner at a laptop','Self-paced learning','Build skills','at your','pace.','Practice with guided lessons, test your knowledge and track your progress with a trainer account.','Browse courses','/courses','Get in touch','/contact']
+    ].entries()){%>
+    <div class="slide" <%=i?'hidden':''%>>
+      <%const photo=photos[slide[0]]%>
+      <picture>
+        <%if(!photo.custom){%><source media="(max-width: 600px)" srcset="/<%=slide[0]%>-mobile.webp"><%}%>
+        <img class="<%=photo.custom?'custom-slide':''%>" src="<%=photo.src%>" fetchpriority="<%=i?'low':'high'%>" alt="<%=photo.alt%>">
+      </picture>
+      <div class="wrap intro">
+        <div class="eyebrow"><%=slide[2]%></div>
+        <h1><%=slide[3]%><br><%=slide[4]%> <em><%=slide[5]%></em></h1>
+        <p><%=slide[6]%></p>
+        <div class="actions">
+          <a class="btn gold" href="<%=slide[8]%>"><%=slide[7]%> <svg><use href="#arrow"/></svg></a>
+          <a class="btn glass" href="<%=slide[10]%>"><%=slide[9]%></a>
+        </div>
+      </div>
+    </div>
+    <%}%>
+  </div>
+  <div class="wrap slide-controls" hidden>
+    <span class="slide-index" aria-hidden="true">01</span><span class="track"></span><span aria-hidden="true">02</span>
+    <%for(const text of ['Previous','Next']){%><button type="button" aria-label="<%=text%> slide"><svg><use href="#arrow"/></svg></button><%}%>
+  </div>
+</section>

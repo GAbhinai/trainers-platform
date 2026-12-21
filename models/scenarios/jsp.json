@@ -1,0 +1,290 @@
+{
+  "Web container setup": [
+    {
+      "question": "How can a school welcome Ana?",
+      "output": "Welcome Ana",
+      "explanation": "The server sends a heading to the browser.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<h1>Welcome Ana</h1>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    },
+    {
+      "question": "How can a shop welcome Tea?",
+      "output": "Welcome Tea",
+      "explanation": "The server sends a heading to the browser.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<h1>Welcome Tea</h1>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    }
+  ],
+  "Page lifecycle": [
+    {
+      "question": "How can a school show the same greeting on every visit?",
+      "output": "Hello Ana",
+      "explanation": "Each request creates a local string. The expression adds it to the response.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<% String title = \"Hello Ana\"; %>\n<p><%= title %></p>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    },
+    {
+      "question": "How can a shop show the same greeting on every visit?",
+      "output": "Hello Tea",
+      "explanation": "Each request creates a local string. The expression adds it to the response.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<% String title = \"Hello Tea\"; %>\n<p><%= title %></p>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    }
+  ],
+  "Directives and encoding": [
+    {
+      "question": "How can a school display Ana with a star?",
+      "output": "Ana ★",
+      "explanation": "The UTF-8 directive keeps the star readable.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<p>Ana ★</p>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    },
+    {
+      "question": "How can a shop display Tea with a star?",
+      "output": "Tea ★",
+      "explanation": "The UTF-8 directive keeps the star readable.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<p>Tea ★</p>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    }
+  ],
+  "Servlet controllers": [
+    {
+      "question": "How can a school read a request attribute for Ana?",
+      "output": "Ana",
+      "explanation": "The request holds the label until the page finishes. A servlet could set this same attribute.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<% request.setAttribute(\"label\", \"Ana\"); %>\n${requestScope.label}\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    },
+    {
+      "question": "How can a shop read a request attribute for Tea?",
+      "output": "Tea",
+      "explanation": "The request holds the label until the page finishes. A servlet could set this same attribute.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<% request.setAttribute(\"label\", \"Tea\"); %>\n${requestScope.label}\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    }
+  ],
+  "Expression language": [
+    {
+      "question": "How can a school show the combined amount for Ana and Ravi?",
+      "output": "160",
+      "explanation": "The expression adds 70 and 90 before sending the result.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n${70 + 90}\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    },
+    {
+      "question": "How can a shop show the combined amount for Tea and Milk?",
+      "output": "40",
+      "explanation": "The expression adds 30 and 10 before sending the result.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n${30 + 10}\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    }
+  ],
+  "Escaped output": [
+    {
+      "question": "How can a school display Ana followed by a literal less-than sign?",
+      "output": "Ana < 100",
+      "explanation": "The HTML entity displays a less-than sign in this fixed message.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<p>Ana &lt; 100</p>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    },
+    {
+      "question": "How can a shop display Tea followed by a literal less-than sign?",
+      "output": "Tea < 100",
+      "explanation": "The HTML entity displays a less-than sign in this fixed message.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<p>Tea &lt; 100</p>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    }
+  ],
+  "Conditions": [
+    {
+      "question": "How can a school check if Ana reaches 50?",
+      "output": "Yes",
+      "explanation": "Compare 70 with 50 and select the matching word.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n${70 >= 50 ? 'Yes' : 'No'}\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    },
+    {
+      "question": "How can a shop check if Tea reaches 50?",
+      "output": "No",
+      "explanation": "Compare 30 with 50 and select the matching word.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n${30 >= 50 ? 'Yes' : 'No'}\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    }
+  ],
+  "Iteration": [
+    {
+      "question": "How can a school list Ana and Ravi?",
+      "output": "Ana\nRavi",
+      "explanation": "The loop writes one paragraph for each fixed label.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<% for (String label : new String[]{\"Ana\", \"Ravi\"}) { %>\n  <p><%= label %></p>\n<% } %>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    },
+    {
+      "question": "How can a shop list Tea and Milk?",
+      "output": "Tea\nMilk",
+      "explanation": "The loop writes one paragraph for each fixed label.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<% for (String label : new String[]{\"Tea\", \"Milk\"}) { %>\n  <p><%= label %></p>\n<% } %>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    }
+  ],
+  "URLs and parameters": [
+    {
+      "question": "How can a school show a link for entry 1?",
+      "output": "Open Ana",
+      "explanation": "Clicking the link puts id=1 in the address.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<a href=\"?id=1\">Open Ana</a>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    },
+    {
+      "question": "How can a shop show a link for entry 2?",
+      "output": "Open Milk",
+      "explanation": "Clicking the link puts id=2 in the address.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<a href=\"?id=2\">Open Milk</a>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    }
+  ],
+  "Includes and tag files": [
+    {
+      "question": "How can a school reuse a greeting for Ana?",
+      "output": "Hi Ana",
+      "explanation": "The page calls one helper method. The same method can greet another person.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<%! String greet(String s) { return \"Hi \" + s; } %>\n<%= greet(\"Ana\") %>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    },
+    {
+      "question": "How can a shop reuse a greeting for Tea?",
+      "output": "Hi Tea",
+      "explanation": "The page calls one helper method. The same method can greet another person.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<%! String greet(String s) { return \"Hi \" + s; } %>\n<%= greet(\"Tea\") %>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    }
+  ],
+  "Forms and validation": [
+    {
+      "question": "How can a school require a label before submission?",
+      "output": "A field containing Ana and a Send button.",
+      "explanation": "Delete the label and press Send. The browser requests a value.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<form><label>Label <input required name=\"label\" value=\"Ana\"></label><button>Send</button></form>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    },
+    {
+      "question": "How can a shop require a label before submission?",
+      "output": "A field containing Tea and a Send button.",
+      "explanation": "Delete the label and press Send. The browser requests a value.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<form><label>Label <input required name=\"label\" value=\"Tea\"></label><button>Send</button></form>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    }
+  ],
+  "Redirect after post": [
+    {
+      "question": "How can a school prevent a duplicate submission after saving Ana?",
+      "output": "After clicking Save Ana the page shows Saved.",
+      "explanation": "The POST redirects to a GET. This demo confirms a submission without storing a record.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<% if (\"POST\".equals(request.getMethod())) {\n    response.sendRedirect(\"index.jsp?saved=1\");\n    return;\n} %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<form method=\"post\"><button>Save Ana</button></form>\n${param.saved == '1' ? 'Saved' : ''}\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    },
+    {
+      "question": "How can a shop prevent a duplicate submission after saving Tea?",
+      "output": "After clicking Save Tea the page shows Saved.",
+      "explanation": "The POST redirects to a GET. This demo confirms a submission without storing a record.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<% if (\"POST\".equals(request.getMethod())) {\n    response.sendRedirect(\"index.jsp?saved=1\");\n    return;\n} %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<form method=\"post\"><button>Save Tea</button></form>\n${param.saved == '1' ? 'Saved' : ''}\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    }
+  ],
+  "Sessions and filters": [
+    {
+      "question": "How can a school remember Ana during a visit?",
+      "output": "Ana",
+      "explanation": "The session holds a label for requests in this browser session.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<% session.setAttribute(\"label\", \"Ana\"); %>\n${sessionScope.label}\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    },
+    {
+      "question": "How can a shop remember Tea during a visit?",
+      "output": "Tea",
+      "explanation": "The session holds a label for requests in this browser session.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<% session.setAttribute(\"label\", \"Tea\"); %>\n${sessionScope.label}\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    }
+  ],
+  "Formatting and localization": [
+    {
+      "question": "How can a school format 70 as a price with two decimals?",
+      "output": "70.00",
+      "explanation": "The format requests exactly two decimal places.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<%= String.format(java.util.Locale.US, \"%.2f\", 70.0) %>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    },
+    {
+      "question": "How can a shop format 30 as a price with two decimals?",
+      "output": "30.00",
+      "explanation": "The format requests exactly two decimal places.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<%= String.format(java.util.Locale.US, \"%.2f\", 30.0) %>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    }
+  ],
+  "Errors and deployment": [
+    {
+      "question": "How can a school show a fallback if a label is missing?",
+      "output": "Ana",
+      "explanation": "No attribute named missing exists, so the fallback appears.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<p>${empty requestScope.missing ? 'Ana' : 'Found'}</p>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    },
+    {
+      "question": "How can a shop show a fallback if a label is missing?",
+      "output": "Tea",
+      "explanation": "No attribute named missing exists, so the fallback appears.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<p>${empty requestScope.missing ? 'Tea' : 'Found'}</p>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    }
+  ],
+  "Training desk": [
+    {
+      "question": "How can a school display the title and label for Class A?",
+      "output": "Class A\nAna",
+      "explanation": "The heading names the group. The paragraph shows its first label.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<h1>Class A</h1>\n<p>Ana</p>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    },
+    {
+      "question": "How can a shop display the title and label for Drinks?",
+      "output": "Drinks\nTea",
+      "explanation": "The heading names the group. The paragraph shows its first label.",
+      "code": "<%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" trimDirectiveWhitespaces=\"true\" %>\n<!doctype html>\n<html lang=\"en\">\n<head><title>Practice</title></head>\n<body>\n<h1>Drinks</h1>\n<p>Tea</p>\n</body>\n</html>",
+      "lang": "jsp",
+      "run": "Save as webapps/practice/index.jsp in a local Tomcat 10.1 installation. Start Tomcat and open http://localhost:8080/practice/index.jsp."
+    }
+  ]
+}

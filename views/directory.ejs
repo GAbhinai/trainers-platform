@@ -1,0 +1,71 @@
+<%-include('header')%>
+<%if(home){%>
+  <%-include('spotlight')%>
+<%}else{%>
+  <section class="page-top tint"><div class="wrap study-intro">
+    <div class="eyebrow">Trainer directory</div>
+    <h1>Find a trainer</h1>
+    <form class="trainer-search" action="/trainers" role="search">
+      <label>Search trainers<input type="search" name="q" maxlength="100" value="<%=q%>" placeholder="Name, skill, course or city"></label>
+      <label>Location<select name="city"><option value="">All locations</option>
+        <%for(const name of cities){%><option <%=name===city?'selected':''%>><%=name%></option><%}%>
+      </select></label>
+      <label>Delivery mode<select name="mode"><option value="">All modes</option>
+        <%for(const name of modes){%><option <%=name===mode?'selected':''%>><%=name%></option><%}%>
+      </select></label>
+      <label>Sort by<select name="sort">
+        <option value="">Default order</option><option value="experience" <%=sort==='experience'?'selected':''%>>Most experienced</option><option value="name" <%=sort==='name'?'selected':''%>>Name (A–Z)</option>
+      </select></label>
+      <button class="btn small"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></svg>Search</button>
+    </form>
+  </div></section>
+<%}%>
+<section class="wrap block directory">
+  <div class="row heading">
+    <%if(home){%><h2>Featured trainers</h2><a class="link" href="/trainers">View all trainers <svg><use href="#arrow"/></svg></a>
+    <%}else{%><h2><%=q||city||mode?'Search results':'All trainers'%> <span class="total"><%=trainers.length%></span></h2><%if(q||city||mode||sort){%><a href="/trainers">Clear filters ×</a><%}%><%}%>
+  </div>
+  <div class="grid">
+    <%for(const t of trainers){%>
+    <a class="card trainer expert" href="/trainers/<%=t.id%>">
+      <%-include('person',{t,detail:false})%>
+      <%-include('meta',{t,detail:false})%>
+      <%if(!home && t.course){%>
+        <div class="trainer-offer"><svg aria-hidden="true"><use href="#book"/></svg>
+          <div><small>Course offered · <%=t.course.mode%></small><strong><%=t.course.subject%></strong></div>
+        </div>
+      <%}%>
+      <div class="link">View profile <svg><use href="#arrow"/></svg></div>
+    </a>
+    <%}%>
+  </div>
+  <%if(!trainers.length){%><p>No trainers found. Try a different skill or location, or <a href="/contact">ask about training</a>.</p><%}%>
+</section>
+<%if(home){%>
+<section class="paths">
+  <div class="wrap block">
+    <div class="row heading"><h2>Explore by subject</h2><a class="link" href="/courses">All courses <svg><use href="#arrow"/></svg></a></div>
+    <div class="path-grid">
+      <%for(const [topic,label,description,icon] of [
+        ['Programming','Programming','C, Java and Python','M8 6 2 12l6 6m8-12 6 6-6 6M14 3l-4 18'],
+        ['Data structures and algorithms','Data structures','Java and Python DSA','M9 2h6v5H9zM2 17h6v5H2zm14 0h6v5h-6zM12 7v5M5 17v-5h14v5'],
+        ['Frontend','Frontend','HTML, CSS and JavaScript','M2 4h20v16H2zM2 9h20M6 6.5h.2M9 6.5h.2M8 9v11'],
+        ['Java backend','Java backend','JDBC, Hibernate and Spring','M3 3h18v7H3zM3 14h18v7H3zM7 6.5h1m-1 11h1'],
+        ['Databases','Databases','MySQL and MongoDB','M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0'],
+        ['Full stack','Full stack','Web apps with Java or Python','M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5']
+      ]){%>
+        <a href="/courses?topic=<%=encodeURIComponent(topic)%>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="<%=icon%>"/></svg>
+        <span><strong><%=label%></strong><small><%=description%></small></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <%}%>
+    </div>
+  </div>
+</section>
+<section class="wrap booking">
+  <img src="<%=photos.workshop.src%>" alt="<%=photos.workshop.alt%>" loading="lazy">
+  <div><div class="eyebrow">For teams & colleges</div>
+  <h2>Plan a workshop</h2>
+  <p>Tell us about your learners, goals and preferred dates. We’ll help you find the right trainer.</p>
+  <a class="btn" href="/contact">Get in touch <svg><use href="#arrow"/></svg></a></div>
+</section>
+<%}%>
+<%-include('footer')%>

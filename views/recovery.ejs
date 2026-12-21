@@ -1,0 +1,48 @@
+<%-include('header')%>
+<section class="tint access">
+  <div class="wrap block">
+    <div class="card editor login">
+      <%if(manage){%><a href="/manage">← Dashboard</a>
+      <%}else{%><a href="/admin/login">← Admin login</a><%}%>
+      <h1><%=title%></h1>
+      <%if(error){%><p role="alert"><%=error%></p><%}%>
+      <%if(manage && list){%>
+        <p>Save these five codes in a private password manager now. Each works once. You won’t see them again.</p>
+        <ol><%for(const code of list){%><li><code><%=code%></code></li><%}%></ol>
+        <a class="btn" href="/manage">Back to dashboard</a>
+      <%}else if(!manage && done){%>
+        <p role="status">All admin sessions have ended. Sign in with your new password.</p>
+        <a class="btn" href="/admin/login">Sign in</a>
+      <%}else{%>
+        <%if(manage){%>
+          <p>Generate five single-use codes for password recovery. This replaces all previous codes. Store them privately.</p>
+        <%}else{%>
+          <p>Enter your admin email and one saved recovery code. Choose a new password of 12 to 128 characters.</p>
+        <%}%>
+        <form class="fields" method="post" action="<%=manage?'/manage/recovery':'/admin/forgot-password'%>">
+          <input type="hidden" name="csrf" value="<%=csrf%>">
+          <%if(!manage){%>
+            <label class="wide">Admin email<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
+            <label class="wide">Recovery code<input type="text" autocomplete="one-time-code" name="code" autocapitalize="none" spellcheck="false" maxlength="32" required></label>
+          <%}%>
+          <%for(const [name,label] of manage?[['current','Current password']]:[['password','New password'],['confirm','Confirm new password']]){%>
+            <div class="wide">
+              <label for="<%=name%>"><%=label%></label>
+              <div class="password-box">
+                <input type="password" id="<%=name%>" name="<%=name%>" autocomplete="<%=manage?'current-password':'new-password'%>" minlength="12" maxlength="128" required>
+                <button type="button" class="link" aria-controls="<%=name%>" hidden>Show</button>
+              </div>
+            </div>
+          <%}%>
+          <button class="btn wide"><%=manage?'Generate recovery codes':'Reset password'%></button>
+        </form>
+        <%if(!manage){%>
+          <details class="login-help"><summary>Where do I get a code?</summary>
+            <p>Use a code saved from Dashboard → Recovery codes. If you have none and cannot sign in, the hosting account owner can issue a temporary code from the server console.</p>
+          </details>
+        <%}%>
+      <%}%>
+    </div>
+  </div>
+</section>
+<%-include('footer')%>

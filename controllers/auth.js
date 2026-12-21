@@ -53,6 +53,7 @@ function session(req, res, next) {
         "/login",
         "/trainer/login",
         "/admin/login",
+        "/admin/forgot-password",
         "/author/login",
         "/student/login",
         "/contact",

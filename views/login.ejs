@@ -24,7 +24,11 @@
         </div>
         <button class="btn wide">Sign in<%=label?' as '+label.toLowerCase():''%> <svg><use href="#arrow"/></svg></button>
       </form>
-      <div class="login-help">Need help? <a href="/contact">Contact the admin</a></div>
+      <%if(role==='admin'){%>
+        <div class="login-help"><a href="/admin/forgot-password">Forgot password?</a></div>
+      <%}else{%>
+        <div class="login-help">Need help? <a href="/contact">Contact the admin</a></div>
+      <%}%>
     </div>
   </div>
 </section>

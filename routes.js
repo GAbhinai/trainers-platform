@@ -65,7 +65,10 @@ for (const role of ["admin", "trainer", "author", "student"]) {
     .post(loginLimit, login);
 }
 router.post("/logout", auth.logout);
+const recovery = require("./controllers/recovery");
+router.route("/admin/forgot-password").get(recovery.reset).post(limit(5), recovery.reset);
 router.use("/manage", auth.protect);
+router.route("/manage/recovery").all(auth.admin).get(recovery.codes).post(limit(5), recovery.codes);
 router.route("/manage/website").all(auth.admin).get(website.settings).post(limit(30), website.settings);
 router
   .route("/manage/password")

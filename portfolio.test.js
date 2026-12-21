@@ -755,6 +755,28 @@ test("Portfolio workflows", async (t) => {
     await other("/manage");
     await other("/logout", 303, {});
   });
+  await t.test("Admin recovery requires an unused code and signs out existing sessions", async () => {
+    const path = "/admin/forgot-password";
+    const visitor = client();
+    assert.match(await visitor("/admin/login"), /Forgot password/);
+    await visitor(path);
+    await trainer("/manage/recovery",403);
+    const current = "New-test-only-password-2026";
+    await admin("/manage/recovery",422,{current:"incorrect"});
+    const list = await admin("/manage/recovery",200,{current});
+    const codes = [...list.matchAll(/<code>([\w-]{24})<\/code>/g)].map(m=>m[1]);
+    assert.equal(codes.length,5);
+    const fields = {email,code:codes[0],password,confirm:password};
+    await visitor(path,403,{...fields,csrf:"wrong"});
+    await visitor(path,422,{...fields,email:"other@example.com"});
+    await visitor(path,422,{...fields,confirm:"different"});
+    assert.match(await visitor(path,200,fields), /Password updated/);
+    await visitor(path,422,fields);
+    await admin("/manage",302);
+    await admin("/admin/login");
+    await admin("/admin/login",303,{email,password});
+    await admin("/manage");
+  });
   await t.test("Deactivation, reactivation and logout", async () => {
     await admin("/manage/2/status", 303, {});
     const inactive = await admin("/manage?status=inactive&q=updated&page=99");

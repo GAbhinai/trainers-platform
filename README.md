@@ -196,3 +196,15 @@ Sign in as admin and open Dashboard → Quick links → Change password (/manage
 Sign in as admin. Open Dashboard → Quick links → Website settings (/manage/website). Change the name or choose replacements for either slideshow image or the workshop image. Give each photo a useful description and select Save changes. Uploaded JPG, PNG and WebP images must be still images up to 5 MB and 25 megapixels each. A centered landscape image works best. The server stores optimized WebP copies in SQLite. Back up the database to retain these customizations. Check Restore original image and save to switch back to the bundled photo. Trainer portraits are managed separately on trainer profiles.
 
 The name is shared across website headers, footers and browser titles. The logo, domain name and standalone syllabus are separate. Allow a 16 MB POST request on /manage/website if using a reverse proxy.
+
+### Forgotten admin password
+
+Before losing access, open Dashboard → Recovery codes and confirm your password. Save the five codes privately. Generating a new set invalidates every previous code. On the admin login page select Forgot password? and enter the admin email, one unused code and a new password twice. Successful recovery ends all existing admin sessions. No email delivery service is required.
+
+If locked out without a saved code, the hosting owner can run the following in a private interactive shell inside the running app container, using the actual admin email. This reads the production DATABASE environment variable. Running this on a separate local database cannot recover a hosted account.
+
+~~~sh
+node models/recovery.js your-admin-email@example.org
+~~~
+
+The temporary code expires after ten minutes. Never run this command in build logs or share its output. For local recovery run node --env-file=.env models/recovery.js followed by your admin email from the app folder.

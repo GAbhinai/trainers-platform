@@ -12,6 +12,7 @@
 <%if(user?.role==='admin' && path.startsWith('/manage')){%><link rel="stylesheet" href="/admin.css?v=3"><%}%>
 <link rel="stylesheet" href="/appearance.css?v=1">
 <%if(path.startsWith('/trainers') || /^\/manage\/\d+\/?$/.test(path)){%><link rel="stylesheet" href="/trainers.css?v=1"><%}%>
+<link rel="stylesheet" href="/mobile.css?v=1">
 <script type="module" src="/site.js?v=12"></script></head>
 <body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="defs" aria-hidden="true">
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
@@ -30,7 +31,9 @@
 <%const studentView=user?.role==="student"%>
 <header><div class="wrap bar"><a class="brand" href="<%=studentView?'/courses':'/'%>"><img src="/mark.svg" width="38" height="38" alt=""><span class="brand-name"><%=siteName%></span></a>
 <nav id="navigation" aria-label="Main navigation"><% for(const [href,label] of studentView?[['/courses','Courses'],['/leaderboard','Leaderboard']]:[['/','Home'],['/trainers','Trainers'],['/courses','Courses'],['/contact','Contact']]){ %>
-<a href="<%=href%>" class="<%=path===href||href!=='/'&&path.startsWith(href+'/')?'active':''%>"><%=label%></a><% } %></nav>
+<a href="<%=href%>" class="<%=path===href||href!=='/'&&path.startsWith(href+'/')?'active':''%>"><%=label%></a><% } %>
+<%if(user){%><button class="link mobile-logout" form="logout" type="submit">Log out</button><%}%>
+</nav>
 <div class="actions portals">
 <div class="appearance" hidden>
   <svg class="defs" aria-hidden="true">
@@ -55,7 +58,7 @@
   <a class="btn small" href="/login">Login</a>
 <%}else{%>
   <%if(!studentView){%><a class="btn small" href="/manage"><svg><use href="#person"/></svg>Dashboard</a><%}%>
-  <form method="post" action="/logout"><input type="hidden" name="csrf" value="<%=csrf%>"><button class="link">Log out</button></form>
+  <form id="logout" method="post" action="/logout"><input type="hidden" name="csrf" value="<%=csrf%>"><button class="link">Log out</button></form>
 <%}%>
 <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div>

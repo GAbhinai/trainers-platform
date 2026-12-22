@@ -1,0 +1,138 @@
+/* Shared touch layout, loaded after the individual page styles. */
+.bar .mobile-logout {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .bar:has(#logout) .brand {
+    font-size: clamp(16px, 5vw, 22px);
+    gap: 5px;
+  }
+  .bar .portals #logout {
+    display: none;
+  }
+  .bar nav .mobile-logout {
+    display: flex;
+    padding: 13px 16px;
+    font-size: 16px;
+    justify-content: flex-start;
+    width: 100%;
+  }
+  .bar #navigation {
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .bar .portals :is(.menu, #appearance-toggle, .btn) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .rankings.student-report table tr > :is(th, td) {
+    white-space: normal;
+    padding-inline: 4px;
+  }
+  .spotlight .slide-controls button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  main :is(form, fieldset, label, .actions, .row > *, .card) {
+    min-width: 0;
+  }
+  main :is(input, select, textarea):not([type=radio], [type=checkbox]) {
+    font-size: 16px;
+    max-width: 100%;
+    min-height: 46px;
+  }
+  main :is(.btn, .profile-index a, .quiz fieldset label, .lesson-list summary) {
+    min-height: 44px;
+  }
+  main :is(h1, h2, h3, legend, .card, code, .actions a) {
+    overflow-wrap: anywhere;
+  }
+  .quiz fieldset label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-block: 8px;
+  }
+  .quiz input[type=radio] {
+    flex: none;
+    margin: 0;
+    width: 20px;
+    height: 20px;
+  }
+  .study pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .reader-bar .actions:first-child {
+    flex: 1 1 0;
+    max-width: none;
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+  .reader-bar a {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .reader-bar {
+    padding-block: 6px;
+    row-gap: 0;
+  }
+  .reader-bar .actions + .actions {
+    flex-basis: 100%;
+    justify-content: space-between;
+    padding-bottom: 8px;
+  }
+  .reader-bar strong {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .access > .block {
+    padding-block: 18px;
+  }
+  .access .card.login h1 {
+    font-size: clamp(23px, 6.7vw, 30px);
+    margin-block: 10px;
+  }
+  .access .login form {
+    gap: 16px;
+  }
+  .library-title:has(a[href="/manage/students/import"]) .actions,
+  .spotlight .intro .actions {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .library-title:has(a[href="/manage/students/import"]) .btn,
+  .spotlight .intro .actions .btn {
+    font-size: 14px;
+    padding-inline: 4px;
+    white-space: normal;
+    text-align: center;
+  }
+  .college-filter label,
+  .student-report form.actions label {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .trainer-search > :is(label, .btn) {
+    grid-column: 1 / -1;
+  }
+  .trainer-search :is(input, select) {
+    padding-inline: 12px;
+  }
+  .bar .portals .btn[href="/login"]::after {
+    display: none;
+  }
+}

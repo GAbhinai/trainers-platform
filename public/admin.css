@@ -510,3 +510,14 @@
     align-items: start;
   }
 }
+.editor.email-settings h2 {
+  font-size: 1.2rem;
+  margin: 24px 0 8px;
+}
+.editor.email-settings form + h2 {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.editor.email-settings p {
+  overflow-wrap: anywhere;
+}

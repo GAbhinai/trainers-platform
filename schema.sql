@@ -5,6 +5,10 @@ CREATE TABLE IF NOT EXISTS website_settings (
  id INTEGER PRIMARY KEY CHECK(id=1),
  name TEXT NOT NULL CHECK(length(name) BETWEEN 1 AND 48)
 );
+CREATE TABLE IF NOT EXISTS public_contact (
+ id INTEGER PRIMARY KEY CHECK(id=1),
+ email TEXT NOT NULL CHECK(length(email) BETWEEN 3 AND 254)
+);
 CREATE TABLE IF NOT EXISTS homepage_images (
  slot TEXT PRIMARY KEY CHECK(slot IN ('speaker','mentor','workshop')),
  image BLOB NOT NULL,

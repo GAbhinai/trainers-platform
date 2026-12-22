@@ -1,6 +1,6 @@
 const { one, run, transaction } = require("../models/db");
 const { random, verify, hash } = require("../models/password");
-const { password, validate } = require("../models/forms");
+const { email, password, validate } = require("../models/forms");
 const digest = (v) =>
   require("node:crypto").createHash("sha256").update(v).digest("hex");
 const secure = process.env.NODE_ENV === "production";
@@ -88,9 +88,10 @@ const login = (role) => async (req, res) => {
       (await verify(String(values.password).slice(0, 129), a?.hash)) &&
       a.active &&
       one(
-        "SELECT 1 FROM accounts WHERE id=? AND active=1 AND hash=?",
+        "SELECT 1 FROM accounts WHERE id=? AND active=1 AND hash=? AND email=?",
         a.id,
         a.hash,
+        a.email,
       )
     ) {
       logoutSession(req);
@@ -175,4 +176,43 @@ async function changePassword(req, res) {
     });
   res.redirect(303, "/manage?passwordChanged=1");
 }
-module.exports = { login, logout, session, protect, admin, changePassword };
+async function emailSettings(req, res) {
+  const { account, token } = req.session;
+  const admin = one("SELECT email,hash FROM accounts WHERE id=? AND active=1 AND role='admin'", account);
+  if (!admin) return res.sendStatus(403);
+  const show = (error = "") => res.status(error ? 422 : 200).render("email", {
+    title: "Email settings", loginEmail: admin.email, error,
+    saved: error ? "" : req.query.saved,
+  });
+  if (req.method === "GET") return show();
+  const { kind, current, confirm } = req.body;
+  const result = validate({ email }, req.body);
+  const address = result.data?.email;
+  if (result.error || !/^[a-z0-9._+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(address))
+    return show("Enter a valid email address.");
+  if (kind === "contact") {
+    run("INSERT OR REPLACE INTO public_contact(id,email) VALUES(1,?)", address);
+    return res.redirect(303, "/manage/email?saved=contact");
+  }
+  if (kind !== "login") return res.sendStatus(400);
+  if (typeof confirm !== "string" || confirm.trim().toLowerCase() !== address.toLowerCase())
+    return show("The new login email addresses do not match.");
+  if (typeof current !== "string" || current.length > 128 || !(await verify(current, admin.hash)))
+    return show("Check your current password.");
+  const changed = transaction(() => {
+    if (one("SELECT 1 FROM accounts WHERE email=?", address)) return "taken";
+    const update = run(
+      `UPDATE accounts SET email=? WHERE id=? AND active=1 AND role='admin' AND hash=? AND email=?
+       AND EXISTS (SELECT 1 FROM sessions WHERE token=? AND account=? AND expires>?)`,
+      address, account, admin.hash, admin.email, token, account, Date.now(),
+    );
+    if (!update.changes) return false;
+    run("DELETE FROM sessions WHERE account=?", account);
+    issue(res, account);
+    return true;
+  });
+  if (changed === "taken") return show("This address is already used for a login. Choose another email.");
+  if (!changed) return res.sendStatus(403);
+  res.redirect(303, "/manage/email?saved=login");
+}
+module.exports = { login, logout, session, protect, admin, changePassword, emailSettings };

@@ -730,6 +730,33 @@ test("Portfolio workflows", async (t) => {
     assert.match(await guest("/"), /speaker-mobile.webp/);
     await guest("/homepage-images/speaker", 404);
   });
+  await t.test("Login and public contact emails can be updated independently", async () => {
+    const path = "/manage/email", other = client();
+    await other(path, 302);
+    await trainer(path, 403);
+    assert.match(await admin(path), /Public contact email/);
+    await admin(path, 422, { kind: "contact", email: "invalid" });
+    await admin(path, 303, { kind: "contact", email: "help@example.org" });
+    assert.match(await other("/contact"), /mailto:help@example.org/);
+    await other("/admin/login");
+    await other("/admin/login", 303, { email, password });
+    const next = "newadmin@example.org";
+    const fields = { kind: "login", email: next, confirm: next, current: password };
+    await admin(path, 422, { ...fields, current: "wrong" });
+    await admin(path, 422, { ...fields, confirm: email });
+    await admin(path, 422, { ...fields, email, confirm: email });
+    await admin(path, 303, fields);
+    await other(path, 302);
+    await other("/admin/login");
+    await other("/admin/login", 401, { email, password });
+    await other("/admin/login", 303, { email: next, password });
+    assert.match(await admin(path), /newadmin@example.org/);
+    const home = await guest("/");
+    assert.match(home, /mailto:help@example.org/);
+    assert.doesNotMatch(home, /newadmin@example.org/);
+    await admin(path, 303, { ...fields, email, confirm: email });
+    await admin(path);
+  });
   await t.test("Admin password change checks current password and revokes other sessions", async () => {
     const path = "/manage/password";
     const other = client();

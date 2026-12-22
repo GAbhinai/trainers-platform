@@ -1,0 +1,43 @@
+<%-include('header')%>
+<section class="tint access">
+  <div class="wrap block">
+    <div class="card editor login email-settings">
+      <a href="/manage">← Dashboard</a>
+      <h1>Email settings</h1>
+      <%if(error){%><p role="alert"><%=error%></p><%}%>
+      <%if(saved==='login'){%><p role="status">Login email updated. Other sessions have been signed out.</p><%}%>
+      <%if(saved==='contact'){%><p role="status">Public email updated. <a href="/contact">View contact page →</a></p><%}%>
+      <h2>Public contact email</h2>
+      <p>Visitors see this address on the contact page and in the footer. Your login stays the same.</p>
+      <form action="/manage/email" method="post" class="fields">
+        <input type="hidden" name="csrf" value="<%=csrf%>">
+        <input type="hidden" name="kind" value="contact">
+        <label class="wide">Contact email
+          <input type="email" name="email" value="<%=contactEmail%>" required maxlength="254" autocomplete="off">
+        </label>
+        <button class="btn wide">Save contact email</button>
+      </form>
+      <h2>Admin login email</h2>
+      <p>You sign in with <strong><%=loginEmail%></strong>. Changing it also updates the email used with your recovery codes and signs out your other sessions. Your password stays the same.</p>
+      <form action="/manage/email" method="post" class="fields">
+        <input type="hidden" name="csrf" value="<%=csrf%>">
+        <input type="hidden" name="kind" value="login">
+        <label class="wide">New login email
+          <input type="email" name="email" required maxlength="254" autocomplete="off">
+        </label>
+        <label class="wide">Confirm new login email
+          <input type="email" name="confirm" required maxlength="254" autocomplete="off">
+        </label>
+        <div class="wide">
+          <label for="current">Current password</label>
+          <div class="password-box">
+            <input id="current" name="current" type="password" required maxlength="128" autocomplete="current-password">
+            <button type="button" class="link" aria-controls="current" hidden>Show</button>
+          </div>
+        </div>
+        <button class="btn wide">Update login email</button>
+      </form>
+    </div>
+  </div>
+</section>
+<%-include('footer')%>

@@ -14,6 +14,8 @@ const limit = (n) =>
   });
 router.use((req, res, next) => {
   res.locals.siteName = require("./models/website").name();
+  res.locals.contactEmail = db.one("SELECT email FROM public_contact WHERE id=1")?.email
+    ?? "abhinaigonuguntla@gmail.com";
   next();
 });
 router.use(auth.session);
@@ -69,6 +71,7 @@ const recovery = require("./controllers/recovery");
 router.route("/admin/forgot-password").get(recovery.reset).post(limit(5), recovery.reset);
 router.use("/manage", auth.protect);
 router.route("/manage/recovery").all(auth.admin).get(recovery.codes).post(limit(5), recovery.codes);
+router.route("/manage/email").all(auth.admin).get(auth.emailSettings).post(limit(10), auth.emailSettings);
 router.route("/manage/website").all(auth.admin).get(website.settings).post(limit(30), website.settings);
 router
   .route("/manage/password")

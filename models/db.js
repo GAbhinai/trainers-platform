@@ -1,10 +1,9 @@
-const { DatabaseSync } = require("node:sqlite");
-const db = new DatabaseSync(process.env.DATABASE || "portfolio.sqlite");
+const db = require("./storage").open();
 const schema = require("node:fs").readFileSync(
   __dirname + "/../schema.sql",
   "utf8",
 );
-db.exec(schema);
+db.exec(db.cloud ? schema.replace(/^PRAGMA .*;$/gm, "") : schema);
 if (
   !db
     .prepare("PRAGMA table_info(students)")

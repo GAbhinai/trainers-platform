@@ -2,6 +2,18 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 async function start() {
+  // During cutover, serve no local accounts or writable data on Render.
+  if (process.env.RENDER && !process.env.TURSO_DATABASE_URL && !process.env.TURSO_AUTH_TOKEN) {
+    const app = require("express")();
+    app.get("/healthz", (req,res) => res.json({mode:"redirect", databaseReady:false}));
+    app.use((req,res) => {
+      res.set("Cache-Control", "no-store");
+      if (req.method !== "GET" && req.method !== "HEAD") return res.sendStatus(503);
+      res.redirect(302, "https://skillfolio-web-production.up.railway.app" + req.originalUrl);
+    });
+    app.listen(process.env.PORT || 10000, "0.0.0.0");
+    return;
+  }
   if (process.env.NODE_ENV !== "production" ||
       !path.isAbsolute(process.env.DATABASE || "")) {
     throw Error("Set NODE_ENV=production and an absolute persistent DATABASE path.");
@@ -18,6 +30,8 @@ async function start() {
   }
   const db = require("../models/db");
   if (!db.one("SELECT 1 FROM accounts LIMIT 1")) {
+    if (process.env.RENDER || process.env.TURSO_DATABASE_URL)
+      throw Error("Turso has no migrated accounts. Refusing to start an empty site.");
     if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD ||
         process.env.ADMIN_EMAIL.toLowerCase().endsWith("@example.com")) {
       throw Error("Set a real ADMIN_EMAIL and a private ADMIN_PASSWORD for first start.");

@@ -810,6 +810,17 @@ test("Portfolio workflows", async (t) => {
     });
     assert.deepEqual(sent.map(m=>m.to[0].email), [email,email,details.email,person.email,person.email]);
     assert.match(sent[4].textContent,/declined/);
+    assert.equal(sent[0].replyTo.email,details.email);
+    assert.equal(sent[1].replyTo.email,person.email);
+    assert.equal(sent[2].textContent,reply.message);
+    assert.equal(sent[3].textContent,reply.message);
+    assert.match(await admin("/manage/email"),/Send test to admin inbox/);
+    await trainer("/manage/mail/test",403,{});
+    await admin("/manage/mail/test",303,{recipient:"other@example.org"});
+    await mail.deliver(async (_,options)=>{
+      assert.equal(JSON.parse(options.body).to[0].email,email);
+      return {ok:true};
+    });
     assert.equal(mail.status().pending,0);
     mail.decision(person.email,true,"help@example.org");
     await mail.deliver(async()=>({status:401,ok:false}));

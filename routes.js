@@ -87,6 +87,14 @@ router.get("/manage", (req, res) =>
 );
 const authors = require("./controllers/authors");
 const mail = require("./models/mail");
+router.post("/manage/mail/test", auth.admin, limit(3), (req, res) => {
+  const admin = db.one("SELECT email FROM accounts WHERE id=? AND active=1 AND role='admin'", req.session.account);
+  if (!admin) return res.sendStatus(403);
+  const queued = mail.queue(admin.email, res.locals.contactEmail,
+    "Test email from " + res.locals.siteName,
+    "This is a test of your website's email notifications. New trainer and student requests will go to the admin inbox.");
+  res.redirect(303, queued ? "/manage/email?saved=test" : "/manage/email");
+});
 router.post("/manage/reply/:kind/:id", auth.admin, limit(30), (req, res) => {
   const { kind, id } = req.params;
   if (!["student", "inquiry"].includes(kind)) return c.missing(res);

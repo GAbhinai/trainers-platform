@@ -39,6 +39,8 @@ function decision(email, approved, contact) {
 async function deliver(send = fetch) {
   if (!enabled()) return;
   const now = Date.now();
+  // Read locally first so an idle Render service never polls Turso with writes.
+  if (!db.one("SELECT 1 FROM outgoing_mail WHERE attempts<4 AND next_try<=? LIMIT 1", now)) return;
   const job = db.one(`UPDATE outgoing_mail SET attempts=attempts+1, next_try=?
     WHERE id=(SELECT id FROM outgoing_mail WHERE attempts<4 AND next_try<=? ORDER BY id LIMIT 1)
     RETURNING *`, now + 60000, now);

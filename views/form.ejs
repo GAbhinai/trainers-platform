@@ -35,7 +35,7 @@ const preview=values.removePhoto==='yes'?'':values.upload||(/^https:\/\//.test(v
 <%for(const [name,f] of Object.entries(fields)){
  const v=values[name]??'', type=f.type, required=f.optional?'':'required'%>
 <label class="<%=type==='textarea'||name==='skills'?'wide':''%>"><%=f.label%><%=f.optional?' (optional)':''%>
-<%if(Array.isArray(type)){%><select name="<%=name%>" required><option value="">Select</option><%for(const option of type){%><option <%=v===option?'selected':''%>><%=option%></option><%}%></select>
+<%if(Array.isArray(type)){%><select name="<%=name%>" <%=required%>><option value=""><%=f.placeholder||'Select'%></option><%for(const option of type){%><option <%=v===option?'selected':''%>><%=option%></option><%}%></select>
 <%}else if(type==='textarea'){%><textarea name="<%=name%>" maxlength="<%=f.max%>" rows="5" <%=required%>><%=v%></textarea>
 <%}else{%><input type="<%=type%>" name="<%=name%>" value="<%=type==='password'?'':v%>" <%=required%>
 <%if(name==='email' && typeof requestEmail!=='undefined' && requestEmail){%>readonly<%}%>

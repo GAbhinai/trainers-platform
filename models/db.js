@@ -77,7 +77,7 @@ if (
 const trainerColumns = new Set(
   all("PRAGMA table_info(trainers)").map((c) => c.name),
 );
-for (const column of ["portfolio", "linkedin", "instagram"]) {
+for (const column of ["portfolio", "linkedin", "instagram", "delivery_mode"]) {
   if (!trainerColumns.has(column))
     db.exec(
       "ALTER TABLE trainers ADD COLUMN " + column + " TEXT NOT NULL DEFAULT ''",

@@ -94,7 +94,12 @@ test("Portfolio workflows", async (t) => {
       ...profile,
       upload: "data:image/jpeg;base64,YWJj",
     });
-    await admin("/manage/new", 303, { ...profile, upload });
+    assert.match(await admin("/manage/new"), /Delivery mode[\s\S]*name="delivery_mode"/);
+    await admin("/manage/new", 422, { ...profile, delivery_mode: "Unknown" });
+    await admin("/manage/new", 303, { ...profile, upload, delivery_mode: "Online" });
+    assert.match(await guest("/trainers?mode=Online"), /Delivery mode · Online/);
+    assert.match(await guest("/trainers?mode=Hybrid"), /No trainers found/);
+    assert.match(await admin("/manage/2/edit"), /selected>Online/);
     assert.match(await guest("/trainers/2"), /\/trainers\/2\/photo/);
     assert.match(await guest("/trainers/2/photo"), /^RIFF/);
     await guest("/admin/login", 401, { email: profile.email, password });
@@ -106,6 +111,11 @@ test("Portfolio workflows", async (t) => {
     await trainer("/manage/3/edit", 403);
     await trainer("/manage/new", 403);
     await trainer("/manage/2/status", 403, {});
+    assert.match(await trainer("/manage/2/edit"), /selected>Online/);
+    await trainer("/manage/2/edit", 303, { ...profile, password: "", delivery_mode: "In person" });
+    assert.match(await guest("/trainers/2"), /Delivery mode · In person/);
+    assert.match(await guest("/trainers?mode=In+person&q=SQL"), /Test Trainer/);
+    assert.match(await guest("/trainers?mode=Online"), /No trainers found/);
     await trainer("/manage/2/edit", 303, {
       ...profile,
       password: "",

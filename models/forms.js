@@ -16,6 +16,7 @@ const profile = {
   name: field("Full name", "text", 70),
   title: field("Professional title"),
   city: field("Location"),
+  delivery_mode: { ...mode, optional: true, placeholder: "Use course modes only" },
   experience: number("Years of experience", 0, 80),
   skills: field("Skills (comma separated)", "text", 300),
   photo: field("Portrait URL (HTTPS)", "url", 500, true),

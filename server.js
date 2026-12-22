@@ -41,7 +41,7 @@ app.use(
     windowMs: 60000,
     limit:
       process.env.NODE_ENV === "test" && process.env.DATABASE === ":memory:"
-        ? 1000
+        ? 1500
         : 180,
   }),
 );

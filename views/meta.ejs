@@ -1,2 +1,6 @@
-<div class="meta"><span><svg><use href="#case"/></svg><%=t.experience%> <%=t.experience===1?'year':'years'%></span><span><svg><use href="#pin"/></svg><%=t.city%></span></div>
+<div class="meta">
+  <span><svg><use href="#case"/></svg><%=t.experience%> <%=t.experience===1?'year':'years'%></span>
+  <span><svg><use href="#pin"/></svg><%=t.city%></span>
+  <%if(t.delivery_mode){%><span><svg aria-hidden="true"><use href="#book"/></svg>Delivery mode · <%=t.delivery_mode%></span><%}%>
+</div>
 <div class="tags"><%for(const skill of t.skills.split(',').map(s=>s.trim()).filter(Boolean).slice(0,detail?Infinity:3)){%><span><%=skill%></span><%}%></div>

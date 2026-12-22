@@ -11,7 +11,7 @@ module.exports = function directory(active, query) {
     FROM courses c JOIN accounts a ON a.id=c.trainer
     WHERE a.active=1 ORDER BY c.id DESC
   `);
-  const modes = ["In person", "Online", "Hybrid"];
+  const modes = require("./forms").profile.delivery_mode.type;
   const mode = modes.includes(query.mode) ? query.mode : "";
   const byTrainer = new Map();
   for (const offer of offers) {
@@ -28,7 +28,8 @@ module.exports = function directory(active, query) {
     const course = courses.find((c) =>
       missing.every((word) => c.subject.toLowerCase().includes(word)),
     );
-    if ((mode || missing.length) && !course) continue;
+    // Subject searches must match a course offered in the requested mode.
+    if (!course && (missing.length || (mode && t.delivery_mode !== mode))) continue;
     trainers.push({ ...t, course });
   }
   if (sort === "name") trainers.sort((a, b) => a.name.localeCompare(b.name));

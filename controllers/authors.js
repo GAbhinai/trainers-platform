@@ -1,5 +1,6 @@
 const db = require("../models/db");
 const colleges = require("../models/colleges");
+const mail = require("../models/mail");
 const { hash } = require("../models/password");
 const { email, password, validate } = require("../models/forms");
 const { missing } = require("./portfolio");
@@ -83,6 +84,7 @@ function accounts(student) {
           const saved = db.transaction(() => {
             if (request && !db.run("DELETE FROM join_requests WHERE id=?", request.id).changes)
               return false;
+            if (request) mail.decision(request.email, true, res.locals.contactEmail);
             if (existing) {
               db.run(
                 "UPDATE accounts SET hash=? WHERE id=? AND role=?",
@@ -125,7 +127,8 @@ function accounts(student) {
       authorAccount: role,
       collegeOptions: student && !existing ? colleges.list() : null,
       hint: request
-        ? "Verify the student and college before approving. Copy the password and share the login privately after approval. No email is sent automatically."
+        ? "Verify the student and college. Copy the password and share the login privately. " +
+          (mail.enabled() ? "Approval queues an email without the password." : "Email delivery is not configured.")
         : existing
         ? "Set a new password for " +
           existing.name +

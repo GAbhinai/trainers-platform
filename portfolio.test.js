@@ -1,5 +1,7 @@
 process.env.DATABASE = ":memory:";
 process.env.NODE_ENV = "test";
+delete process.env.BREVO_API_KEY;
+delete process.env.MAIL_FROM;
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const app = require("./server");
@@ -771,6 +773,53 @@ test("Portfolio workflows", async (t) => {
     await admin(decline, 303, {});
     assert.equal(db.all("SELECT * FROM join_requests").length, 0);
     assert.ok(!db.one("SELECT id FROM accounts WHERE email='second@example.org'"));
+  });
+  await t.test("Request emails, admin replies and student decisions", async (t) => {
+    const mail = require("./models/mail");
+    const requester = client();
+    await requester("/contact?type=trainer");
+    const details = {name:"Mira",email:"mira@example.org",message:"Java training"};
+    await requester("/contact?type=trainer",303,details);
+    assert.match(await admin("/manage"), /Open email app/);
+    assert.equal(mail.status().pending,0);
+    process.env.BREVO_API_KEY = "test-only";
+    process.env.MAIL_FROM = "sender@example.org";
+    t.after(() => {
+      delete process.env.BREVO_API_KEY;
+      delete process.env.MAIL_FROM;
+    });
+    await requester("/contact?type=trainer",303,details);
+    const person = {...details, email:"joiner@example.org",college:"Town College"};
+    await requester("/contact?type=student",303,person);
+    await requester("/contact?type=student",303,person);
+    assert.equal(mail.status().pending,2);
+    const id = db.one("SELECT max(id) AS id FROM inquiries").id;
+    const sid = db.one("SELECT id FROM join_requests WHERE email=?",person.email).id;
+    assert.match(await admin("/manage"), /Send email/);
+    const url = "/manage/reply/inquiry/"+id;
+    const reply = {recipient:details.email,message:"Thanks for applying."};
+    await trainer(url,403,reply);
+    await admin(url,404,{...reply,recipient:"other@example.org"});
+    await admin(url,303,reply);
+    await admin("/manage/reply/student/"+sid,303,{...reply,recipient:person.email});
+    await admin("/manage/join-requests/"+sid+"/delete",303,{});
+    const sent = [];
+    for (let n=0;n<5;n++) await mail.deliver(async (url, options) => {
+      sent.push(JSON.parse(options.body));
+      return {ok:true};
+    });
+    assert.deepEqual(sent.map(m=>m.to[0].email), [email,email,details.email,person.email,person.email]);
+    assert.match(sent[4].textContent,/declined/);
+    assert.equal(mail.status().pending,0);
+    mail.decision(person.email,true,"help@example.org");
+    await mail.deliver(async()=>({status:401,ok:false}));
+    assert.equal(mail.status().failed,1);
+    await admin("/manage/mail/retry",303,{});
+    await mail.deliver(async (_,options)=>{
+      assert.match(JSON.parse(options.body).textContent,/approved/);
+      return {ok:true};
+    });
+    assert.equal(mail.status().pending,0);
   });
   await t.test("Login and public contact emails can be updated independently", async () => {
     const path = "/manage/email", other = client();

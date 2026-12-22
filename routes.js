@@ -86,10 +86,30 @@ router.get("/manage", (req, res) =>
     : c.dashboard(req, res),
 );
 const authors = require("./controllers/authors");
+const mail = require("./models/mail");
+router.post("/manage/reply/:kind/:id", auth.admin, limit(30), (req, res) => {
+  const { kind, id } = req.params;
+  if (!["student", "inquiry"].includes(kind)) return c.missing(res);
+  const item = db.one(kind === "student" ? "SELECT email FROM join_requests WHERE id=?" :
+    "SELECT email FROM inquiries WHERE id=?", id);
+  if (!item || item.email !== req.body.recipient) return c.missing(res);
+  const text = typeof req.body.message === "string" ? req.body.message.trim() : "";
+  if (!text || text.length > 3000) return res.status(422).render("notice", {title:"Enter a reply of 1 to 3,000 characters."});
+  if (!mail.queue(item.email, res.locals.contactEmail, "Response to your request", text))
+    return res.status(503).render("notice", {title:"Email is not configured. Use your email app to reply."});
+  res.redirect(303, "/manage?queued=1#" + (kind === "student" ? "join-requests" : "inbox"));
+});
+router.post("/manage/mail/retry", auth.admin, limit(5), (req, res) => {
+  if (mail.enabled()) db.run("UPDATE outgoing_mail SET attempts=0,next_try=0 WHERE attempts>=4");
+  res.redirect(303, "/manage");
+});
 router.route("/manage/join-requests/:requestId")
   .all(auth.admin).get(authors.students.account).post(authors.students.account);
 router.post("/manage/join-requests/:requestId/delete", auth.admin, (req, res) => {
-  db.run("DELETE FROM join_requests WHERE id=?", req.params.requestId);
+  db.transaction(() => {
+    const item = db.one("DELETE FROM join_requests WHERE id=? RETURNING email", req.params.requestId);
+    if (item) mail.decision(item.email, false, res.locals.contactEmail);
+  });
   res.redirect(303, "/manage#join-requests");
 });
 const students = require("./controllers/students");

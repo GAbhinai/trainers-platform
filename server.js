@@ -1,5 +1,9 @@
 const express = require("express");
 const app = express();
+const mail = require("./models/mail");
+if (process.env.NODE_ENV !== "test" && mail.enabled()) {
+  setInterval(() => mail.deliver().catch(() => console.error("Mail queue unavailable.")), 2000).unref();
+}
 app.disable("x-powered-by");
 app.set("view engine", "ejs");
 app.set("views", __dirname + "/views");

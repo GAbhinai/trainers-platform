@@ -7,6 +7,13 @@
       <%if(error){%><p role="alert"><%=error%></p><%}%>
       <%if(saved==='login'){%><p role="status">Login email updated. Other sessions have been signed out.</p><%}%>
       <%if(saved==='contact'){%><p role="status">Public email updated. <a href="/contact">View contact page →</a></p><%}%>
+      <h2>Request notifications</h2>
+      <%if(mailEnabled){%>
+        <p>Email is configured. Requests go to the admin login email. Replies from applicants go to your public contact email.</p>
+      <%}else{%>
+        <p>Automatic email is off. Verify a sender in Brevo, then set BREVO_API_KEY and MAIL_FROM in Railway and deploy the changes. Use the verified email address for MAIL_FROM.</p>
+        <p>Requests are still saved. Open a request on the dashboard to reply using your email app.</p>
+      <%}%>
       <h2>Public contact email</h2>
       <p>Visitors see this address on the contact page and in the footer. Your login stays the same.</p>
       <form action="/manage/email" method="post" class="fields">

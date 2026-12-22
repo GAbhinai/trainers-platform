@@ -1557,7 +1557,7 @@ footer .channel-icon {
 }
 .contact-options {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 4px;
   padding: 5px;
   background: var(--surface);
@@ -1612,4 +1612,18 @@ footer .channel-icon {
     padding-inline: 4px;
     font-size: 14px;
   }
+}
+.hub-inbox .reply {
+  margin: 16px 0;
+}
+.reply summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 700;
+  padding: 10px 0;
+}
+.reply textarea { margin: 8px 0; }
+.reply form { max-width: 650px; }
+@media(max-width: 400px) {
+  .contact-options a { font-size: 13px; padding-inline: 2px; }
 }

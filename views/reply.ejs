@@ -1,0 +1,16 @@
+<details class="reply">
+  <summary>Reply by email</summary>
+  <%if(mail.enabled){%>
+    <form method="post" action="/manage/reply/<%=kind%>/<%=item.id%>">
+      <input type="hidden" name="csrf" value="<%=csrf%>">
+      <input type="hidden" name="recipient" value="<%=item.email%>">
+      <label>Message to <%=item.email%>
+        <textarea required rows="4" maxlength="3000" name="message" placeholder="Write your response. Do not include passwords."></textarea>
+      </label>
+      <button class="btn small">Send email</button>
+    </form>
+  <%}else{%>
+    <p>Automatic email is not configured. Send your reply from your own email app.</p>
+    <a href="mailto:<%=encodeURIComponent(item.email).replace('%40','@')%>?subject=Response%20to%20your%20request">Open email app ↗</a>
+  <%}%>
+</details>

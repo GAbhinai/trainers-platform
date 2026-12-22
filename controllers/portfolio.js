@@ -1,4 +1,5 @@
 const db = require("../models/db");
+const mail = require("../models/mail");
 const {
   sections,
   profile,
@@ -57,6 +58,8 @@ function dashboard(req, res) {
     return res.redirect("/manage/" + req.session.account);
   res.render("dashboard", {
     title: "Admin dashboard",
+    mail: mail.status(),
+    queued: req.query.queued === "1",
     passwordChanged: req.query.passwordChanged === "1",
     ...require("../models/dashboard").overview(req.query),
   });
@@ -267,23 +270,27 @@ function inquiry(req, res) {
       submit: "Send join request",
       fields: require("../models/forms").joinRequest,
     }, ({ name, email, college, course, message }) => {
-      db.run(`INSERT INTO join_requests(name,email,college,course,message)
+      db.transaction(() => {
+        const result = db.run(`INSERT INTO join_requests(name,email,college,course,message)
               VALUES(?,?,?,?,?) ON CONFLICT(email) DO NOTHING`,
         name, email, college, course, message);
+        if (result.changes) mail.notifyAdmin("student join request", {name,email,college,course,message});
+      });
       return "/thanks?type=student";
     });
   }
-  const trainer =
-    typeof req.query.trainer === "string" && db.profile(req.query.trainer);
+  const applying = req.query.type === "trainer";
+  const trainer = !applying && typeof req.query.trainer === "string" && db.profile(req.query.trainer);
   return form(
     req,
     res,
     {
       title: "Get in touch",
       contactPage: true,
-      hint: "Tell us about your audience, preferred dates and goals.",
-      submit: "Send inquiry",
-      fields: contact,
+      applying,
+      hint: applying ? "Tell the admin about your skills, location and availability. Do not include passwords." : "Tell us about your audience, preferred dates and goals.",
+      submit: applying ? "Send trainer request" : "Send inquiry",
+      fields: applying ? { ...contact, message: { ...contact.message, label: "Training experience and skills" } } : contact,
       values: {
         message: trainer?.active
           ? "I’d like to arrange training with " + trainer.name + ". "
@@ -291,7 +298,10 @@ function inquiry(req, res) {
       },
     },
     (data) => {
-      db.save("inquiries", data);
+      db.transaction(() => {
+        db.save("inquiries", applying ? {...data, message: "Trainer join request\n" + data.message} : data);
+        mail.notifyAdmin(applying ? "trainer join request" : "training inquiry", data);
+      });
       return "/thanks";
     },
   );

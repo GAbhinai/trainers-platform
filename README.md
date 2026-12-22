@@ -208,3 +208,12 @@ node models/recovery.js your-admin-email@example.org
 ~~~
 
 The temporary code expires after ten minutes. Never run this command in build logs or share its output. For local recovery run node --env-file=.env models/recovery.js followed by your admin email from the app folder.
+## Request notifications and replies
+
+1. Verify the sending address in Brevo and [create a private API key](https://help.brevo.com/hc/en-us/articles/209467485-Create-and-manage-your-API-keys).
+2. In the Railway web service variables set BREVO_API_KEY to that key and MAIL_FROM to the verified address. Deploy the changes. For local use put these values in the untracked .env file and restart.
+3. Open Dashboard → Email settings to check configuration. Submit a test inquiry using an address you control, verify the admin inbox, then use Reply by email on that request. Check provider logs for final delivery.
+
+New trainer requests, training inquiries and student requests notify the first active admin at their login address. Replies and student decisions go to the submitted address with the public contact email as Reply-To. Verify the requester's identity before sharing private information. Share login credentials separately.
+
+Without sender settings, requests stay in the dashboard and admins can use their own email app. Earlier requests are not emailed automatically after setup. With delivery enabled, SQLite holds queued messages until accepted by Brevo. Transient failures retry automatically. Review failed sends before selecting Retry failed emails on the dashboard, since a timed-out send may already have been accepted.

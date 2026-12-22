@@ -182,6 +182,7 @@ async function emailSettings(req, res) {
   if (!admin) return res.sendStatus(403);
   const show = (error = "") => res.status(error ? 422 : 200).render("email", {
     title: "Email settings", loginEmail: admin.email, error,
+    mailEnabled: require("../models/mail").enabled(),
     saved: error ? "" : req.query.saved,
   });
   if (req.method === "GET") return show();

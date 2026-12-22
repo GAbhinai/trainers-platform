@@ -90,6 +90,18 @@ const url = page => '/manage?'+new URLSearchParams({q:search,status:state,page})
       <% } %>
     </aside>
   </div>
+  <%if(queued){%><p class="card" role="status">Reply queued for email delivery.</p><%}%>
+  <%if(!mail.enabled || mail.failed || mail.pending){%>
+    <div class="card">
+      <%if(!mail.enabled){%>Automatic email is off. <a href="/manage/email">View email setup →</a>
+      <%}else{%><%=mail.pending%> queued · <%=mail.failed%> failed
+        <%if(mail.failed){%><form method="post" action="/manage/mail/retry">
+          <input type="hidden" name="csrf" value="<%=csrf%>">
+          <button class="link">Retry failed emails</button>
+        </form><%}%>
+      <%}%>
+    </div>
+  <%}%>
   <section class="hub-panel hub-inbox" id="join-requests">
     <div class="hub-section"><h2>Student join requests</h2><small><%=requests.length%> pending</small></div>
     <%if(!requests.length){%><p class="hub-empty">No pending requests. <a href="/contact?type=student">View student form →</a></p><%}%>
@@ -99,9 +111,10 @@ const url = page => '/manage?'+new URLSearchParams({q:search,status:state,page})
         <small><a href="mailto:<%=encodeURIComponent(item.email).replace('%40','@')%>"><%=item.email%></a> · <%=item.created%> UTC</small>
         <%if(item.course){%><p>Interested in <strong><%=item.course%></strong></p><%}%>
         <%if(item.message){%><p class="prose"><%=item.message%></p><%}%>
+        <%-include('reply',{item,kind:'student'})%>
         <div class="actions">
           <a class="btn small" href="<%=url%>">Review request</a>
-          <form method="post" action="<%=url%>/delete" data-confirm="Decline and remove this request?">
+          <form method="post" action="<%=url%>/delete" data-confirm="<%=mail.enabled?'Decline this request and email the student?':'Decline and remove this request?'%>">
             <input type="hidden" name="csrf" value="<%=csrf%>">
             <button class="link danger">Decline</button>
           </form>
@@ -110,13 +123,14 @@ const url = page => '/manage?'+new URLSearchParams({q:search,status:state,page})
     <%}%>
   </section>
   <section class="hub-panel hub-inbox" id="inbox">
-    <div class="hub-section"><h2>Training inquiries</h2><small><%=messages.length%> total</small></div>
+    <div class="hub-section"><h2>Training inquiries and trainer requests</h2><small><%=messages.length%> total</small></div>
     <% if(!messages.length){ %><p class="hub-empty">No inquiries yet. Messages from your contact form will appear here.</p><% } %>
     <% for(const m of messages){ %>
       <article>
         <h3><%=m.name%></h3>
         <small><a href="mailto:<%=encodeURIComponent(m.email).replace('%40','@')%>"><%=m.email%></a> · <%=m.created%> UTC</small>
         <p class="prose"><%=m.message%></p>
+        <%-include('reply',{item:m,kind:'inquiry'})%>
         <%-include('delete',{url:'/manage/messages/'+m.id})%>
       </article>
     <% } %>

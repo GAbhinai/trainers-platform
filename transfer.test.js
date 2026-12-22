@@ -10,7 +10,10 @@ test("Transfer preserves IDs, password hashes and images without copying session
   source.exec(`INSERT INTO accounts(id,email,role,hash) VALUES(7,'sample@example.org','admin','placeholder');
     INSERT INTO sessions VALUES ('test',7,'csrf',100000);
     INSERT INTO homepage_images VALUES('speaker',x'001234ff','portrait','v1')`);
-  assert.equal(transfer(source,dest),2);
+  source.exec(`INSERT INTO library_courses VALUES(1,'Sample','Sample',5,'Training','[{}]','[]',1);
+    INSERT INTO course_events VALUES(1,1,7,'Unpublished','Sample','[]',CURRENT_TIMESTAMP);
+    INSERT INTO course_events VALUES(2,1,7,'Published','Sample','[]',CURRENT_TIMESTAMP)`);
+  assert.equal(transfer(source,dest),5);
   assert.equal(dest.prepare("SELECT hash FROM accounts WHERE id=7").get().hash,"placeholder");
   assert.equal(dest.prepare("SELECT image FROM homepage_images").get().image.toString("hex"),"001234ff");
   assert.equal(dest.prepare("SELECT count(*) AS n FROM sessions").get().n,0);
@@ -18,7 +21,7 @@ test("Transfer preserves IDs, password hashes and images without copying session
   assert.throws(()=>transfer(source,dest),/empty destination/);
   dest.exec("UPDATE migration_status SET ready=0");
   source.exec("UPDATE accounts SET hash='updated' WHERE id=7");
-  assert.equal(transfer(source,dest),2);
+  assert.equal(transfer(source,dest),5);
   assert.equal(dest.prepare("SELECT hash FROM accounts WHERE id=7").get().hash,"updated");
   source.close();
 });

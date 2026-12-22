@@ -39,7 +39,10 @@ function transfer(source, target) {
     const columns = keys.map(k => '"' + k + '"').join(",");
     const query = "SELECT " + columns + " FROM " + table + " ORDER BY rowid";
     const rows = source.prepare(query).all();
-    const read = () => target.prepare(query).all();
+    // Use explicit aliases so driver metadata never supplies a column name.
+    const projection = keys.map((k,i) => '"' + k + '" AS v' + i).join(",");
+    const read = () => target.prepare("SELECT " + projection + " FROM " + table + " ORDER BY rowid").all()
+      .map(r => Object.fromEntries(keys.map((k,i) => [k,r["v"+i]])));
     const same = (a,b) => isDeepStrictEqual(values(a,keys),values(b,keys));
     const complete = copied => copied.length === rows.length && rows.every((r,i) => same(r,copied[i]));
     if (started && complete(read())) {
@@ -62,7 +65,9 @@ function transfer(source, target) {
       if (!complete(copied)) {
         const i = rows.findIndex((r,i) => !copied[i] || !same(r,copied[i]));
         const field = copied[i] && keys.find(k => !isDeepStrictEqual(values(rows[i],[k]),values(copied[i],[k])));
-        throw Error(`Mismatch in ${table} source=${rows.length} destination=${copied.length} row=${i} field=${field}`);
+        const info = field === "action" ? [rows[i][field],copied[i][field]].map(v =>
+          ["Created","Edited","Unpublished","Published"].includes(v) ? v : typeof v).join("/") : "";
+        throw Error(`Mismatch in ${table} source=${rows.length} destination=${copied.length} row=${i} field=${field} ${info}`);
       }
     }
     count += rows.length;

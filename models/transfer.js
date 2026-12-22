@@ -17,10 +17,20 @@ function transfer(source, target) {
   if (source.prepare("PRAGMA foreign_key_check").get() ||
       source.prepare("PRAGMA integrity_check").get().integrity_check !== "ok")
     throw Error("Source integrity check failed.");
-  if (target.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").get())
-    throw Error("Migration requires an empty destination.");
-  target.exec("CREATE TABLE migration_status (ready INTEGER NOT NULL)");
-  target.exec("INSERT INTO migration_status VALUES (0)");
+  const started = target.prepare("SELECT 1 FROM sqlite_master WHERE name='migration_status'").get();
+  if (started) {
+    const state = target.prepare("SELECT ready FROM migration_status").all();
+    if (state.length !== 1 || state[0].ready !== 0)
+      throw Error("Migration requires an empty destination.");
+    const admin = target.prepare("SELECT id,email FROM accounts WHERE role='admin' ORDER BY id LIMIT 1").get();
+    if (admin && !source.prepare("SELECT 1 FROM accounts WHERE id=? AND email=? AND role='admin'").get(admin.id,admin.email))
+      throw Error("Different migration source.");
+  } else {
+    if (target.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").get())
+      throw Error("Migration requires an empty destination.");
+    target.exec("CREATE TABLE migration_status (ready INTEGER NOT NULL)");
+    target.exec("INSERT INTO migration_status VALUES (0)");
+  }
   target.exec(schema.replace(/^PRAGMA .*;$/gm, ""));
   let count = 0;
   for (const table of tables) {
@@ -29,17 +39,32 @@ function transfer(source, target) {
     const columns = keys.map(k => '"' + k + '"').join(",");
     const query = "SELECT " + columns + " FROM " + table + " ORDER BY rowid";
     const rows = source.prepare(query).all();
+    const read = () => target.prepare(query).all();
+    const same = (a,b) => isDeepStrictEqual(values(a,keys),values(b,keys));
+    const complete = copied => copied.length === rows.length && rows.every((r,i) => same(r,copied[i]));
+    if (started && complete(read())) {
+      count += rows.length;
+      continue;
+    }
+    const update = started ? " ON CONFLICT DO UPDATE SET " +
+      keys.map(k => '"' + k + '"=excluded."' + k + '"').join(",") : "";
     const group = "(" + keys.map(() => "?").join(",") + ")";
     for (let i = 0; i < rows.length;) {
       const batch = rows.slice(i, i + (["trainer_photos","homepage_images","library_courses","course_events"].includes(table) ? 1 : 25));
       target.prepare("INSERT INTO " + table + " (" + columns + ") VALUES " +
-        batch.map(() => group).join(",")).run(...batch.flatMap(r => values(r, keys)));
+        batch.map(() => group).join(",") + update).run(...batch.flatMap(r => values(r, keys)));
       i += batch.length;
     }
-    const copied = target.prepare(query).all();
-    if (copied.length !== rows.length ||
-        rows.some((r,i) => !isDeepStrictEqual(values(r,keys),values(copied[i],keys))))
-      throw Error("Transfer verification failed for " + table);
+    let copied = read();
+    if (!complete(copied)) {
+      target.sync();
+      copied = read();
+      if (!complete(copied)) {
+        const i = rows.findIndex((r,i) => !copied[i] || !same(r,copied[i]));
+        const field = copied[i] && keys.find(k => !isDeepStrictEqual(values(rows[i],[k]),values(copied[i],[k])));
+        throw Error(`Mismatch in ${table} source=${rows.length} destination=${copied.length} row=${i} field=${field}`);
+      }
+    }
     count += rows.length;
   }
   if (target.prepare("PRAGMA foreign_key_check").get()) throw Error("Destination integrity check failed.");

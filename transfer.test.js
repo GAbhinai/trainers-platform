@@ -16,5 +16,9 @@ test("Transfer preserves IDs, password hashes and images without copying session
   assert.equal(dest.prepare("SELECT count(*) AS n FROM sessions").get().n,0);
   assert.equal(dest.prepare("SELECT ready FROM migration_status").get().ready,1);
   assert.throws(()=>transfer(source,dest),/empty destination/);
+  dest.exec("UPDATE migration_status SET ready=0");
+  source.exec("UPDATE accounts SET hash='updated' WHERE id=7");
+  assert.equal(transfer(source,dest),2);
+  assert.equal(dest.prepare("SELECT hash FROM accounts WHERE id=7").get().hash,"updated");
   source.close();
 });

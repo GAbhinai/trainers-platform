@@ -27,6 +27,7 @@ function adapt(driver, cloud = false) {
   // Bind positional values as an array, including single buffers and nulls.
   return {
     cloud,
+    sync: () => { if (cloud) driver.sync(); },
     exec: sql => driver.exec(sql),
     prepare(sql) {
       const stmt = driver.prepare(sql);
@@ -47,8 +48,15 @@ function open() {
   if (process.env.TURSO_DATABASE_URL || process.env.TURSO_AUTH_TOKEN || process.env.RENDER) {
     const db = connect(process.env.TURSO_DATABASE_URL, process.env.TURSO_AUTH_TOKEN);
     const marker = db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='migration_status'").get();
-    if (!marker && process.env.MIGRATE_RAILWAY_VOLUME === "yes" && process.env.RAILWAY_SERVICE_ID && !process.env.RENDER)
-      require("./transfer").fromVolume(process.env.DATABASE, db);
+    if (process.env.MIGRATE_RAILWAY_VOLUME === "yes" && process.env.RAILWAY_SERVICE_ID && !process.env.RENDER &&
+        (!marker || db.prepare("SELECT 1 FROM migration_status WHERE ready=0").get())) {
+      try {
+        require("./transfer").fromVolume(process.env.DATABASE, db);
+      } catch (error) {
+        console.error("Migration paused, continuing on source:", error.message.slice(0,165));
+        return new DatabaseSync(process.env.DATABASE);
+      }
+    }
     if (!db.prepare("SELECT 1 FROM migration_status WHERE ready=1").get())
       throw Error("Incomplete Turso migration. Check the source before retrying.");
     return db;

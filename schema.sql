@@ -92,6 +92,13 @@ CREATE TABLE IF NOT EXISTS skill_attempts (
  submitted TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX IF NOT EXISTS trainer_attempts ON skill_attempts(trainer, course, id);
+-- Reserve removed URLs so bundled defaults and old links cannot return.
+CREATE TABLE IF NOT EXISTS removed_courses (
+ slug TEXT PRIMARY KEY,
+ former_id INTEGER UNIQUE,
+ actor INTEGER NOT NULL REFERENCES accounts(id),
+ removed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 CREATE TABLE IF NOT EXISTS library_courses (
  id INTEGER PRIMARY KEY,
  title TEXT NOT NULL UNIQUE COLLATE NOCASE,

@@ -1,7 +1,6 @@
 const db = require("../models/db");
 const { log, preserveLearning } = require("../models/history");
 const { courses, canEdit } = require("../models/learning");
-const catalog = require("../models/catalog");
 const { validate } = require("../models/forms");
 const { missing } = require("./portfolio");
 
@@ -10,31 +9,63 @@ function list(req, res) {
   res.render("library", {
     title: "Shared courses",
     courses: all.filter((c) => !c.builtin && canEdit(req.session, c)),
-    catalog: all.filter((c) => c.builtin),
+    catalog: all.filter((c) => c.builtin && (c.published || req.session.role === "admin")),
   });
 }
+function findCourse(key) {
+  return courses(true).find(c => String(c.builtin || c.id) === key);
+}
+
+// SQLite may otherwise reuse the last deleted course's URL.
+function insertCourse(data) {
+  const { id } = db.one(`SELECT coalesce(max(n),0)+1 AS id FROM (
+    SELECT max(id) AS n FROM library_courses UNION ALL SELECT max(former_id) FROM removed_courses
+  )`);
+  return db.save("library_courses", { id, ...data });
+}
+
 function visibility(req, res) {
   if (!["0", "1"].includes(req.body.published)) return res.sendStatus(422);
-  const row = db.one("SELECT * FROM library_courses WHERE id=?", req.params.id);
+  const row = findCourse(req.params.id);
   if (!row) return missing(res);
-  if (db.one("SELECT slug FROM catalog_edits WHERE course=?", row.id))
-    return res.sendStatus(403);
   const state = Number(req.body.published);
   if (state !== row.published)
     db.transaction(() => {
-      db.run(
-        "UPDATE library_courses SET published=? WHERE id=?",
-        state,
-        row.id,
-      );
+      let id = row.id;
+      if (!id) {
+        const { title, category, summary, minutes, lessons, questions } = row;
+        id = insertCourse({ title, category, summary, minutes, published: state,
+          lessons: JSON.stringify(lessons), questions: JSON.stringify(questions) });
+        db.save("catalog_edits", { slug: row.slug, course: id });
+      } else db.run("UPDATE library_courses SET published=? WHERE id=?", state, id);
       log(
         req.session.account,
-        row.id,
+        id,
         state ? "Published" : "Unpublished",
         row,
         row,
       );
     });
+  res.redirect(303, "/manage/library");
+}
+function remove(req, res) {
+  const course = findCourse(req.params.id);
+  if (!course) return missing(res);
+  if (req.method === "GET")
+    return res.render("remove-course", { title: "Delete course", course });
+  if (req.body.confirm !== "delete" || req.body.revision !== String(course.revision || 0))
+    return res.status(409).render("notice", { title: "Review the latest course before deleting it." });
+  db.transaction(() => {
+    db.save("removed_courses", {
+      slug: course.slug, former_id: course.id ?? null, actor: req.session.account,
+    });
+    db.run("DELETE FROM lesson_progress WHERE course=?", course.slug);
+    db.run("DELETE FROM skill_attempts WHERE course=?", course.slug);
+    if (course.id) {
+      db.run("DELETE FROM course_events WHERE course=?", course.id);
+      db.run("DELETE FROM library_courses WHERE id=?", course.id);
+    }
+  });
   res.redirect(303, "/manage/library");
 }
 const field = (label, max, optional = false) => ({
@@ -91,7 +122,7 @@ function rows(fields, body) {
 function create(req, res) {
   const editing = !!req.params.id;
   const current = editing
-    ? courses(true).find((c) => String(c.builtin || c.id) === req.params.id)
+    ? findCourse(req.params.id)
     : null;
   if (editing && !current) return missing(res);
   if (current && !canEdit(req.session, current)) return res.sendStatus(403);
@@ -201,8 +232,9 @@ function create(req, res) {
     });
   }
   if (
-    catalog.some(
+    courses(true).some(
       (c) =>
+        c.builtin &&
         c.slug !== current?.builtin &&
         c.title.toLowerCase() === info.data.title.toLowerCase(),
     ) ||
@@ -230,7 +262,7 @@ function create(req, res) {
         : null;
     if (current?.builtin) previous.builtin = current.builtin;
     if (previous) preserveLearning(previous, next);
-    const saved = db.save("library_courses", next, current?.id);
+    const saved = current?.id ? db.save("library_courses", next, current.id) : insertCourse(next);
     if (current?.builtin && !current.id)
       db.save("catalog_edits", { slug: current.slug, course: saved });
     log(
@@ -243,4 +275,4 @@ function create(req, res) {
   });
   res.redirect(303, "/manage/library");
 }
-module.exports = { list, visibility, create };
+module.exports = { list, visibility, create, remove };

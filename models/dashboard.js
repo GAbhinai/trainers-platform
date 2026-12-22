@@ -1,5 +1,5 @@
 const db = require("./db");
-const catalog = require("./catalog");
+const { courses } = require("./learning");
 
 function overview({ q, status, page }) {
   const search = typeof q === "string" ? q.trim().slice(0, 80) : "";
@@ -13,10 +13,9 @@ function overview({ q, status, page }) {
       (SELECT COUNT(DISTINCT college_id) FROM students) AS colleges,
       (SELECT COUNT(*) FROM authors) AS authors,
       (SELECT COUNT(*) FROM library_courses WHERE published=0) AS drafts,
-      ? - (SELECT COUNT(*) FROM catalog_edits)
-        + (SELECT COUNT(*) FROM library_courses WHERE published=1) AS published
+      ? AS published
   `,
-    catalog.length,
+    courses().length,
   );
   const from = ` FROM trainers t JOIN accounts a ON a.id=t.id
     WHERE (? = -1 OR a.active = ?)

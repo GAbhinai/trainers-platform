@@ -836,6 +836,45 @@ test("Portfolio workflows", async (t) => {
     await admin("/admin/login",303,{email,password});
     await admin("/manage");
   });
+  await t.test("Only admins can hide, restore and delete courses across all learning pages", async () => {
+    const student = client();
+    await student("/student/login");
+    await student("/student/login", 303, {email:"Robin@example.com", password});
+    const {courses} = require("./models/learning");
+    const builtin = courses().find(c=>c.builtin && c.questions.length);
+    const form = "/manage/library/new";
+    const data = {title:"Visibility test", category:"Practice", minutes:5, summary:"Practice",
+      topic:"Introduction", content:"One lesson."};
+    await admin(form);
+    await admin(form,303,data);
+    const custom = courses().find(c=>c.title===data.title);
+    for (const c of [builtin,custom]) {
+      const url = "/courses/"+c.slug, path = "/manage/library/"+(c.builtin||c.id);
+      await guest(url);
+      await trainer(path+"/delete",403);
+      assert.ok((await admin("/manage/library")).includes(path+"/delete"));
+      await admin(path+"/visibility",303,{published:0});
+      for (const visit of [guest,trainer,student,admin]) {
+        await visit(url,404);
+        await visit(url+"/test",404);
+        assert.ok(!(await visit("/courses")).includes('href="'+url+'"'));
+      }
+      await student(url+"/results/1",404);
+      assert.ok(!(await student("/leaderboard")).includes('value="'+c.slug+'"'));
+      await admin(path+"/visibility",303,{published:1});
+      await student(url);
+      const page = await admin(path+"/delete");
+      const revision = page.match(/name="revision" value="(\d+)"/)[1];
+      await admin(path+"/delete",409,{revision});
+      await admin(path+"/delete",303,{revision,confirm:"delete"});
+      await guest(url,404);
+      await admin(path+"/edit",404);
+      assert.ok(!courses(true).some(item=>item.slug===c.slug));
+      assert.ok(!db.one("SELECT 1 FROM skill_attempts WHERE course=?",c.slug));
+    }
+    await admin(form,303,data);
+    await guest("/courses/"+custom.slug,404);
+  });
   await t.test("Deactivation, reactivation and logout", async () => {
     await admin("/manage/2/status", 303, {});
     const inactive = await admin("/manage?status=inactive&q=updated&page=99");

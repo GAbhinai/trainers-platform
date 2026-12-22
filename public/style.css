@@ -1582,3 +1582,34 @@ footer .channel-icon {
 #join-requests article { overflow-wrap: anywhere; }
 #join-requests .actions { margin-top: 14px; }
 #join-requests { scroll-margin-top: 90px; }
+.manage-course.card {
+  flex-wrap: wrap;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.manage-course .actions {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.manage-course .danger {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+@media (max-width: 600px) {
+  .manage-course .actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 8px;
+  }
+  .manage-course .actions :is(a,button,b) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    width: 100%;
+    padding-inline: 4px;
+    font-size: 14px;
+  }
+}

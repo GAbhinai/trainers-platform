@@ -1,0 +1,18 @@
+<%-include('header')%>
+<section class="tint access">
+  <div class="wrap block">
+    <div class="card editor login">
+      <a href="/manage/library">← Manage courses</a>
+      <h1>Delete “<%=course.title%>”?</h1>
+      <p>This permanently removes the course, lessons, questions, edit history, learner progress and test scores from this site. You cannot undo this.</p>
+      <p>To keep the content and results, leave the course unpublished instead.</p>
+      <form method="post" class="actions">
+        <input type="hidden" name="csrf" value="<%=csrf%>">
+        <input type="hidden" name="revision" value="<%=course.revision||0%>">
+        <button class="btn" name="confirm" value="delete">Delete permanently</button>
+        <a href="/manage/library">Cancel</a>
+      </form>
+    </div>
+  </div>
+</section>
+<%-include('footer')%>

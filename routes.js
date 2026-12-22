@@ -139,6 +139,7 @@ router
   .get(library.create)
   .post(library.create);
 router.post("/manage/library/:id/visibility", auth.admin, library.visibility);
+router.route("/manage/library/:id/delete").all(auth.admin).get(library.remove).post(library.remove);
 router.use("/manage", (req, res, next) =>
   req.session.role === "author" ? res.sendStatus(403) : next(),
 );

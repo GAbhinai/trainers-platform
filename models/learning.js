@@ -19,7 +19,9 @@ function library(includeHidden = false) {
     }));
 }
 function courses(includeHidden = false) {
-  const stored = library(includeHidden);
+  // Merge overrides before filtering, or a hidden built-in reverts to its default.
+  const stored = library(true);
+  const removed = new Set(db.all("SELECT slug FROM removed_courses").map(r => r.slug));
   const overrides = new Map(
     stored.filter((c) => c.builtin).map((c) => [c.slug, c]),
   );
@@ -31,11 +33,11 @@ function courses(includeHidden = false) {
       published: 1,
       ...overrides.get(original.slug),
     })),
-  ];
+  ].filter(c => !removed.has(c.slug) && (includeHidden || c.published));
   const bySlug = new Map(all.map((c) => [c.slug, c]));
   for (const c of all) {
     if (c.preparation)
-      c.preparation = c.preparation.map((p) => ({
+      c.preparation = c.preparation.filter(p => bySlug.has(p.slug)).map((p) => ({
         ...p,
         title: bySlug.get(p.slug)?.title || p.title,
       }));

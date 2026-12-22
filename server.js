@@ -54,7 +54,7 @@ app.use(
   express.urlencoded({ extended: false, limit: "2mb" }),
 );
 app.use(
-  "/manage/students/import",
+  ["/manage/students/import", "/manage/trainers/import"],
   express.urlencoded({ extended: false, limit: "1mb" }),
 );
 app.post("/manage/website",

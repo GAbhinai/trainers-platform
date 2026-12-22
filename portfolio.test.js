@@ -885,6 +885,37 @@ test("Portfolio workflows", async (t) => {
     await admin(form,303,data);
     await guest("/courses/"+custom.slug,404);
   });
+  await t.test("Admin imports trainer profiles and downloads unique logins", async () => {
+    const path = "/manage/trainers/import";
+    await guest(path, 302);
+    await trainer(path, 403);
+    assert.match(await admin("/manage"), /Import trainers/);
+    assert.match(await admin(path), /Preview trainers/);
+    const header = (await admin("/manage/trainers/template.csv")).trim();
+    const first = 'Asha,asha@demo.org,Java Trainer,Pune,6,"Java, SQL",Java coach,Online,,https://example.org,https://linkedin.com/in/asha,';
+    const second = 'Kiran,kiran@demo.org,Coach,Delhi,3,Python,Data coach,Hybrid';
+    const rows = [header,first,second].join("\n");
+    const create = (rows) => ({ action:"create", rows });
+    await admin(path,403,{ ...create(rows), csrf:"bad" });
+    await admin(path,422,create(first+"\n"+first));
+    await admin(path,422,create(first+"\n"+second.replace("Hybrid","invalid")));
+    await admin(path,422,create(second.replace("kiran@demo.org",email)));
+    await admin(path,422,create(Array(201).fill(second).join("\n")));
+    assert.match(await admin(path,200,{rows:second.replaceAll(",","\t")}), /Review trainers/);
+    assert.match(await admin(path,200,{rows}), /Java, SQL/);
+    assert.ok(!db.one("SELECT id FROM accounts WHERE email='asha@demo.org'"));
+    const result = await admin(path,200,create(rows));
+    const passwords = [...result.matchAll(/<code>([^<]+)<\/code>/g)].map(m=>m[1]);
+    assert.equal(new Set(passwords).size,2);
+    const imported = client();
+    await imported("/trainer/login");
+    await imported("/trainer/login",303,{email:"asha@demo.org",password:passwords[0]});
+    const list = await guest("/trainers?q=Asha&mode=Online");
+    assert.match(list,/Asha/);
+    assert.ok(!list.includes(passwords[0]) && !list.includes("asha@demo.org"));
+    await admin(path,422,create(rows));
+    await admin("/manage");
+  });
   await t.test("Deactivation, reactivation and logout", async () => {
     await admin("/manage/2/status", 303, {});
     const inactive = await admin("/manage?status=inactive&q=updated&page=99");

@@ -104,6 +104,8 @@ router.get("/manage/students/:id", (req, res, next) => {
 });
 router.use("/manage/students", auth.admin);
 const imports = require("./controllers/importStudents");
+router.get("/manage/trainers/template.csv", auth.admin, imports.template);
+router.route("/manage/trainers/import").all(auth.admin).get(imports.trainers).post(imports.trainers);
 router.route("/manage/students/import").get(imports.bulk).post(imports.bulk);
 router
   .route("/manage/students/:id/college")

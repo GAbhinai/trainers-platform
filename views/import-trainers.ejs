@@ -1,0 +1,58 @@
+<%-include('header')%>
+<section class="wrap block rankings bulk-students">
+  <a href="/manage#trainers">← Manage trainers</a>
+  <h1><%=created?'Trainers added':rows.length?'Review trainers':'Import trainers'%></h1>
+  <%if(created){%>
+    <p role="status"><%=rows.length%> trainer accounts created. Their profiles are now public.</p>
+    <p>Download the passwords now and share each login privately. No emails were sent. After leaving this page, you can set a new password from Edit profile.</p>
+    <button class="btn" id="download-logins" data-filename="trainer-logins.csv" type="button">Download logins as CSV</button>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Name</th><th>Email</th><th>Password</th></tr></thead>
+      <tbody><%for(const row of rows){%>
+        <tr><td><%=row.name%></td><td><%=row.email%></td><td><code><%=row.password%></code></td></tr>
+      <%}%></tbody>
+    </table></div>
+  <%}else{%>
+    <form method="post" id="batch">
+      <input type="hidden" name="csrf" value="<%=csrf%>">
+      <%if(!rows.length){%>
+        <p>Upload a UTF-8 CSV up to 150 KB or paste up to 200 trainers from Excel. You can review every profile before it goes public.</p>
+        <a class="btn outline small" href="/manage/trainers/template.csv" download>Download CSV template ↓</a>
+        <p><strong>Required columns</strong><br><%=Object.values(columns).slice(0,7).join(', ')%></p>
+        <p><strong>Optional columns</strong><br><%=Object.values(columns).slice(7).join(', ')%></p>
+        <p>Use In person, Online or Hybrid for delivery mode. Use HTTPS links or leave them blank. You can upload photos later from Edit profile.</p>
+        <small>Keep the template header. In a CSV, put quotes around fields containing commas, such as “Java, SQL”.</small>
+        <%if(errors.length){%>
+          <div role="alert"><strong>No accounts created</strong><ul>
+            <%for(const error of errors){%><li><%=error%></li><%}%>
+          </ul></div>
+        <%}%>
+        <label>Choose CSV file<input id="upload-list" type="file" accept=".csv,.tsv,text/csv"></label>
+        <label>Trainer rows<textarea rows="7" required name="rows" maxlength="150000" placeholder='Asha Rao,asha@example.com,Java Trainer,Pune,6,"Java, SQL",I teach backend development.,Online'><%=raw%></textarea></label>
+        <button class="btn" name="action" value="preview">Preview trainers</button>
+      <%}else{%>
+        <p>Review <%=rows.length%> trainer profiles. Creating accounts makes these profiles public immediately. Login emails and passwords stay private.</p>
+        <textarea hidden name="rows"><%=raw%></textarea>
+        <%for(const row of rows){%>
+          <article class="card">
+            <h3><%=row.name%></h3>
+            <p><%=row.title%> · <%=row.city%> · <%=row.experience%> years · <%=row.delivery_mode||'Use course modes only'%></p>
+            <p><strong>Login email</strong> <%=row.email%></p>
+            <details><summary>Review profile details</summary>
+              <%for(const key of ['skills','bio','photo','portfolio','linkedin','instagram']){if(row[key]){%>
+                <p><strong><%=columns[key]%></strong> <%=row[key]%></p>
+              <%}}%>
+            </details>
+          </article>
+        <%}%>
+        <p>Generating unique passwords for large batches can take a few minutes. No invitations will be sent.</p>
+        <div class="actions">
+          <button class="btn" name="action" value="create">Create <%=rows.length%> accounts</button>
+          <button class="link" name="action" value="edit">Edit rows</button>
+        </div>
+      <%}%>
+    </form>
+  <%}%>
+</section>
+<script defer src="/students.js?v=2"></script>
+<%-include('footer')%>

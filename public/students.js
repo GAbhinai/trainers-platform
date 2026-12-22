@@ -35,7 +35,7 @@ document.getElementById("download-logins")?.addEventListener("click", () => {
   link.href = URL.createObjectURL(
     new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }),
   );
-  link.download = "student-logins.csv";
+  link.download = document.getElementById("download-logins").dataset.filename || "student-logins.csv";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 });

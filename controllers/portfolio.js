@@ -258,6 +258,21 @@ function record(req, res) {
   );
 }
 function inquiry(req, res) {
+  if (req.query.type === "student") {
+    return form(req, res, {
+      title: "Student join request",
+      contactPage: true,
+      joining: true,
+      hint: "Request a student login for courses, tests and the leaderboard. The admin will review your details. Please do not include passwords.",
+      submit: "Send join request",
+      fields: require("../models/forms").joinRequest,
+    }, ({ name, email, college, course, message }) => {
+      db.run(`INSERT INTO join_requests(name,email,college,course,message)
+              VALUES(?,?,?,?,?) ON CONFLICT(email) DO NOTHING`,
+        name, email, college, course, message);
+      return "/thanks?type=student";
+    });
+  }
   const trainer =
     typeof req.query.trainer === "string" && db.profile(req.query.trainer);
   return form(

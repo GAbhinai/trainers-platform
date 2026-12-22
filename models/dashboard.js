@@ -36,7 +36,8 @@ function overview({ q, status, page }) {
     (current - 1) * size,
   );
   const messages = db.all("SELECT * FROM inquiries ORDER BY id DESC");
-  return { stats, trainers, messages, search, state, total, pages, current };
+  const requests = db.all("SELECT * FROM join_requests ORDER BY id DESC");
+  return { stats, trainers, messages, requests, search, state, total, pages, current };
 }
 
 module.exports = { overview };

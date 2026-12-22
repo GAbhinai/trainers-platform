@@ -37,6 +37,9 @@ function accounts(student) {
     res.render("authors", { title: "Course authors", authors, student });
   }
   async function account(req, res) {
+    const request = student && req.params.requestId &&
+      db.one("SELECT * FROM join_requests WHERE id=?", req.params.requestId);
+    if (req.params.requestId && !request) return missing(res);
     const existing =
       req.params.id && db.one(selectAuthors + " AND a.id=?", req.params.id);
     if (req.params.id && !existing) return missing(res);
@@ -52,11 +55,13 @@ function accounts(student) {
           password,
         };
     if (student && !existing) fields.college = colleges.field;
-    const values = req.body || {};
+    const values = req.body || request || {};
     let error;
     if (req.method === "POST") {
       const result = validate(fields, values);
       error = result.error;
+      if (!error && request && result.data.email !== request.email)
+        error = "Use the requested email address or create a separate student.";
       if (!error) {
         const data = result.data;
         const secret = await hash(data.password);
@@ -75,7 +80,9 @@ function accounts(student) {
           error =
             "This email already belongs to an account. Use a different email.";
         else {
-          db.transaction(() => {
+          const saved = db.transaction(() => {
+            if (request && !db.run("DELETE FROM join_requests WHERE id=?", request.id).changes)
+              return false;
             if (existing) {
               db.run(
                 "UPDATE accounts SET hash=? WHERE id=? AND role=?",
@@ -96,14 +103,16 @@ function accounts(student) {
                 ...(student ? { college_id: colleges.id(data.college) } : {}),
               });
             }
+            return true;
           });
+          if (!saved) return missing(res);
           return res.redirect(303, path);
         }
       }
       res.status(422);
     }
     res.render("form", {
-      title: student
+      title: request ? "Review student request" : student
         ? existing
           ? "Reset student password"
           : "Add student"
@@ -115,7 +124,9 @@ function accounts(student) {
       error,
       authorAccount: role,
       collegeOptions: student && !existing ? colleges.list() : null,
-      hint: existing
+      hint: request
+        ? "Verify the student and college before approving. Copy the password and share the login privately after approval. No email is sent automatically."
+        : existing
         ? "Set a new password for " +
           existing.name +
           " (" +
@@ -124,8 +135,9 @@ function accounts(student) {
         : student
           ? "Choose a display name visible to other students. Email addresses stay private."
           : "Create a separate login for each person. Authors can publish courses and edit their own published material.",
-      submit: existing ? "Reset password" : "Create " + role,
-      back: path,
+      submit: request ? "Approve and create account" : existing ? "Reset password" : "Create " + role,
+      back: request ? "/manage#join-requests" : path,
+      requestEmail: request?.email,
     });
   }
   function toggle(req, res) {

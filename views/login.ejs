@@ -26,6 +26,9 @@
       </form>
       <%if(role==='admin'){%>
         <div class="login-help"><a href="/admin/forgot-password">Forgot password?</a></div>
+      <%}else if(role==='student'){%>
+        <div class="login-help">New student? <a href="/contact?type=student">Request access</a></div>
+        <div class="login-help"><a href="/contact">Contact the admin</a></div>
       <%}else{%>
         <div class="login-help">Need help? <a href="/contact">Contact the admin</a></div>
       <%}%>

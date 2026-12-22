@@ -4,11 +4,12 @@ const metrics = [
   ['person','Trainers',stats.trainers,stats.active+' active · '+(stats.trainers-stats.active)+' inactive','#trainers'],
   ['cap','Students',stats.students,stats.colleges+' '+(stats.colleges===1?'college':'colleges'),'/manage/students'],
   ['book','Published courses',stats.published,stats.drafts+' unpublished','/manage/library'],
-  ['mail','Inquiries',messages.length,'Training requests','#inbox']
+  ['mail','Inquiries',messages.length+requests.length,requests.length+' student requests','#join-requests']
 ];
 const links = [
   ['case','Website settings','/manage/website'],
   ['mail','Email settings','/manage/email'],
+  ['cap','Student join requests ('+requests.length+')','#join-requests'],
   ['cap','Manage students','/manage/students'],
   ['person','Add student','/manage/students/new'],
   ['upload','Import students','/manage/students/import'],
@@ -87,6 +88,25 @@ const url = page => '/manage?'+new URLSearchParams({q:search,status:state,page})
       <% } %>
     </aside>
   </div>
+  <section class="hub-panel hub-inbox" id="join-requests">
+    <div class="hub-section"><h2>Student join requests</h2><small><%=requests.length%> pending</small></div>
+    <%if(!requests.length){%><p class="hub-empty">No pending requests. <a href="/contact?type=student">View student form →</a></p><%}%>
+    <%for(const item of requests){const url='/manage/join-requests/'+item.id;%>
+      <article>
+        <h3><%=item.name%> · <%=item.college%></h3>
+        <small><a href="mailto:<%=encodeURIComponent(item.email).replace('%40','@')%>"><%=item.email%></a> · <%=item.created%> UTC</small>
+        <%if(item.course){%><p>Interested in <strong><%=item.course%></strong></p><%}%>
+        <%if(item.message){%><p class="prose"><%=item.message%></p><%}%>
+        <div class="actions">
+          <a class="btn small" href="<%=url%>">Review request</a>
+          <form method="post" action="<%=url%>/delete" data-confirm="Decline and remove this request?">
+            <input type="hidden" name="csrf" value="<%=csrf%>">
+            <button class="link danger">Decline</button>
+          </form>
+        </div>
+      </article>
+    <%}%>
+  </section>
   <section class="hub-panel hub-inbox" id="inbox">
     <div class="hub-section"><h2>Training inquiries</h2><small><%=messages.length%> total</small></div>
     <% if(!messages.length){ %><p class="hub-empty">No inquiries yet. Messages from your contact form will appear here.</p><% } %>

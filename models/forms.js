@@ -89,6 +89,13 @@ const sections = {
     },
   },
 };
+const joinRequest = {
+  name: field("Full name", "text", 80),
+  email,
+  college: field("College name", "text", 140),
+  course: field("Course of interest", "text", 120, true),
+  message: area("Message to the admin", true),
+};
 const contact = {
   name: field("Your name"),
   email,
@@ -139,4 +146,4 @@ function validate(fields, body) {
     return { error: "End date must be on or after the start date." };
   return { data };
 }
-module.exports = { sections, profile, email, password, contact, validate };
+module.exports = { sections, profile, email, password, contact, joinRequest, validate };

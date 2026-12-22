@@ -47,9 +47,11 @@ router.get("/courses/:slug/results/:id", auth.protect, learn.result);
 router.get(["/", "/trainers"], c.directory);
 router.get("/trainers/:id", c.show);
 router.get("/trainers/:id/photo", c.photo);
-router.get("/thanks", (req, res) =>
-  res.render("notice", { title: "Thank you. We received your inquiry." }),
-);
+router.get("/thanks", (req, res) => {
+  if (req.query.type === "student")
+    return res.render("notice", { title: "Student request received", studentRequest: true });
+  res.render("notice", { title: "Thank you. We received your inquiry." });
+});
 router.get("/contact", c.inquiry);
 router.post("/contact", limit(10), c.inquiry);
 const loginLimit = limit(
@@ -84,6 +86,12 @@ router.get("/manage", (req, res) =>
     : c.dashboard(req, res),
 );
 const authors = require("./controllers/authors");
+router.route("/manage/join-requests/:requestId")
+  .all(auth.admin).get(authors.students.account).post(authors.students.account);
+router.post("/manage/join-requests/:requestId/delete", auth.admin, (req, res) => {
+  db.run("DELETE FROM join_requests WHERE id=?", req.params.requestId);
+  res.redirect(303, "/manage#join-requests");
+});
 const students = require("./controllers/students");
 router.get("/manage/students", (req, res, next) =>
   req.session.role === "trainer" ? students.list(req, res) : next(),

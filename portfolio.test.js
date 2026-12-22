@@ -730,6 +730,38 @@ test("Portfolio workflows", async (t) => {
     assert.match(await guest("/"), /speaker-mobile.webp/);
     await guest("/homepage-images/speaker", 404);
   });
+  await t.test("Student join requests require admin approval", async () => {
+    const path = "/contact?type=student";
+    const applicant = client();
+    const details = { name: "Demo Applicant", college: "Test College", email: "applicant@example.org" };
+    assert.match(await applicant("/student/login"), /Request access/);
+    assert.match(await applicant("/contact"), /Join as a student/);
+    assert.match(await applicant(path), /Send join request/);
+    await applicant(path, 422, { ...details, college: "" });
+    await applicant(path, 303, details);
+    await applicant(path, 303, { ...details, name: "Duplicate" });
+    assert.equal(db.all("SELECT * FROM join_requests").length, 1);
+    assert.ok(!db.one("SELECT id FROM accounts WHERE email=?", details.email));
+    const url = "/manage/join-requests/" + db.one("SELECT id FROM join_requests").id;
+    await applicant(url, 302);
+    await trainer(url, 403);
+    assert.match(await admin("/manage"), /Demo Applicant/);
+    assert.match(await admin(url), /Test College/);
+    await admin(url, 422, { ...details, password, email: "another@example.org" });
+    await admin(url, 303, { ...details, password });
+    await admin(url, 404);
+    await applicant("/student/login");
+    await applicant("/student/login", 303, { email: details.email, password });
+    await applicant("/courses");
+    const second = client();
+    await second(path);
+    await second(path, 303, { ...details, email: "second@example.org" });
+    const decline = "/manage/join-requests/" + db.one("SELECT id FROM join_requests").id + "/delete";
+    await admin("/manage");
+    await admin(decline, 303, {});
+    assert.equal(db.all("SELECT * FROM join_requests").length, 0);
+    assert.ok(!db.one("SELECT id FROM accounts WHERE email='second@example.org'"));
+  });
   await t.test("Login and public contact emails can be updated independently", async () => {
     const path = "/manage/email", other = client();
     await other(path, 302);

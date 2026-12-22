@@ -5,11 +5,17 @@
 <%if(isContact){%><aside class="contact-panel">
 <div class="eyebrow">Contact the admin</div>
 <h1>Get in touch</h1>
-<p>Planning a workshop or need help with your account? Reach the administrator directly.</p>
+<p>Request student access, plan a workshop or contact the admin directly.</p>
 <%-include('channels')%>
 </aside><%}%>
 <div class="card editor">
-<%if(isContact){%><h2>Training inquiry</h2><%}else{%><h1><%=title%></h1><%}%><p><%=hint%></p>
+<%if(isContact){const studentForm=typeof joining!=='undefined' && joining;%>
+<div class="contact-options" role="group" aria-label="Request type">
+  <a href="/contact" <%=studentForm?'':'aria-current=page'%>>Training inquiry</a>
+  <a href="/contact?type=student" <%=studentForm?'aria-current=page':''%>>Join as a student</a>
+</div>
+<h2><%=studentForm?'Student join request':'Training inquiry'%></h2>
+<%}else{%><h1><%=title%></h1><%}%><p><%=hint%></p>
 <%if(error){%><p role="alert"><%=error%></p><%}%>
 <form method="post" class="fields"><input type="hidden" name="csrf" value="<%=csrf%>">
 <%if(fields.photo){
@@ -32,6 +38,7 @@ const preview=values.removePhoto==='yes'?'':values.upload||(/^https:\/\//.test(v
 <%if(Array.isArray(type)){%><select name="<%=name%>" required><option value="">Select</option><%for(const option of type){%><option <%=v===option?'selected':''%>><%=option%></option><%}%></select>
 <%}else if(type==='textarea'){%><textarea name="<%=name%>" maxlength="<%=f.max%>" rows="5" <%=required%>><%=v%></textarea>
 <%}else{%><input type="<%=type%>" name="<%=name%>" value="<%=type==='password'?'':v%>" <%=required%>
+<%if(name==='email' && typeof requestEmail!=='undefined' && requestEmail){%>readonly<%}%>
 <%if(name==='college'&&typeof collegeOptions!=='undefined'&&collegeOptions){%>list="schools" placeholder="Choose or enter a college"<%}%>
 <%if(type==='number'){%>min="<%=f.min%>" max="<%=f.max%>"<%}else{%>maxlength="<%=f.max%>"<%}%>
 <%if(type==='password'){%>autocomplete="new-password" minlength="12" placeholder="At least 12 characters"<%}%>

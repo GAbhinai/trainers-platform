@@ -3,13 +3,15 @@ const path = require("node:path");
 
 async function start() {
   // During cutover, serve no local accounts or writable data on Render.
-  if (process.env.RENDER && !process.env.TURSO_DATABASE_URL && !process.env.TURSO_AUTH_TOKEN) {
+  const forward = process.env.RAILWAY_SERVICE_ID && process.env.FORWARD_TO_RENDER === "yes";
+  if (forward || (process.env.RENDER && !process.env.TURSO_DATABASE_URL && !process.env.TURSO_AUTH_TOKEN)) {
+    const origin = forward ? "https://skillfolio-trainers.onrender.com" : "https://skillfolio-web-production.up.railway.app";
     const app = require("express")();
     app.get("/healthz", (req,res) => res.json({mode:"redirect", databaseReady:false}));
     app.use((req,res) => {
       res.set("Cache-Control", "no-store");
       if (req.method !== "GET" && req.method !== "HEAD") return res.sendStatus(503);
-      res.redirect(302, "https://skillfolio-web-production.up.railway.app" + req.originalUrl);
+      res.redirect(302, origin + req.originalUrl);
     });
     app.listen(process.env.PORT || 10000, "0.0.0.0");
     return;

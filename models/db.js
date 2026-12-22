@@ -3,7 +3,7 @@ const schema = require("node:fs").readFileSync(
   __dirname + "/../schema.sql",
   "utf8",
 );
-db.exec(db.cloud ? schema.replace(/^PRAGMA .*;$/gm, "") : schema);
+if (!db.cloud) db.exec(schema);
 if (
   !db
     .prepare("PRAGMA table_info(students)")

@@ -16,7 +16,11 @@ function connect(url, token) {
 }
 
 function clean(row) {
-  if (row) delete row._metadata;
+  if (row) {
+    delete row._metadata;
+    for (const key of Object.keys(row))
+      if (row[key] instanceof ArrayBuffer) row[key] = Buffer.from(row[key]);
+  }
   return row;
 }
 function adapt(driver, cloud = false) {
@@ -40,8 +44,15 @@ function open() {
     if (process.env.TEST_LIBSQL === "1") return adapt(new (require("libsql"))(":memory:"));
     return new DatabaseSync(":memory:");
   }
-  if (process.env.TURSO_DATABASE_URL || process.env.TURSO_AUTH_TOKEN || process.env.RENDER)
-    return connect(process.env.TURSO_DATABASE_URL, process.env.TURSO_AUTH_TOKEN);
+  if (process.env.TURSO_DATABASE_URL || process.env.TURSO_AUTH_TOKEN || process.env.RENDER) {
+    const db = connect(process.env.TURSO_DATABASE_URL, process.env.TURSO_AUTH_TOKEN);
+    const marker = db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='migration_status'").get();
+    if (!marker && process.env.MIGRATE_RAILWAY_VOLUME === "yes" && process.env.RAILWAY_SERVICE_ID && !process.env.RENDER)
+      require("./transfer").fromVolume(process.env.DATABASE, db);
+    if (!db.prepare("SELECT 1 FROM migration_status WHERE ready=1").get())
+      throw Error("Incomplete Turso migration. Check the source before retrying.");
+    return db;
+  }
   return new DatabaseSync(process.env.DATABASE || "portfolio.sqlite");
 }
 module.exports = { open, adapt, connect };

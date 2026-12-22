@@ -1,0 +1,20 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { DatabaseSync } = require("node:sqlite");
+const { adapt } = require("./models/storage");
+const { transfer } = require("./models/transfer");
+test("Transfer preserves IDs, password hashes and images without copying sessions or replacing data", () => {
+  const source = new DatabaseSync(":memory:");
+  const dest = adapt(new (require("libsql"))(":memory:"));
+  source.exec(require("node:fs").readFileSync(__dirname+"/schema.sql","utf8"));
+  source.exec(`INSERT INTO accounts(id,email,role,hash) VALUES(7,'sample@example.org','admin','placeholder');
+    INSERT INTO sessions VALUES ('test',7,'csrf',100000);
+    INSERT INTO homepage_images VALUES('speaker',x'001234ff','portrait','v1')`);
+  assert.equal(transfer(source,dest),2);
+  assert.equal(dest.prepare("SELECT hash FROM accounts WHERE id=7").get().hash,"placeholder");
+  assert.equal(dest.prepare("SELECT image FROM homepage_images").get().image.toString("hex"),"001234ff");
+  assert.equal(dest.prepare("SELECT count(*) AS n FROM sessions").get().n,0);
+  assert.equal(dest.prepare("SELECT ready FROM migration_status").get().ready,1);
+  assert.throws(()=>transfer(source,dest),/empty destination/);
+  source.close();
+});

@@ -521,3 +521,23 @@
 .editor.email-settings p {
   overflow-wrap: anywhere;
 }
+.trainer-admin .college-filter label { flex: 1 1 180px; min-width: 0; }
+.trainer-admin .library-title, .trainer-account .row { flex-wrap: wrap; gap: 12px; }
+.trainer-admin .card { overflow-wrap: anywhere; }
+.trainer-admin summary { cursor: pointer; font-weight: 700; }
+.trainer-account .actions { border-top: 1px solid var(--line); padding-top: 14px; gap: 20px; }
+.trainer-account .person { flex: 1 1 190px; min-width: 0; }
+@media(max-width: 600px) {
+  .trainer-admin .library-title .actions, .trainer-account .actions {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  .trainer-admin .library-title .btn, .trainer-account .actions :is(a,button) {
+    font-size: 14px; padding-inline: 4px; min-height: 44px;
+    display: flex; justify-content: center; align-items: center; white-space: normal; text-align: center;
+  }
+  .trainer-account .actions form { justify-self: center; }
+  .trainer-admin .college-filter label { flex-basis: 100%; max-width: none; }
+}

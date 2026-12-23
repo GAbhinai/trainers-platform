@@ -28,11 +28,11 @@ function notifyAdmin(type, data) {
   queue(admin.email, data.email, "New " + type, body);
 }
 
-function decision(email, approved, contact) {
-  return queue(email, contact, "Student access request update",
+function decision(email, approved, contact, role="Student") {
+  return queue(email, contact, role+" access request update",
     approved
-      ? "Your student request was approved. The admin will share your login privately. You can then sign in through Student Login."
-      : "Your student request was declined. Reply to this email if you have questions.");
+      ? "Your "+role.toLowerCase()+" request was approved. The admin will share your login privately. You can then sign in through "+role+" Login."
+      : "Your "+role.toLowerCase()+" request was declined. Reply to this email if you have questions.");
 }
 
 // Claim a single item before awaiting the provider. Delete accepted payloads.

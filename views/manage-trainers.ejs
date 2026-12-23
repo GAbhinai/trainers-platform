@@ -1,0 +1,75 @@
+<%-include('header')%>
+<%const root='/manage/trainers', link=page=>root+'?'+new URLSearchParams({q:search,city,mode,status:state,page})%>
+<section class="wrap block trainer-admin">
+  <a href="/manage">← Dashboard</a>
+  <div class="row library-title">
+    <h1>Trainers</h1>
+    <div class="actions">
+      <a class="btn" href="/manage/trainers/import">Import trainers</a>
+      <a class="btn outline" href="/manage/new">+ Add trainer</a>
+    </div>
+  </div>
+  <%if(reset){%><p class="card" role="status">Password updated. The trainer has been signed out on all devices.</p><%}%>
+  <form class="actions college-filter" role="search" action="<%=root%>">
+    <label>Find a trainer<input type="search" name="q" maxlength="80" value="<%=search%>" placeholder="Name, email, skill or title"></label>
+    <label>Location<select name="city"><option value="">All locations</option>
+      <%for(const c of cities){%><option <%=city===c?'selected':''%>><%=c%></option><%}%>
+    </select></label>
+    <label>Delivery mode<select name="mode"><option value="">All modes</option>
+      <%for(const m of modes){%><option <%=mode===m?'selected':''%>><%=m%></option><%}%>
+    </select></label>
+    <label>Status<select name="status"><option value="">All statuses</option>
+      <option value="active" <%=state==='active'?'selected':''%>>Active</option>
+      <option value="inactive" <%=state==='inactive'?'selected':''%>>Inactive</option>
+    </select></label>
+    <button class="btn">Filter</button>
+    <%if(search||state||mode||city){%><a href="<%=root%>">Clear</a><%}%>
+    <small><%=total%> <%=total===1?'trainer':'trainers'%></small>
+  </form>
+  <p>Share the <a href="/trainer/login">trainer login link</a> and each password privately.</p>
+  <details class="hub-inbox card" id="trainer-requests" <%=requests.length?'open':''%>>
+    <summary>Trainer join requests (<%=requests.length%>)</summary>
+    <%if(!requests.length){%><p>No pending requests. <a href="/contact?type=trainer">View trainer form →</a></p><%}%>
+    <%for(const item of requests){%>
+      <article>
+        <h3><%=item.name%></h3><small><%=item.email%> · <%=item.created%> UTC</small>
+        <p class="prose"><%=item.message.slice('Trainer join request\n'.length)%></p>
+        <%-include('reply',{item,kind:'inquiry'})%>
+        <div class="actions">
+          <a class="btn small" href="/manage/new?request=<%=item.id%>">Review request</a>
+          <form method="post" action="/manage/messages/<%=item.id%>/delete" data-confirm="<%=mail.enabled?'Decline this request and email the trainer?':'Decline and remove this request?'%>">
+            <input type="hidden" name="csrf" value="<%=csrf%>">
+            <input type="hidden" name="declineTrainer" value="<%=item.email%>">
+            <button class="link danger">Decline</button>
+          </form>
+        </div>
+      </article>
+    <%}%>
+  </details>
+  <%if(!total){%><p>No trainers match these filters. <a href="<%=root%>">Show all trainers</a></p><%}%>
+  <%for(const [i,t] of trainers.entries()){const base='/manage/'+t.id;%>
+    <%if(!i||trainers[i-1].city!==t.city){%><h2 class="library-title"><%=t.city%></h2><%}%>
+    <article class="card trainer-account">
+      <div class="row"><%-include('person',{t,detail:false})%>
+        <span class="hub-state <%=t.active?'is-active':''%>"><%=t.active?'Active':'Inactive'%></span>
+      </div>
+      <p><%=t.email%><%if(t.delivery_mode){%> · <%=t.delivery_mode%><%}%></p>
+      <div class="actions">
+        <a class="btn small" href="<%=base%>">Manage profile</a>
+        <a href="<%=base%>#progress">View progress</a>
+        <a href="<%=base%>/edit">Edit profile</a>
+        <a href="<%=root%>/<%=t.id%>/reset">Reset password</a>
+        <form method="post" action="<%=base%>/status" data-confirm="Change access for <%=t.name%>? This also changes public profile visibility. Learning history will be retained.">
+          <input type="hidden" name="csrf" value="<%=csrf%>"><input type="hidden" name="from" value="trainers">
+          <button class="link"><%=t.active?'Deactivate':'Activate'%></button>
+        </form>
+      </div>
+    </article>
+  <%}%>
+  <%if(pages>1){%><div class="hub-pages">
+    <%if(current>1){%><a href="<%=link(current-1)%>">← Previous</a><%}%>
+    <small>Page <%=current%> of <%=pages%></small>
+    <%if(current<pages){%><a href="<%=link(current+1)%>">Next →</a><%}%>
+  </div><%}%>
+</section>
+<%-include('footer')%>

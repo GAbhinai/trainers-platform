@@ -1,6 +1,6 @@
 <%-include('header')%>
 <section class="wrap block rankings bulk-students">
-  <a href="/manage#trainers">← Manage trainers</a>
+  <a href="/manage/trainers">← Manage trainers</a>
   <h1><%=created?'Trainers added':rows.length?'Review trainers':'Import trainers'%></h1>
   <%if(created){%>
     <p role="status"><%=rows.length%> trainer accounts created. Their profiles are now public.</p>

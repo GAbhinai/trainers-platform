@@ -173,8 +173,18 @@ router.route("/manage/library/:id/delete").all(auth.admin).get(library.remove).p
 router.use("/manage", (req, res, next) =>
   req.session.role === "author" ? res.sendStatus(403) : next(),
 );
+router.get("/manage/trainers", auth.admin, c.trainers);
+router.route("/manage/trainers/:id/reset").all(auth.admin,c.owner).get(c.resetTrainer).post(c.resetTrainer);
 router.route("/manage/new").all(auth.admin).get(c.edit).post(c.edit);
 router.post("/manage/messages/:mid/delete", auth.admin, (req, res) => {
+  if (req.body.declineTrainer) {
+    db.transaction(()=>{
+      const item = db.one("DELETE FROM inquiries WHERE id=? AND email=? AND instr(message,?)=1 RETURNING email",
+        req.params.mid, req.body.declineTrainer,"Trainer join request\n");
+      if (item) mail.decision(item.email,false,res.locals.contactEmail,"Trainer");
+    });
+    return res.redirect(303,"/manage/trainers#trainer-requests");
+  }
   db.run("DELETE FROM inquiries WHERE id=?", req.params.mid);
   res.redirect(303, "/manage#inbox");
 });

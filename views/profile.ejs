@@ -1,7 +1,7 @@
 <%-include('header')%><%const base='/manage/'+t.id%>
 <section class="tint profile-top"><div class="wrap block">
 <%if(!editing){%><a class="profile-return" href="/trainers">← All trainers</a>
-<%}else if(user.role==='admin'){%><a class="profile-return" href="/manage#trainers">← Manage trainers</a><%}%>
+<%}else if(user.role==='admin'){%><a class="profile-return" href="/manage/trainers">← Manage trainers</a><%}%>
 <div class="row"><%-include('person',{t,detail:true})%>
 <div class="actions"><%if(editing){%>
 <%if(user.role==='trainer'){%><a class="btn outline" href="/manage/students"><svg><use href="#person"/></svg>Students</a><%}%>

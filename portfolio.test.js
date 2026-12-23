@@ -976,6 +976,32 @@ test("Portfolio workflows", async (t) => {
     await admin(path,422,create(rows));
     await admin("/manage");
   });
+  await t.test("Trainer administration filters, request approval, progress and password reset",async()=>{
+    const path="/manage/trainers";
+    await guest(path,302);
+    await trainer(path,403);
+    await trainer(path+"/2/reset",403);
+    const list=await admin(path+"?city=Pune&mode=Online&q=Asha&status=active");
+    assert.match(list,/asha@demo.org/);
+    assert.doesNotMatch(list,/kiran@demo.org/);
+    assert.match(list,/View progress/);
+    const applicant=db.one("SELECT * FROM inquiries WHERE email='mira@example.org' LIMIT 1");
+    const review="/manage/new?request="+applicant.id;
+    assert.match(await admin(review),/Approve and create account/);
+    const fields={...profile,email:applicant.email,requestCreated:applicant.created};
+    await admin(review,409,{...fields,email:"other@example.org"});
+    await admin(review,303,fields);
+    await admin(review,404);
+    const id=db.one("SELECT id FROM accounts WHERE email=?",applicant.email).id;
+    const reset=path+"/"+id+"/reset";
+    await admin(reset);
+    await admin(reset,422,{password:"short"});
+    await admin(reset,303,{password:password+"new"});
+    const account=client();
+    await account("/trainer/login");
+    await account("/trainer/login",303,{email:applicant.email,password:password+"new"});
+    await admin(path);
+  });
   await t.test("Deactivation, reactivation and logout", async () => {
     await admin("/manage/2/status", 303, {});
     const inactive = await admin("/manage?status=inactive&q=updated&page=99");

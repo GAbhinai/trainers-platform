@@ -1,7 +1,7 @@
 <%-include('header')%>
 <%
 const metrics = [
-  ['person','Trainers',stats.trainers,stats.active+' active · '+(stats.trainers-stats.active)+' inactive','#trainers'],
+  ['person','Trainers',stats.trainers,stats.active+' active · '+(stats.trainers-stats.active)+' inactive','/manage/trainers'],
   ['cap','Students',stats.students,stats.colleges+' '+(stats.colleges===1?'college':'colleges'),'/manage/students'],
   ['book','Published courses',stats.published,stats.drafts+' unpublished','/manage/library'],
   ['mail','Inquiries',messages.length+requests.length,requests.length+' student requests','#join-requests']
@@ -10,6 +10,8 @@ const links = [
   ['case','Website settings','/manage/website'],
   ['mail','Email settings','/manage/email'],
   ['cap','Student join requests ('+requests.length+')','#join-requests'],
+  ['person','Trainer join requests ('+messages.filter(m=>m.message.startsWith('Trainer join request\n')).length+')','/manage/trainers#trainer-requests'],
+  ['person','Manage trainers','/manage/trainers'],
   ['cap','Manage students','/manage/students'],
   ['person','Add student','/manage/students/new'],
   ['upload','Import trainers','/manage/trainers/import'],
@@ -49,7 +51,7 @@ const url = page => '/manage?'+new URLSearchParams({q:search,status:state,page})
   </div>
   <div class="hub-layout">
     <section class="hub-panel" id="trainers">
-      <div class="hub-section"><h2>Manage trainers</h2><small><%=total%> <%=search||state?'matching':'total'%></small></div>
+      <div class="hub-section"><h2>Manage trainers</h2><a href="/manage/trainers">View all (<%=total%>) →</a></div>
       <a class="btn small outline" href="/manage/trainers/import"><svg aria-hidden="true"><use href="#upload"/></svg>Import trainers</a>
       <form class="hub-filter" action="/manage#trainers" role="search">
         <input type="search" name="q" aria-label="Search trainers by name, email, skill, location or title" value="<%=search%>" maxlength="80" placeholder="Search trainers, skills or city">
@@ -131,7 +133,8 @@ const url = page => '/manage?'+new URLSearchParams({q:search,status:state,page})
         <small><a href="mailto:<%=encodeURIComponent(m.email).replace('%40','@')%>"><%=m.email%></a> · <%=m.created%> UTC</small>
         <p class="prose"><%=m.message%></p>
         <%-include('reply',{item:m,kind:'inquiry'})%>
-        <%-include('delete',{url:'/manage/messages/'+m.id})%>
+        <%if(m.message.startsWith('Trainer join request\n')){%><a href="/manage/trainers#trainer-requests">Review trainer requests →</a>
+        <%}else{%><%-include('delete',{url:'/manage/messages/'+m.id})%><%}%>
       </article>
     <% } %>
   </section>

@@ -73,6 +73,33 @@ function owner(req, res, next) {
   if (!req.trainer) return missing(res);
   next();
 }
+function trainers(req,res) {
+  res.render("manage-trainers", {
+    title: "Trainers",
+    reset: req.query.reset === "1",
+    requests: db.all("SELECT * FROM inquiries WHERE instr(message,?)=1 ORDER BY id DESC","Trainer join request\n"),
+    mail: mail.status(),
+    ...require("../models/dashboard").roster(req.query),
+  });
+}
+function resetTrainer(req,res) {
+  const t = req.trainer;
+  return form(req,res,{
+    title:"Reset trainer password", fields:{password}, authorAccount:"trainer",
+    hint:"Set a new password for " + t.name + ". This signs the trainer out on all devices.",
+    submit:"Reset password", back:"/manage/trainers",
+  }, async data => {
+    const replacement = await hash(data.password);
+    return db.transaction(()=>{
+      const result = db.run(`UPDATE accounts SET hash=? WHERE id=? AND role='trainer'
+        AND EXISTS (SELECT 1 FROM sessions WHERE token=? AND account=? AND expires>?)`,
+        replacement,t.id,req.session.token,req.session.account,Date.now());
+      if (!result.changes) return "/admin/login";
+      db.run("DELETE FROM sessions WHERE account=?",t.id);
+      return "/manage/trainers?reset=1";
+    });
+  });
+}
 function toggle(req, res) {
   const id = req.trainer.id;
   db.transaction(() => {
@@ -83,7 +110,7 @@ function toggle(req, res) {
     );
     db.run("DELETE FROM sessions WHERE account=?", id);
   });
-  res.redirect(303, "/manage");
+  res.redirect(303, req.body.from === "trainers" ? "/manage/trainers" : "/manage");
 }
 async function form(req, res, options, commit) {
   const { fields, values = {} } = options;
@@ -141,6 +168,14 @@ function savePortrait(id, image, remove) {
 async function edit(req, res) {
   const t = req.trainer;
   const admin = req.session.role === "admin";
+  const reviewing = !t && admin && req.query.request !== undefined;
+  const applicant = reviewing && db.one(
+    "SELECT * FROM inquiries WHERE id=? AND instr(message,?)=1",
+    String(req.query.request), "Trainer join request\n");
+  if (reviewing && !applicant) return missing(res);
+  if (applicant && req.method === "POST" &&
+      (req.body.email !== applicant.email || req.body.requestCreated !== applicant.created))
+    return res.status(409).render("notice",{title:"Request changed. Please review it again."});
   const fields = { ...profile };
   let image, photoError;
   const upload = req.body?.upload;
@@ -182,13 +217,16 @@ async function edit(req, res) {
     req,
     res,
     {
-      title: t ? "Edit profile" : "Add trainer",
+      title: applicant ? "Review trainer request" : t ? "Edit profile" : "Add trainer",
       currentPhoto: t?.portrait || "",
       photoError,
       fields,
-      values,
-      back: t ? "/manage/" + t.id : "/manage",
-      hint: "Profile details are public. Email and password stay private.",
+      values: applicant ? {name:applicant.name,email:applicant.email} : values,
+      back: t ? "/manage/" + t.id : "/manage/trainers",
+      ...(applicant ? {requestEmail:applicant.email, applicant, submit:"Approve and create account"} : {}),
+      ...(!t ? {authorAccount:"trainer"} : {}),
+      hint: "Profile details are public. Email and password stay private." +
+        (applicant ? " Verify the applicant before approval. " + (mail.enabled()?"Approval sends an email without the password.":"Email delivery is off.") : ""),
     },
     async ({ email, password, ...details }) => {
       const credentials = {};
@@ -204,6 +242,12 @@ async function edit(req, res) {
         )
           throw new Error("Expired");
         if (!t) {
+          if (applicant) {
+            const removed = db.run("DELETE FROM inquiries WHERE id=? AND email=? AND message=? AND created=?",
+              applicant.id, applicant.email, applicant.message, applicant.created);
+            if (!removed.changes) return "/manage/trainers";
+            mail.decision(email, true, res.locals.contactEmail, "Trainer");
+          }
           const id = db.save("accounts", { ...credentials, role: "trainer" });
           db.save("trainers", { ...details, id });
           savePortrait(id, image, false);
@@ -307,6 +351,7 @@ function inquiry(req, res) {
   );
 }
 module.exports = {
+  trainers, resetTrainer,
   directory,
   photo,
   show,

@@ -6,7 +6,7 @@
   <div class="wrap block">
     <div class="card editor login <%=role%>">
       
-      <a href="/login" class="switch-account">← All login options</a>
+      <a href="/login" class="switch-account"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> All login options</a>
       <h1><%=title%></h1>
       <p><%=!role?'Sign in to access your dashboard.':role==='student'?'Open your courses, take tests and check your leaderboard rank.':role==='author'?'Create lessons, add questions and publish courses.':role==='admin'?'Manage trainer accounts and training inquiries.':'Update your profile, courses and work history.'%></p>
       <%if(error){%><p role="alert"><%=error%></p><%}%>

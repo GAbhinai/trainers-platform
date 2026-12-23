@@ -1,7 +1,7 @@
 <%-include('header')%>
 <section class="wrap block rankings student-report">
 <%if(!student){%>
-  <a href="/manage">← Dashboard</a>
+  <a href="/manage"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> Dashboard</a>
   <h1>Students</h1>
   <p>View active students and their progress in published courses.</p>
   <form class="actions" role="search" action="/manage/students">
@@ -14,12 +14,12 @@
   <table><thead><tr><th>Student</th><th>Lessons done</th><th>Test attempts</th></tr></thead>
     <tbody><%for(const [i,s] of students.entries()){%>
       <%if(!i||students[i-1].college!==s.college){%><tr class="mine"><th colspan="3"><%=s.college||'Unassigned'%></th></tr><%}%>
-      <tr><th scope="row"><a href="/manage/students/<%=s.id%>"><%=s.name%> →</a><small>Student #<%=s.id%></small></th><td><%=s.lessons%></td><td><%=s.attempts%></td></tr>
+      <tr><th scope="row"><a href="/manage/students/<%=s.id%>"><%=s.name%> <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></a><small>Student #<%=s.id%></small></th><td><%=s.lessons%></td><td><%=s.attempts%></td></tr>
     <%}%></tbody>
   </table>
   <%}else{%><p><%=q?'No students match that name.':'No active students yet.'%></p><%}%>
 <%}else{%>
-  <a href="/manage/students">← All students</a>
+  <a href="/manage/students"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> All students</a>
   <h1><%=student.name%></h1>
   <small>Student #<%=student.id%> · <%=student.college||'Unassigned'%> · <%=student.active?'Active':'Inactive'%></small>
   <div class="metrics">

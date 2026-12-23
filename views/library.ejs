@@ -1,6 +1,6 @@
 <%-include('header')%>
 <section class="wrap block">
-  <%if(user.role==='admin'){%><div class="actions"><a href="/manage">← Dashboard</a><a href="/manage/authors">Course authors</a><a href="/manage/activity">Activity history</a></div><%}else{%><div class="eyebrow">Course author</div><%}%>
+  <%if(user.role==='admin'){%><div class="actions"><a href="/manage"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> Dashboard</a><a href="/manage/authors">Course authors</a><a href="/manage/activity">Activity history</a></div><%}else{%><div class="eyebrow">Course author</div><%}%>
   <div class="row library-title"><h1><%=user.role==='admin'?'Shared courses':'My courses'%></h1><a class="btn" href="/manage/library/new">+ Add course</a></div>
   <p>Published courses appear in the <a href="/courses">course library</a> for all current and future trainers and students. Visitors can practice without saving results.</p>
   <%if(user.role==='admin'){%><p>Unpublish to hide a course and keep progress. Delete to remove it permanently. <a href="#built-in">Jump to built-in courses ↓</a></p><%}%>

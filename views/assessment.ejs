@@ -1,6 +1,6 @@
 <%-include('header')%>
 <section class="tint"><div class="wrap block quiz">
-  <a href="<%=base%>">← Back to lessons</a>
+  <a href="<%=base%>"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> Back to lessons</a>
   <%if(editUrl){%><a class="btn small" href="<%=editUrl%>?questions=1">Edit questions</a><%}%>
   <h1><%=course.title%></h1>
   <h3>Skill test · <%=course.questions.length%> <%=course.questions.length===1?"question":"questions"%></h3>

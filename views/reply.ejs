@@ -11,6 +11,6 @@
     </form>
   <%}else{%>
     <p>Automatic email is not configured. Send your reply from your own email app.</p>
-    <a href="mailto:<%=encodeURIComponent(item.email).replace('%40','@')%>?subject=Response%20to%20your%20request">Open email app ↗</a>
+    <a href="mailto:<%=encodeURIComponent(item.email).replace('%40','@')%>?subject=Response%20to%20your%20request">Open email app <svg class="nav-glyph" aria-hidden="true"><use href="#external-link"/></svg></a>
   <%}%>
 </details>

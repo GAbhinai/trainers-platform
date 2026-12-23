@@ -163,3 +163,12 @@ body .admin-space {background:var(--canvas)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* Navigation icons inherit the link colour in either theme. */
+svg.nav-glyph {width:1.15em;height:1.15em;vertical-align:-.21em;stroke-width:2;flex:none}
+svg.go-back {transform:rotate(180deg)}
+.bar .portals .btn svg,.studio .publish svg,.login button.btn svg,.heading .link svg,.feature-actions a svg {display:inline-block}
+@media(max-width:480px){
+  .bar .portals a.btn,.feature-actions a,.studio .publish .btn {gap:5px;padding-inline:7px}
+  .bar .portals a.btn svg,.feature-actions a svg,.studio .publish svg {width:15px;height:15px}
+}

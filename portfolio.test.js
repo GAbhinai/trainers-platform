@@ -77,7 +77,7 @@ test("Portfolio workflows", async (t) => {
       assert.ok(page.includes('action="' + url + '"'));
       assert.match(page, /All login options/);
     }
-    assert.match(await guest("/"), /href="\/login">Login<\/a>/);
+    assert.match(await guest("/"), /href="\/login">Login <svg[^>]+><use href="#sign-in"\/><\/svg><\/a>/);
     const appearance = await guest("/courses");
     assert.match(appearance, /id="appearance-toggle"/);
     assert.doesNotMatch(appearance, /appearance-options|system-mode|data-mode=/);

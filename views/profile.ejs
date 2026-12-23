@@ -1,7 +1,7 @@
 <%-include('header')%><%const base='/manage/'+t.id%>
 <section class="tint profile-top"><div class="wrap block">
-<%if(!editing){%><a class="profile-return" href="/trainers">← All trainers</a>
-<%}else if(user.role==='admin'){%><a class="profile-return" href="/manage/trainers">← Manage trainers</a><%}%>
+<%if(!editing){%><a class="profile-return" href="/trainers"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> All trainers</a>
+<%}else if(user.role==='admin'){%><a class="profile-return" href="/manage/trainers"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> Manage trainers</a><%}%>
 <div class="row"><%-include('person',{t,detail:true})%>
 <div class="actions"><%if(editing){%>
 <%if(user.role==='trainer'){%><a class="btn outline" href="/manage/students"><svg><use href="#person"/></svg>Students</a><%}%>
@@ -12,7 +12,7 @@
 <%if(t.portfolio||t.linkedin||t.instagram){%>
 <div class="actions profile-links">
   <%for(const [field,label] of [['portfolio','Portfolio'],['linkedin','LinkedIn'],['instagram','Instagram']]){if(t[field]){%>
-  <a href="<%=t[field]%>" target="_blank" rel="noopener noreferrer" class="link"><%=label%> <span aria-hidden="true">↗</span></a>
+  <a href="<%=t[field]%>" target="_blank" rel="noopener noreferrer" class="link"><%=label%> <svg class="nav-glyph" aria-hidden="true"><use href="#external-link"/></svg></a>
   <%}}%>
 </div>
 <%}%>
@@ -25,7 +25,7 @@
 <%}%>
 </div></section><div class="wrap records">
 <%if(editing){%>
-<section id="progress"><div class="row"><h2>Learning progress</h2><a href="/courses">Browse courses →</a></div>
+<section id="progress"><div class="row"><h2>Learning progress</h2><a href="/courses">Browse courses <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></a></div>
 <p>Only the trainer and administrator can see this summary.</p>
 <div class="metrics">
 <%for(const [label,count] of [['Lessons done',learning.reduce((n,c)=>n+c.done.length,0)],['Courses finished',learning.filter(c=>c.done.length===c.lessons.length).length],['Test attempts',learning.reduce((n,c)=>n+c.attempts,0)]]){%>
@@ -33,7 +33,7 @@
 <%}%>
 </div>
 <%const nextCourse=learning.find(c=>c.done.length&&c.done.length<c.lessons.length);if(nextCourse&&user.role==='trainer'){%>
-<a class="link" href="/courses/<%=nextCourse.slug%>">Continue <%=nextCourse.title%> →</a>
+<a class="link" href="/courses/<%=nextCourse.slug%>">Continue <%=nextCourse.title%> <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></a>
 <%}%>
 <details class="chapter"><summary>Course details (<%=learning.length%>)</summary>
 <%for(const c of learning){%>
@@ -46,7 +46,7 @@
  const url=base+'/'+kind
  if(!editing&&!history[kind].length)continue%>
 <section id="<%=kind%>"><div class="row"><h2><%=kind==='courses'?'Courses offered':section.label%></h2><%if(editing){%><a class="link" href="<%=url%>/new">+ Add <%=kind==='courses'?'profile offering':section.item%></a><%}%></div>
-<%if(editing&&kind==='courses'&&user.role==='admin'){%><p>These offerings describe what this trainer teaches. <a href="/manage/library/new">Add a shared course for all trainers →</a></p><%}%>
+<%if(editing&&kind==='courses'&&user.role==='admin'){%><p>These offerings describe what this trainer teaches. <a href="/manage/library/new">Add a shared course for all trainers <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></a></p><%}%>
 <%if(editing&&kind==='courses'){%><p>Fields to collect · <%=Object.values(section.fields).map(f=>f.label).join(', ')%>.</p><%}%>
 <%for(const item of history[kind]){const [key,...keys]=Object.keys(section.fields)%>
 <article class="card"><div class="row"><h3><%=item[key]%></h3>

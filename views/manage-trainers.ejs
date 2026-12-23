@@ -1,7 +1,7 @@
 <%-include('header')%>
 <%const root='/manage/trainers', link=page=>root+'?'+new URLSearchParams({q:search,city,mode,status:state,page})%>
 <section class="wrap block trainer-admin">
-  <a href="/manage">← Dashboard</a>
+  <a href="/manage"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> Dashboard</a>
   <div class="row library-title">
     <h1>Trainers</h1>
     <div class="actions">
@@ -29,7 +29,7 @@
   <p>Share the <a href="/trainer/login">trainer login link</a> and each password privately.</p>
   <details class="hub-inbox card" id="trainer-requests" <%=requests.length?'open':''%>>
     <summary>Trainer join requests (<%=requests.length%>)</summary>
-    <%if(!requests.length){%><p>No pending requests. <a href="/contact?type=trainer">View trainer form →</a></p><%}%>
+    <%if(!requests.length){%><p>No pending requests. <a href="/contact?type=trainer">View trainer form <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></a></p><%}%>
     <%for(const item of requests){%>
       <article>
         <h3><%=item.name%></h3><small><%=item.email%> · <%=item.created%> UTC</small>
@@ -67,9 +67,9 @@
     </article>
   <%}%>
   <%if(pages>1){%><div class="hub-pages">
-    <%if(current>1){%><a href="<%=link(current-1)%>">← Previous</a><%}%>
+    <%if(current>1){%><a href="<%=link(current-1)%>"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> Previous</a><%}%>
     <small>Page <%=current%> of <%=pages%></small>
-    <%if(current<pages){%><a href="<%=link(current+1)%>">Next →</a><%}%>
+    <%if(current<pages){%><a href="<%=link(current+1)%>">Next <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></a><%}%>
   </div><%}%>
 </section>
 <%-include('footer')%>

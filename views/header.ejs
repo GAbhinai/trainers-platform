@@ -4,7 +4,7 @@
 <script src="/appearance.js?v=2"></script>
 <link rel="icon" href="/mark.svg?v=2">
 <link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=15">
+<link rel="stylesheet" href="/style.css?v=16">
 <link rel="stylesheet" href="/learning.css?v=5">
 <link rel="stylesheet" href="/studio.css?v=4">
 <%if(path.replace(/\/$/,'').endsWith('/login')){%><link rel="stylesheet" href="/login.css?v=2"><%}%>
@@ -12,10 +12,12 @@
 <%if(user?.role==='admin' && path.startsWith('/manage')){%><link rel="stylesheet" href="/admin.css?v=5"><%}%>
 <link rel="stylesheet" href="/appearance.css?v=2">
 <%if(path.startsWith('/trainers') || /^\/manage\/\d+\/?$/.test(path)){%><link rel="stylesheet" href="/trainers.css?v=1"><%}%>
-<link rel="stylesheet" href="/mobile.css?v=1">
-<link rel="stylesheet" href="/design.css?v=1">
+<link rel="stylesheet" href="/mobile.css?v=2">
+<link rel="stylesheet" href="/design.css?v=2">
 <script type="module" src="/site.js?v=13"></script></head>
 <body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="defs" aria-hidden="true">
+<symbol id="external-link" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"/></symbol>
+<symbol id="sign-in" viewBox="0 0 24 24"><path d="M14 3h6v18h-6M3 12h12m-5-5 5 5-5 5"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
 <symbol id="pencil" viewBox="0 0 24 24"><path d="M4 16 17 3l4 4-13 13-5 1zM14 6l4 4"/></symbol>
@@ -46,7 +48,7 @@
   </button>
 </div>
 <%if(!user){%>
-  <a class="btn small" href="/login">Login</a>
+  <a class="btn small" href="/login">Login <svg class="nav-glyph" aria-hidden="true"><use href="#sign-in"/></svg></a>
 <%}else{%>
   <%if(!studentView){%><a class="btn small" href="/manage"><svg><use href="#person"/></svg>Dashboard</a><%}%>
   <form id="logout" method="post" action="/logout"><input type="hidden" name="csrf" value="<%=csrf%>"><button class="link">Log out</button></form>

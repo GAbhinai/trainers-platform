@@ -1,6 +1,6 @@
 <%-include('header')%>
 <section class="tint"><div class="wrap block quiz">
-  <a href="/courses">← All courses</a>
+  <a href="/courses"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> All courses</a>
   <h1><%=course.title%></h1>
   <div class="card">
     <div class="eyebrow"><%=result.passed?'Passed':'Keep practicing'%></div>
@@ -8,7 +8,7 @@
     <p><%=trainer?'Score saved to your learning history.':'Practice result. This score was not saved.'%> The passing score is 80%.</p>
     <div class="actions"><%if(typeof canRetry==='undefined'||canRetry){%><a class="btn small" href="<%=base%>/test">Retake test</a><%}%><a href="<%=base%>?lesson=1">Review lessons</a></div>
   </div>
-  <%if(user?.role==='student'){%><a class="link" href="/leaderboard?course=<%=course.slug%>">View course leaderboard →</a><%}%><h2>Answer review</h2>
+  <%if(user?.role==='student'){%><a class="link" href="/leaderboard?course=<%=course.slug%>">View course leaderboard <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></a><%}%><h2>Answer review</h2>
   <%course.questions.forEach((q,i)=>{const correct=result.answers[i]===q.correct%>
   <article class="card">
     <strong class="<%=correct?'right':'danger'%>"><%=correct?'✓ Correct':'Incorrect'%></strong>

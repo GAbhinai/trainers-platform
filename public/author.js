@@ -3,7 +3,7 @@ const panels = [...form.querySelectorAll(".panel")];
 const steps = [...form.querySelectorAll("[data-step]")];
 const back = document.querySelector("#back-step"),
   next = document.querySelector("#next-step");
-const labels = ["Next: Lessons →", "Next: Questions →"];
+const labels = ["Next: Lessons", "Next: Questions"];
 const editing = document.getElementById("publish").dataset.editing === "true";
 let step = 0,
   dirty = false;
@@ -16,7 +16,7 @@ function show(index, scroll = true) {
   );
   back.hidden = step === 0;
   next.hidden = step === 2;
-  next.textContent = labels[step] || "";
+  next.querySelector("span").textContent = labels[step] || "";
   document.getElementById("publish").hidden = !editing && step !== 2;
   if (scroll) form.scrollIntoView({ block: "start" });
 }

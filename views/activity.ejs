@@ -1,6 +1,6 @@
 <%-include('header')%>
 <section class="wrap block">
-  <a href="/manage/library">← Shared courses</a>
+  <a href="/manage/library"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> Shared courses</a>
   <div class="row library-title"><h1>Course activity</h1><a href="<%=id?'/manage/activity':'/manage/authors'%>"><%=id?'All activity':'Course authors'%></a></div>
   <p>Author and admin changes are listed newest first. Times are shown in India Standard Time.</p>
   <%if(!events.length){%><p>No activity recorded yet.</p><%}%>

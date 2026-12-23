@@ -2,11 +2,11 @@
 <section class="tint access">
   <div class="wrap block">
     <div class="card editor login email-settings">
-      <a href="/manage">← Dashboard</a>
+      <a href="/manage"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> Dashboard</a>
       <h1>Email settings</h1>
       <%if(error){%><p role="alert"><%=error%></p><%}%>
       <%if(saved==='login'){%><p role="status">Login email updated. Other sessions have been signed out.</p><%}%>
-      <%if(saved==='contact'){%><p role="status">Public email updated. <a href="/contact">View contact page →</a></p><%}%>
+      <%if(saved==='contact'){%><p role="status">Public email updated. <a href="/contact">View contact page <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></a></p><%}%>
       <h2>Request notifications</h2>
       <%if(mailEnabled){%>
         <p>New trainer and student requests go to <strong><%=loginEmail%></strong>. Use Reply by email on the dashboard to respond. Applicants can reply to <%=contactEmail%>.</p>

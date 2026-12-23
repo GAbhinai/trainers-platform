@@ -102,14 +102,14 @@
     <%}%>
     <%if(!user){%><p class="save-note"><a href="/login">Sign in</a> to save your progress.</p><%}%>
     <div class="row lesson-end">
-      <%if(number>1){%><a href="<%=base%>?lesson=<%=number-1%>">← Previous lesson</a><%}%>
+      <%if(number>1){%><a href="<%=base%>?lesson=<%=number-1%>"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> Previous lesson</a><%}%>
       <%if(trainer&&!course.done.includes(number)){%>
       <form method="post" action="<%=base%>/complete">
         <input type="hidden" name="revision" value="<%=course.revision||0%>"><input type="hidden" name="csrf" value="<%=csrf%>"><input type="hidden" name="lesson" value="<%=number%>">
         <button class="btn"><%=course.done.length===course.lessons.length-1?(course.questions.length?'Complete & take test':'Complete course'):'Complete & continue'%> <svg><use href="#arrow"/></svg></button>
       </form>
-      <%}else if(number<course.lessons.length){%><a class="btn" href="<%=base%>?lesson=<%=number+1%>">Next lesson →</a>
-      <%}else if(course.questions.length){%><a class="btn" href="<%=base%>/test">Take skill test →</a><%}else{%><a class="btn" href="/courses">All courses →</a><%}%>
+      <%}else if(number<course.lessons.length){%><a class="btn" href="<%=base%>?lesson=<%=number+1%>">Next lesson <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <%}else if(course.questions.length){%><a class="btn" href="<%=base%>/test">Take skill test <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></a><%}else{%><a class="btn" href="/courses">All courses <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></a><%}%>
     </div>
   </section>
 </div>

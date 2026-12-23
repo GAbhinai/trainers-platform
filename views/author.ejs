@@ -1,6 +1,6 @@
 <%-include('header')%>
 <section class="tint"><div class="wrap block studio">
-  <a href="/manage/library">← My course library</a>
+  <a href="/manage/library"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> My course library</a>
   <div class="row library-title"><h1><%=title%></h1><button type="button" id="preview" class="btn small outline">Preview course</button></div>
   <%if(error){%><p role="alert"><%=error%></p><%}%>
   <form method="post" class="author" id="course-editor">
@@ -42,14 +42,14 @@
       </section>
     <%}%>
     <div class="row publish">
-      <button type="button" id="back-step" class="link">← Back</button>
+      <button type="button" id="back-step" class="link"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> Back</button>
       <a href="/manage/library">Cancel</a>
-      <button type="button" id="next-step" class="btn">Next →</button>
+      <button type="button" id="next-step" class="btn"><span>Next</span> <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></button>
       <button id="publish" class="btn" data-editing="<%=editing%>"><%=editing?'Save changes':'Publish course'%> <svg><use href="#arrow"/></svg></button>
     </div>
     <small id="publication"><%=editing&&!values.published&&values.id?'This course stays hidden until an admin publishes it.':'Published content is immediately visible to everyone.'%></small>
   </form>
   <dialog id="course-preview"><form method="dialog"><button class="btn small outline">Close preview</button></form><section></section></dialog>
 </div></section>
-<script src="/import.js" defer></script><script src="/author.js?v=4" defer></script>
+<script src="/import.js" defer></script><script src="/author.js?v=5" defer></script>
 <%-include('footer')%>

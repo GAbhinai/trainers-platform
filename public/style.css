@@ -297,12 +297,6 @@ nav a.active:after {
   font-size: 14px;
   white-space: nowrap;
 }
-.portals a[href="/login"]:after {
-  content: "↗";
-  font-size: 19px;
-  font-weight: 500;
-  line-height: 1;
-}
 .portals .btn {
   padding-inline: 23px;
 }

@@ -1,6 +1,6 @@
 <%-include('header')%>
 <%const root=student?"/manage/students":"/manage/authors"%><section class="wrap block">
-  <a href="/manage">← Dashboard</a>
+  <a href="/manage"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> Dashboard</a>
   <div class="row library-title"><h1><%=title%></h1><div class="actions"><%if(student){%><a class="btn" href="/manage/students/import">Import students</a><%}%><a class="btn outline" href="<%=root%>/new">+ Add <%=student?"student":"author"%></a></div></div>
   <%if(student){%><form class="actions college-filter" action="/manage/students" role="search">
     <label>Find a student<input type="search" name="q" value="<%=q%>" maxlength="80" placeholder="Name or email"></label>
@@ -9,7 +9,7 @@
     <small><%=authors.length%> <%=authors.length===1?'student':'students'%></small></form><%}%>
   <%if(student){%><p>Share the <a href="/student/login">student login link</a> and each password privately. Students see only courses and the leaderboard.</p><%if(!authors.length){%><p><%=q || selected!==null?'No students match these filters.':'No student accounts yet.'%></p><%}%><%}else{%>
   <p>Give each author their own login. Share the <a href="/author/login">course author login link</a> and credentials privately. Passwords cannot be displayed again.</p>
-  <div class="actions"><a href="/manage/activity">Activity history →</a><a href="/manage/library">Shared courses →</a></div>
+  <div class="actions"><a href="/manage/activity">Activity history <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></a><a href="/manage/library">Shared courses <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></a></div>
   <%if(!authors.length){%><article class="card"><h3>No authors yet</h3><p>Add your first author to let someone publish lessons without giving them admin access.</p></article><%}%>
   <%}%><%for(const [index,person] of authors.entries()){const base=root+'/'+person.id%>
   <%if(student&&(!index||authors[index-1].college!==person.college)){%><h2 class="library-title"><%=person.college||'Unassigned'%></h2><%}%>

@@ -50,7 +50,7 @@ const url = page => '/manage?'+new URLSearchParams({q:search,status:state,page})
   </div>
   <div class="hub-layout">
     <section class="hub-panel" id="trainers">
-      <div class="hub-section"><h2>Manage trainers</h2><a href="/manage/trainers">View all (<%=total%>) →</a></div>
+      <div class="hub-section"><h2>Manage trainers</h2><a href="/manage/trainers">View all (<%=total%>) <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></a></div>
       <form class="hub-filter" action="/manage#trainers" role="search">
         <input type="search" name="q" aria-label="Search trainers by name, email, skill, location or title" value="<%=search%>" maxlength="80" placeholder="Search trainers, skills or city">
         <select name="status" aria-label="Trainer status">
@@ -78,9 +78,9 @@ const url = page => '/manage?'+new URLSearchParams({q:search,status:state,page})
         </article>
       <% } %>
       <% if(pages>1){ %><div class="hub-pages">
-        <% if(current>1){ %><a href="<%=url(current-1)%>">← Previous</a><% } %>
+        <% if(current>1){ %><a href="<%=url(current-1)%>"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> Previous</a><% } %>
         <small>Page <%=current%> of <%=pages%></small>
-        <% if(current<pages){ %><a href="<%=url(current+1)%>">Next →</a><% } %>
+        <% if(current<pages){ %><a href="<%=url(current+1)%>">Next <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></a><% } %>
       </div><% } %>
     </section>
     <aside class="hub-panel hub-links" aria-label="Administration shortcuts">
@@ -93,7 +93,7 @@ const url = page => '/manage?'+new URLSearchParams({q:search,status:state,page})
   <%if(queued){%><p class="card" role="status">Reply queued for email delivery.</p><%}%>
   <%if(!mail.enabled || mail.failed || mail.pending){%>
     <div class="card">
-      <%if(!mail.enabled){%>Automatic email is off. <a href="/manage/email">View email setup →</a>
+      <%if(!mail.enabled){%>Automatic email is off. <a href="/manage/email">View email setup <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></a>
       <%}else{%><%=mail.pending%> queued · <%=mail.failed%> failed
         <%if(mail.failed){%><form method="post" action="/manage/mail/retry">
           <input type="hidden" name="csrf" value="<%=csrf%>">
@@ -104,7 +104,7 @@ const url = page => '/manage?'+new URLSearchParams({q:search,status:state,page})
   <%}%>
   <section class="hub-panel hub-inbox" id="join-requests">
     <div class="hub-section"><h2>Student join requests</h2><small><%=requests.length%> pending</small></div>
-    <%if(!requests.length){%><p class="hub-empty">No pending requests. <a href="/contact?type=student">View student form →</a></p><%}%>
+    <%if(!requests.length){%><p class="hub-empty">No pending requests. <a href="/contact?type=student">View student form <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></a></p><%}%>
     <%for(const item of requests){const url='/manage/join-requests/'+item.id;%>
       <article>
         <h3><%=item.name%> · <%=item.college%></h3>
@@ -131,7 +131,7 @@ const url = page => '/manage?'+new URLSearchParams({q:search,status:state,page})
         <small><a href="mailto:<%=encodeURIComponent(m.email).replace('%40','@')%>"><%=m.email%></a> · <%=m.created%> UTC</small>
         <p class="prose"><%=m.message%></p>
         <%-include('reply',{item:m,kind:'inquiry'})%>
-        <%if(m.message.startsWith('Trainer join request\n')){%><a href="/manage/trainers#trainer-requests">Review trainer requests →</a>
+        <%if(m.message.startsWith('Trainer join request\n')){%><a href="/manage/trainers#trainer-requests">Review trainer requests <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></a>
         <%}else{%><%-include('delete',{url:'/manage/messages/'+m.id})%><%}%>
       </article>
     <% } %>

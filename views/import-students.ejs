@@ -1,6 +1,6 @@
 <%-include('header')%>
 <section class="wrap block rankings bulk-students">
-<a href="/manage/students">← Students</a>
+<a href="/manage/students"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> Students</a>
 <h1><%=created?'Students added':rows.length?'Review students':'Import students'%></h1>
 <%if(created){%>
 <p><%=rows.length%> accounts created. Download these passwords now and share each login privately. After leaving this page you can reset passwords from Students.</p>

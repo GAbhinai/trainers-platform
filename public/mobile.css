@@ -132,7 +132,4 @@
   .trainer-search :is(input, select) {
     padding-inline: 12px;
   }
-  .bar .portals .btn[href="/login"]::after {
-    display: none;
-  }
 }

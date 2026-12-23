@@ -2,8 +2,8 @@
 <section class="tint access">
   <div class="wrap block">
     <div class="card editor login">
-      <%if(manage){%><a href="/manage">← Dashboard</a>
-      <%}else{%><a href="/admin/login">← Admin login</a><%}%>
+      <%if(manage){%><a href="/manage"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> Dashboard</a>
+      <%}else{%><a href="/admin/login"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> Admin login</a><%}%>
       <h1><%=title%></h1>
       <%if(error){%><p role="alert"><%=error%></p><%}%>
       <%if(manage && list){%>
@@ -38,7 +38,7 @@
         </form>
         <%if(!manage){%>
           <details class="login-help"><summary>Where do I get a code?</summary>
-            <p>Use a code saved from Dashboard → Recovery codes. If you have none and cannot sign in, the hosting account owner can issue a temporary code from the server console.</p>
+            <p>Use a code saved from Dashboard <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg> Recovery codes. If you have none and cannot sign in, the hosting account owner can issue a temporary code from the server console.</p>
           </details>
         <%}%>
       <%}%>

@@ -66,13 +66,23 @@ async function report(email, send = fetch, messageId = "") {
     const normalize = value => String(value || "").replace(/^<|>$/g,"");
     const events = (data.events || []).filter(e =>
       e.email?.toLowerCase() === email.toLowerCase() &&
-      (!messageId || normalize(e.messageId) === normalize(messageId)));
+      (!messageId || normalize(e.messageId || e["message-id"]) === normalize(messageId)));
     const names = ["delivered","blocked","invalid","deferred","hardBounce","softBounce","error","requests","request","hard_bounce","soft_bounce"];
     const summary = names.map(name => [name, events.filter(e=>e.event===name).length])
       .filter(([,count])=>count).map(([name,count])=>name+" "+count);
-    if (events.some(e=>/sender|not verified/i.test(e.reason))) summary.push("Check sender verification");
-    if (events.some(e=>/suspended|not activated|not active/i.test(e.reason))) summary.push("Check transactional account activation");
-    if (events.some(e=>/spf|dkim|dmarc/i.test(e.reason))) summary.push("Check domain authentication");
+    // Brevo returns newest first. Only show troubleshooting advice for the latest outcome.
+    const outcomes = events.filter(e=>names.includes(e.event) && !/^requests?$/.test(e.event));
+    const latest = outcomes[0];
+    if (latest) {
+      summary.unshift("Latest outcome " + latest.event);
+      if (/sender|not verified/i.test(latest.reason)) summary.push("Check sender verification");
+      if (/suspended|not activated|not active/i.test(latest.reason)) summary.push("Check transactional account activation");
+      if (/spf|dkim|dmarc/i.test(latest.reason)) summary.push("Check domain authentication");
+    }
+    if (!messageId) {
+      const student = outcomes.find(e=>e.subject==="New student join request");
+      if (student) summary.unshift("Latest student notification " + student.event);
+    }
     return summary.join(", ") || "No matching delivery events";
   } catch {
     return "Brevo activity unavailable";
@@ -120,14 +130,19 @@ async function deliver(send = fetch) {
     if (response.ok) {
       db.run("DELETE FROM outgoing_mail WHERE id=?", job.id);
       lastFailure = "";
-      if (process.env.NODE_ENV === "production" && job.subject === "New student join request") {
-        console.log("Student notification accepted by Brevo");
+      const label = job.subject === "New student join request" ? "Student notification" :
+        job.subject.startsWith("Test email from ") ? "Admin test" : "";
+      if (process.env.NODE_ENV === "production" && label) {
+        console.log(label, "accepted by Brevo");
         const info = await response.json().catch(()=>null);
         if (info?.messageId) {
-          setTimeout(async () => {
+          const check = async (attempt) => {
             const result = await report(job.recipient, fetch, info.messageId);
-            console.log("Student notification status", result);
-          }, 20000).unref();
+            console.log(label, "status", result);
+            if (attempt < 2 && !/Latest outcome (delivered|blocked|invalid|error|hardBounce|hard_bounce)/.test(result))
+              setTimeout(check, attempt ? 120000 : 40000, attempt+1).unref();
+          };
+          setTimeout(check, 20000, 0).unref();
         }
       }
       return;

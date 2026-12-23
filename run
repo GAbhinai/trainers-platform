@@ -1,0 +1,10 @@
+npm.cmd ci
+npm.cmd run setup
+npm.cmd start
+
+
+
+
+git add .
+git commit -m "Updated website"
+git push origin main

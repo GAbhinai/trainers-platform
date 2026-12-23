@@ -14,7 +14,6 @@ const links = [
   ['person','Manage trainers','/manage/trainers'],
   ['cap','Manage students','/manage/students'],
   ['person','Add student','/manage/students/new'],
-  ['upload','Import trainers','/manage/trainers/import'],
   ['upload','Import students','/manage/students/import'],
   ['book','Manage courses','/manage/library'],
   ['pencil','Course authors','/manage/authors'],
@@ -52,7 +51,6 @@ const url = page => '/manage?'+new URLSearchParams({q:search,status:state,page})
   <div class="hub-layout">
     <section class="hub-panel" id="trainers">
       <div class="hub-section"><h2>Manage trainers</h2><a href="/manage/trainers">View all (<%=total%>) →</a></div>
-      <a class="btn small outline" href="/manage/trainers/import"><svg aria-hidden="true"><use href="#upload"/></svg>Import trainers</a>
       <form class="hub-filter" action="/manage#trainers" role="search">
         <input type="search" name="q" aria-label="Search trainers by name, email, skill, location or title" value="<%=search%>" maxlength="80" placeholder="Search trainers, skills or city">
         <select name="status" aria-label="Trainer status">

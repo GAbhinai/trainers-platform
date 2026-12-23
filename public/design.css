@@ -136,7 +136,6 @@ body .admin-space {background:var(--canvas)}
 .admin-space .hub-heading .btn {background:var(--mint);color:var(--midnight);padding-inline:12px}
 .admin-space .hub-heading .btn.outline {background:white;color:var(--midnight)}
 .admin-space .hub-heading .btn:hover {background:#dcf6fa}
-.admin-space .hub-section+.btn {margin-bottom:12px}
 .admin-space .hub-icon {border-radius:50%}
 @media(prefers-reduced-motion:no-preference){
   @keyframes arrive {from{opacity:0;transform:translateY(16px)}}

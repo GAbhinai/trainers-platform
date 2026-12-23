@@ -949,7 +949,10 @@ test("Portfolio workflows", async (t) => {
     const path = "/manage/trainers/import";
     await guest(path, 302);
     await trainer(path, 403);
-    assert.match(await admin("/manage"), /Import trainers/);
+    const overview = await admin("/manage");
+    assert.doesNotMatch(overview, /Import trainers|\/manage\/trainers\/import/i);
+    assert.ok(overview.includes('href="/manage/trainers"'));
+    assert.ok((await admin("/manage/trainers")).includes('href="/manage/trainers/import">Import trainers</a>'));
     assert.match(await admin(path), /Preview trainers/);
     const header = (await admin("/manage/trainers/template.csv")).trim();
     const first = 'Asha,asha@demo.org,Java Trainer,Pune,6,"Java, SQL",Java coach,Online,,https://example.org,https://linkedin.com/in/asha,';

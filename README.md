@@ -23,7 +23,7 @@ Setup creates a local .env file with fresh random passwords. Open it privately i
 
 | Role | Email | Initial password field |
 |---|---|---|
-| Admin | admin@example.com | ADMIN_PASSWORD |
+| Admin | admin1website1@gmail.com | ADMIN_PASSWORD |
 | Trainer | arjun@example.com | TRAINER_PASSWORD |
 | Author | author@example.com | AUTHOR_PASSWORD |
 | Student | student@example.com | STUDENT_PASSWORD |

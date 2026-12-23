@@ -60,7 +60,7 @@ test("Portfolio workflows", async (t) => {
     async () => {
       const page = await guest("/contact");
       assert.match(page, /href="https:\/\/wa.me\/916309699353"/);
-      assert.match(page, /mailto:abhinaigonuguntla@gmail\.com/);
+      assert.match(page, /mailto:admin1website1@gmail\.com/);
       assert.match(await guest("/trainer/login"), /Trainer email/);
       await guest("/trainer/login", 401, { email, password });
       await guest("/manage", 302);

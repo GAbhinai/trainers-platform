@@ -15,7 +15,7 @@ const limit = (n) =>
 router.use((req, res, next) => {
   res.locals.siteName = require("./models/website").name();
   res.locals.contactEmail = db.one("SELECT email FROM public_contact WHERE id=1")?.email
-    ?? "abhinaigonuguntla@gmail.com";
+    ?? "admin1website1@gmail.com";
   next();
 });
 router.use(auth.session);

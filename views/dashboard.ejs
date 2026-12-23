@@ -114,6 +114,10 @@ const url = page => '/manage?'+new URLSearchParams({q:search,status:state,page})
         <%-include('reply',{item,kind:'student'})%>
         <div class="actions">
           <a class="btn small" href="<%=url%>">Review request</a>
+          <%if(mail.enabled){%><form method="post" action="<%=url%>/remind">
+            <input type="hidden" name="csrf" value="<%=csrf%>">
+            <button class="link">Resend to admin inbox</button>
+          </form><%}%>
           <form method="post" action="<%=url%>/delete" data-confirm="<%=mail.enabled?'Decline this request and email the student?':'Decline and remove this request?'%>">
             <input type="hidden" name="csrf" value="<%=csrf%>">
             <button class="link danger">Decline</button>

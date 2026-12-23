@@ -25,7 +25,64 @@ function notifyAdmin(type, data) {
     data.message && "\nMessage from the requester:\n" + data.message,
     "\nOpen the admin dashboard to review and respond.",
   ].filter(Boolean).join("\n");
-  queue(admin.email, data.email, "New " + type, body);
+  return queue(admin.email, data.email, "New " + type, body);
+}
+
+// Reuse the stored request, never a public resubmission's replacement details.
+function remind(id) {
+  if (!enabled()) return false;
+  return db.transaction(() => {
+    const item = db.one("SELECT * FROM join_requests WHERE id=?", id);
+    if (!item) return false;
+    const existing = db.one(`SELECT id FROM outgoing_mail WHERE subject='New student join request'
+      AND reply_to=? COLLATE NOCASE AND recipient=(SELECT email FROM accounts
+        WHERE active=1 AND role='admin' ORDER BY id LIMIT 1) ORDER BY id DESC LIMIT 1`, item.email);
+    if (!existing) return notifyAdmin("student join request", item);
+    db.run("UPDATE outgoing_mail SET attempts=0,next_try=0 WHERE id=? AND attempts>=4",existing.id);
+    return true;
+  });
+}
+
+function failure(status, message = "") {
+  if (/unrecognised IP|unauthori[sz]ed IP|IP address/i.test(message)) return "Brevo blocked the server IP";
+  if (status === 401) return "Brevo rejected authentication";
+  if (status === 403) return "Brevo denied access";
+  if (status === 429) return "Brevo rate limit reached";
+  if (/sender|not verified/i.test(message)) return "Check sender verification in Brevo";
+  return "Brevo HTTP " + status;
+}
+
+let lastFailure = "";
+async function report(email, send = fetch) {
+  if (!enabled()) return "Email is disabled";
+  try {
+    const query = new URLSearchParams({email,days:"1",limit:"100"});
+    const response = await send("https://api.brevo.com/v3/smtp/statistics/events?" + query, {
+      headers: {"api-key":process.env.BREVO_API_KEY.trim()}, redirect:"error", signal:AbortSignal.timeout(5000)
+    });
+    const data = await response.json();
+    if (!response.ok) return failure(response.status, data.message);
+    const events = (data.events || []).filter(e =>
+      e.email?.toLowerCase() === email.toLowerCase() &&
+      e.from?.toLowerCase() === process.env.MAIL_FROM.toLowerCase());
+    const names = ["delivered","blocked","invalid","deferred","hardBounce","softBounce","error","requests","request"];
+    const summary = names.map(name => [name, events.filter(e=>e.event===name).length])
+      .filter(([,count])=>count).map(([name,count])=>name+" "+count);
+    if (events.some(e=>/sender|not verified/i.test(e.reason))) summary.push("Check sender verification");
+    return summary.join(", ") || "No matching delivery events";
+  } catch {
+    return "Brevo activity unavailable";
+  }
+}
+
+async function checkNotifications() {
+  const admin = db.one("SELECT email FROM accounts WHERE role='admin' AND active=1 ORDER BY id LIMIT 1");
+  if (!admin) return;
+  const counts = db.one(`SELECT count(*) AS requests,
+    count(CASE WHEN created >= datetime('now','-1 hour') THEN 1 END) AS recent
+    FROM join_requests`);
+  const student = db.one(`SELECT count(*) AS unsent FROM outgoing_mail WHERE subject='New student join request'`);
+  console.log("Mail health", JSON.stringify({...status(),...counts,...student,activity:await report(admin.email)}));
 }
 
 function decision(email, approved, contact, role="Student") {
@@ -48,7 +105,7 @@ async function deliver(send = fetch) {
   try {
     const response = await send("https://api.brevo.com/v3/smtp/email", {
       method: "POST", signal: AbortSignal.timeout(10000), redirect: "error",
-      headers: { "api-key": process.env.BREVO_API_KEY, "Content-Type": "application/json" },
+      headers: { "api-key": process.env.BREVO_API_KEY.trim(), "Content-Type": "application/json" },
       body: JSON.stringify({
         sender: { email: process.env.MAIL_FROM }, to: [{ email: job.recipient }],
         replyTo: { email: job.reply_to }, subject: job.subject, textContent: job.body,
@@ -56,13 +113,18 @@ async function deliver(send = fetch) {
     });
     if (response.ok) {
       db.run("DELETE FROM outgoing_mail WHERE id=?", job.id);
+      lastFailure = "";
       return;
     }
+    const detail = await response.json?.().catch(()=>null);
+    lastFailure = failure(response.status,detail?.message);
+    console.warn("Mail delivery", lastFailure);
     if (response.status < 500 && response.status !== 429) {
       db.run("UPDATE outgoing_mail SET attempts=4 WHERE id=?", job.id);
       return;
     }
   } catch {
+    lastFailure = "Mail delivery interrupted";
     // Keep request bodies, addresses and credentials out of logs.
   }
   db.run("UPDATE outgoing_mail SET next_try=? WHERE id=?",
@@ -72,8 +134,9 @@ async function deliver(send = fetch) {
 function status() {
   return {
     enabled: enabled(),
+    lastFailure,
     pending: db.one("SELECT count(*) AS n FROM outgoing_mail WHERE attempts<4").n,
     failed: db.one("SELECT count(*) AS n FROM outgoing_mail WHERE attempts>=4").n,
   };
 }
-module.exports = { enabled, queue, notifyAdmin, decision, deliver, status };
+module.exports = { enabled, queue, notifyAdmin, decision, deliver, status, remind, report, checkNotifications };

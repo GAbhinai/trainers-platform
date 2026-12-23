@@ -107,6 +107,10 @@ router.post("/manage/reply/:kind/:id", auth.admin, limit(30), (req, res) => {
     return res.status(503).render("notice", {title:"Email is not configured. Use your email app to reply."});
   res.redirect(303, "/manage?queued=1#" + (kind === "student" ? "join-requests" : "inbox"));
 });
+router.post("/manage/join-requests/:requestId/remind", auth.admin, limit(5), (req,res) => {
+  if (!mail.remind(req.params.requestId)) return res.sendStatus(404);
+  res.redirect(303, "/manage/email?saved=reminder");
+});
 router.post("/manage/mail/retry", auth.admin, limit(5), (req, res) => {
   if (mail.enabled()) db.run("UPDATE outgoing_mail SET attempts=0,next_try=0 WHERE attempts>=4");
   res.redirect(303, "/manage");

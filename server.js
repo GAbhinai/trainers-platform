@@ -1,6 +1,8 @@
 const express = require("express");
 const app = express();
 const mail = require("./models/mail");
+if (process.env.RENDER && process.env.NODE_ENV === "production")
+  mail.checkNotifications().catch(() => console.warn("Mail health unavailable"));
 if (process.env.NODE_ENV !== "test" && mail.enabled()) {
   setInterval(() => mail.deliver().catch(() => console.error("Mail queue unavailable.")), 2000).unref();
 }

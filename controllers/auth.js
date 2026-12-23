@@ -180,9 +180,11 @@ async function emailSettings(req, res) {
   const { account, token } = req.session;
   const admin = one("SELECT email,hash FROM accounts WHERE id=? AND active=1 AND role='admin'", account);
   if (!admin) return res.sendStatus(403);
+  const mail = require("../models/mail");
+  const activity = req.method === "GET" && process.env.NODE_ENV !== "test" ? await mail.report(admin.email) : "";
   const show = (error = "") => res.status(error ? 422 : 200).render("email", {
     title: "Email settings", loginEmail: admin.email, error,
-    mailEnabled: require("../models/mail").enabled(),
+    mailEnabled: mail.enabled(), queue: mail.status(), activity,
     saved: error ? "" : req.query.saved,
   });
   if (req.method === "GET") return show();

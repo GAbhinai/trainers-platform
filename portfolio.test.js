@@ -795,6 +795,18 @@ test("Portfolio workflows", async (t) => {
     assert.equal(mail.status().pending,2);
     const id = db.one("SELECT max(id) AS id FROM inquiries").id;
     const sid = db.one("SELECT id FROM join_requests WHERE email=?",person.email).id;
+    const remind = "/manage/join-requests/"+sid+"/remind";
+    await trainer(remind,403,{});
+    await admin(remind,303,{});
+    assert.equal(mail.status().pending,2);
+    const sampleReport = await mail.report(email, async()=>({ok:true,json:async()=>({events:[
+      {email,from:process.env.MAIL_FROM,event:"delivered"},
+      {email:"other@example.org",from:process.env.MAIL_FROM,event:"blocked"}
+    ]})}));
+    assert.equal(sampleReport,"delivered 1");
+    db.run("DELETE FROM outgoing_mail WHERE subject='New student join request'");
+    await admin(remind,303,{});
+    assert.equal(mail.status().pending,2);
     assert.match(await admin("/manage"), /Send email/);
     const url = "/manage/reply/inquiry/"+id;
     const reply = {recipient:details.email,message:"Thanks for applying."};
@@ -803,6 +815,7 @@ test("Portfolio workflows", async (t) => {
     await admin(url,303,reply);
     await admin("/manage/reply/student/"+sid,303,{...reply,recipient:person.email});
     await admin("/manage/join-requests/"+sid+"/delete",303,{});
+    await admin(remind,404,{});
     const sent = [];
     for (let n=0;n<5;n++) await mail.deliver(async (url, options) => {
       sent.push(JSON.parse(options.body));

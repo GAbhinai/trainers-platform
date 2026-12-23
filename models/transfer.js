@@ -35,6 +35,7 @@ function transfer(source, target) {
   let count = 0;
   for (const table of tables) {
     const keys = source.prepare("PRAGMA table_info(" + table + ")").all().map(c => c.name);
+    if (!keys.length && table === "trainer_applications") continue; // Earlier installations
     if (!keys.length || keys.some(k => !/^\w+$/.test(k))) throw Error("Unexpected source schema.");
     const columns = keys.map(k => '"' + k + '"').join(",");
     const query = "SELECT " + columns + " FROM " + table + " ORDER BY rowid";

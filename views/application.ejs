@@ -1,0 +1,45 @@
+<%-include('header')%>
+<section class="wrap block application-review">
+  <a href="/manage/trainers#trainer-requests"><svg class="nav-glyph go-back" aria-hidden="true"><use href="#arrow"/></svg> Trainer requests</a>
+  <article class="card">
+    <div class="eyebrow">Trainer application</div>
+    <div class="person">
+      <%if(image){%><img src="<%=image%>" alt="Submitted portrait"><%}%>
+      <div><h1><%=name%></h1><p><%=email%></p><small>Submitted <%=created%> UTC</small></div>
+    </div>
+    <%if(details){%>
+      <dl>
+        <%for(const [key,field] of Object.entries(fields)){if(key==='name'||!details[key])continue;%>
+          <div class="<%=key==='bio'||key==='skills'?'full':''%>">
+            <dt><%=field.label%></dt>
+            <dd><%if(field.type==='url'){%><a href="<%=details[key]%>" target="_blank" rel="noopener noreferrer"><%=details[key]%></a><%}else{%><%=details[key]%><%}%></dd>
+          </div>
+        <%}%>
+      </dl>
+      <p>Approval publishes this profile. The trainer has already chosen a private password.</p>
+    <%}else{%>
+      <p class="prose"><%=summary%></p>
+      <h2>Profile needed</h2>
+      <p>This request came from the earlier form. Ask the trainer to complete their own profile before you approve it.</p>
+      <%if(sent){%><p role="status">A private link is queued for the trainer. It expires in 7 days.</p><%}%>
+      <%if(!mailEnabled){%><p>Set up email notifications to send a completion link.</p><%}%>
+    <%}%>
+    <%if(hasAccount){%><p role="alert">An account already exists for this email. Approval is unavailable.</p><%}%>
+    <%if(mailEnabled){%><small>The trainer will receive your decision by email.</small><%}%>
+    <div class="actions">
+      <%if(!hasAccount && (details||mailEnabled)){%>
+        <form method="post">
+          <input type="hidden" name="csrf" value="<%=csrf%>">
+          <input type="hidden" name="version" value="<%=version%>">
+          <button class="btn" name="decision" value="<%=details?'approve':'invite'%>"><%=details?'Approve':'Request full profile'%></button>
+        </form>
+      <%}%>
+      <form method="post" data-confirm="Decline this trainer application and remove the pending request?">
+        <input type="hidden" name="csrf" value="<%=csrf%>">
+        <input type="hidden" name="version" value="<%=version%>">
+        <button class="btn outline danger" name="decision" value="decline">Decline</button>
+      </form>
+    </div>
+  </article>
+</section>
+<%-include('footer')%>

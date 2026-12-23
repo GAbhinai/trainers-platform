@@ -67,6 +67,8 @@ app.post("/manage/website",
   express.raw({ type: "multipart/form-data", limit: "16mb" }),
   require("./controllers/website").multipart,
 );
+app.post("/contact", (req,res,next) => req.query.type === "trainer"
+  ? express.urlencoded({extended:false,limit:"2mb"})(req,res,next) : next());
 app.use(express.urlencoded({ extended: false, limit: "40kb" }));
 app.use(require("./routes"));
 app.use((err, req, res, next) => {

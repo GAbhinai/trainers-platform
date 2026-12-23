@@ -19,9 +19,8 @@
 <%}else{%><h1><%=title%></h1><%}%><p><%=hint%></p>
 <%if(error){%><p role="alert"><%=error%></p><%}%>
 <form method="post" class="fields"><input type="hidden" name="csrf" value="<%=csrf%>">
-<%if(typeof applicant!=='undefined' && applicant){%>
-<input type="hidden" name="requestCreated" value="<%=applicant.created%>">
-<div class="wide"><strong>Private application</strong><p class="prose"><%=applicant.message.slice('Trainer join request\n'.length)%></p></div>
+<%if(typeof applying!=='undefined' && applying){%>
+<div class="wide"><h3>Your trainer profile</h3><p>Fields marked optional can be left blank. Your email and password stay private.</p></div>
 <%}%>
 <%if(fields.photo){
 const preview=values.removePhoto==='yes'?'':values.upload||(/^https:\/\//.test(values.photo)?values.photo:currentPhoto)%>
@@ -39,6 +38,7 @@ const preview=values.removePhoto==='yes'?'':values.upload||(/^https:\/\//.test(v
 <%}%>
 <%for(const [name,f] of Object.entries(fields)){
  const v=values[name]??'', type=f.type, required=f.optional?'':'required'%>
+<%if(name==='password' && typeof applying!=='undefined' && applying){%><div class="wide"><h3>Set your login password</h3><p>Use at least 12 characters. You can sign in after approval.</p></div><%}%>
 <label class="<%=type==='textarea'||name==='skills'?'wide':''%>"><%=f.label%><%=f.optional?' (optional)':''%>
 <%if(Array.isArray(type)){%><select name="<%=name%>" <%=required%>><option value=""><%=f.placeholder||'Select'%></option><%for(const option of type){%><option <%=v===option?'selected':''%>><%=option%></option><%}%></select>
 <%}else if(type==='textarea'){%><textarea name="<%=name%>" maxlength="<%=f.max%>" rows="5" <%=required%>><%=v%></textarea>

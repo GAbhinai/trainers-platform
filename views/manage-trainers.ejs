@@ -26,9 +26,10 @@
     <%if(search||state||mode||city){%><a href="<%=root%>">Clear</a><%}%>
     <small><%=total%> <%=total===1?'trainer':'trainers'%></small>
   </form>
-  <p>Share the <a href="/trainer/login">trainer login link</a> and each password privately.</p>
+  <p>Applicants choose their own password. Share the <a href="/contact?type=trainer">trainer application form</a>.</p>
   <details class="hub-inbox card" id="trainer-requests" <%=requests.length?'open':''%>>
     <summary>Trainer join requests (<%=requests.length%>)</summary>
+    <%if(decision){%><p role="status"><%=decision%></p><%}%>
     <%if(!requests.length){%><p>No pending requests. <a href="/contact?type=trainer">View trainer form <svg class="nav-glyph" aria-hidden="true"><use href="#arrow"/></svg></a></p><%}%>
     <%for(const item of requests){%>
       <article>
@@ -37,11 +38,6 @@
         <%-include('reply',{item,kind:'inquiry'})%>
         <div class="actions">
           <a class="btn small" href="/manage/new?request=<%=item.id%>">Review request</a>
-          <form method="post" action="/manage/messages/<%=item.id%>/delete" data-confirm="<%=mail.enabled?'Decline this request and email the trainer?':'Decline and remove this request?'%>">
-            <input type="hidden" name="csrf" value="<%=csrf%>">
-            <input type="hidden" name="declineTrainer" value="<%=item.email%>">
-            <button class="link danger">Decline</button>
-          </form>
         </div>
       </article>
     <%}%>

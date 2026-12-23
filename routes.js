@@ -48,12 +48,16 @@ router.get(["/", "/trainers"], c.directory);
 router.get("/trainers/:id", c.show);
 router.get("/trainers/:id/photo", c.photo);
 router.get("/thanks", (req, res) => {
+  if (req.query.type === "trainer")
+    return res.render("notice", { title: "Trainer application received", trainerRequest: true });
   if (req.query.type === "student")
     return res.render("notice", { title: "Student request received", studentRequest: true });
   res.render("notice", { title: "Thank you. We received your inquiry." });
 });
 router.get("/contact", c.inquiry);
-router.post("/contact", limit(10), c.inquiry);
+const contactLimit=limit(10), trainerLimit=limit(8);
+router.post("/contact", (req,res,next) =>
+  (req.query.type==="trainer" ? trainerLimit : contactLimit)(req,res,next), c.inquiry);
 const loginLimit = limit(
   process.env.NODE_ENV === "test" && process.env.DATABASE === ":memory:"
     ? 30
@@ -179,17 +183,11 @@ router.use("/manage", (req, res, next) =>
 );
 router.get("/manage/trainers", auth.admin, c.trainers);
 router.route("/manage/trainers/:id/reset").all(auth.admin,c.owner).get(c.resetTrainer).post(c.resetTrainer);
-router.route("/manage/new").all(auth.admin).get(c.edit).post(c.edit);
+const applications = require("./controllers/applications");
+const trainerForm = (req,res) => req.query.request !== undefined ? applications.review(req,res) : c.edit(req,res);
+router.route("/manage/new").all(auth.admin).get(trainerForm).post(limit(30),trainerForm);
 router.post("/manage/messages/:mid/delete", auth.admin, (req, res) => {
-  if (req.body.declineTrainer) {
-    db.transaction(()=>{
-      const item = db.one("DELETE FROM inquiries WHERE id=? AND email=? AND instr(message,?)=1 RETURNING email",
-        req.params.mid, req.body.declineTrainer,"Trainer join request\n");
-      if (item) mail.decision(item.email,false,res.locals.contactEmail,"Trainer");
-    });
-    return res.redirect(303,"/manage/trainers#trainer-requests");
-  }
-  db.run("DELETE FROM inquiries WHERE id=?", req.params.mid);
+  db.run("DELETE FROM inquiries WHERE id=? AND instr(message,?)<>1", req.params.mid, "Trainer join request\n");
   res.redirect(303, "/manage#inbox");
 });
 router.use("/manage/:id", c.owner);

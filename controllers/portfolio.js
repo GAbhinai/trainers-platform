@@ -75,6 +75,7 @@ function owner(req, res, next) {
 }
 function trainers(req,res) {
   res.render("manage-trainers", {
+    decision: req.query.decision==="approve" ? "Trainer approved and account created." : req.query.decision==="decline" ? "Application declined." : "",
     title: "Trainers",
     reset: req.query.reset === "1",
     requests: db.all("SELECT * FROM inquiries WHERE instr(message,?)=1 ORDER BY id DESC","Trainer join request\n"),
@@ -165,18 +166,7 @@ function savePortrait(id, image, remove) {
     db.run("UPDATE trainers SET portrait=NULL WHERE id=?", id);
   }
 }
-async function edit(req, res) {
-  const t = req.trainer;
-  const admin = req.session.role === "admin";
-  const reviewing = !t && admin && req.query.request !== undefined;
-  const applicant = reviewing && db.one(
-    "SELECT * FROM inquiries WHERE id=? AND instr(message,?)=1",
-    String(req.query.request), "Trainer join request\n");
-  if (reviewing && !applicant) return missing(res);
-  if (applicant && req.method === "POST" &&
-      (req.body.email !== applicant.email || req.body.requestCreated !== applicant.created))
-    return res.status(409).render("notice",{title:"Request changed. Please review it again."});
-  const fields = { ...profile };
+async function readPhoto(req) {
   let image, photoError;
   const upload = req.body?.upload;
   if (upload) {
@@ -203,6 +193,13 @@ async function edit(req, res) {
   }
   const remove = req.body?.removePhoto === "yes";
   if (image || remove) req.body.photo = "";
+  return { image, photoError, remove };
+}
+async function edit(req, res) {
+  const t = req.trainer;
+  const admin = req.session.role === "admin";
+  const fields = { ...profile };
+  const {image, photoError, remove} = await readPhoto(req);
   if (admin) fields.email = email;
   fields.password = t
     ? { ...password, label: "New password", optional: true }
@@ -217,16 +214,14 @@ async function edit(req, res) {
     req,
     res,
     {
-      title: applicant ? "Review trainer request" : t ? "Edit profile" : "Add trainer",
+      title: t ? "Edit profile" : "Add trainer",
       currentPhoto: t?.portrait || "",
       photoError,
       fields,
-      values: applicant ? {name:applicant.name,email:applicant.email} : values,
+      values,
       back: t ? "/manage/" + t.id : "/manage/trainers",
-      ...(applicant ? {requestEmail:applicant.email, applicant, submit:"Approve and create account"} : {}),
       ...(!t ? {authorAccount:"trainer"} : {}),
-      hint: "Profile details are public. Email and password stay private." +
-        (applicant ? " Verify the applicant before approval. " + (mail.enabled()?"Approval sends an email without the password.":"Email delivery is off.") : ""),
+      hint: "Profile details are public. Email and password stay private.",
     },
     async ({ email, password, ...details }) => {
       const credentials = {};
@@ -242,12 +237,6 @@ async function edit(req, res) {
         )
           throw new Error("Expired");
         if (!t) {
-          if (applicant) {
-            const removed = db.run("DELETE FROM inquiries WHERE id=? AND email=? AND message=? AND created=?",
-              applicant.id, applicant.email, applicant.message, applicant.created);
-            if (!removed.changes) return "/manage/trainers";
-            mail.decision(email, true, res.locals.contactEmail, "Trainer");
-          }
           const id = db.save("accounts", { ...credentials, role: "trainer" });
           db.save("trainers", { ...details, id });
           savePortrait(id, image, false);
@@ -323,18 +312,17 @@ function inquiry(req, res) {
       return "/thanks?type=student";
     });
   }
-  const applying = req.query.type === "trainer";
-  const trainer = !applying && typeof req.query.trainer === "string" && db.profile(req.query.trainer);
+  if (req.query.type === "trainer") return require("./applications").apply(req,res,{form,readPhoto});
+  const trainer = typeof req.query.trainer === "string" && db.profile(req.query.trainer);
   return form(
     req,
     res,
     {
       title: "Get in touch",
       contactPage: true,
-      applying,
-      hint: applying ? "Tell the admin about your skills, location and availability. Do not include passwords." : "Tell us about your audience, preferred dates and goals.",
-      submit: applying ? "Send trainer request" : "Send inquiry",
-      fields: applying ? { ...contact, message: { ...contact.message, label: "Training experience and skills" } } : contact,
+      hint: "Please do not include passwords.",
+      submit: "Send inquiry",
+      fields: contact,
       values: {
         message: trainer?.active
           ? "I’d like to arrange training with " + trainer.name + ". "
@@ -343,15 +331,16 @@ function inquiry(req, res) {
     },
     (data) => {
       db.transaction(() => {
-        db.save("inquiries", applying ? {...data, message: "Trainer join request\n" + data.message} : data);
-        mail.notifyAdmin(applying ? "trainer join request" : "training inquiry", data);
+        if (data.message.startsWith("Trainer join request\n")) data.message="Inquiry\n"+data.message;
+        db.save("inquiries", data);
+        mail.notifyAdmin("training inquiry", data);
       });
       return "/thanks";
     },
   );
 }
 module.exports = {
-  trainers, resetTrainer,
+  trainers, resetTrainer, savePortrait,
   directory,
   photo,
   show,

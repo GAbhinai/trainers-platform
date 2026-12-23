@@ -4,6 +4,7 @@ const schema = require("node:fs").readFileSync(
   "utf8",
 );
 if (!db.cloud) db.exec(schema);
+else db.exec(schema.match(/CREATE TABLE IF NOT EXISTS trainer_applications [^;]+;/)[0]);
 if (
   !db
     .prepare("PRAGMA table_info(students)")

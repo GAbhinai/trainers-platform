@@ -86,6 +86,13 @@ CREATE TABLE IF NOT EXISTS inquiries (
  id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, message TEXT NOT NULL,
  created TEXT DEFAULT CURRENT_TIMESTAMP
 );
+CREATE TABLE IF NOT EXISTS trainer_applications (
+ inquiry INTEGER PRIMARY KEY REFERENCES inquiries(id) ON DELETE CASCADE,
+ version TEXT NOT NULL UNIQUE, profile TEXT, password_hash TEXT, image BLOB,
+ invite_digest TEXT UNIQUE, expires INTEGER,
+ CHECK ((profile IS NOT NULL AND password_hash IS NOT NULL AND invite_digest IS NULL)
+     OR (profile IS NULL AND password_hash IS NULL AND invite_digest IS NOT NULL))
+);
 CREATE TABLE IF NOT EXISTS lesson_progress (
  trainer INTEGER NOT NULL REFERENCES accounts ON DELETE CASCADE,
  course TEXT NOT NULL, lesson INTEGER NOT NULL CHECK(lesson>0),

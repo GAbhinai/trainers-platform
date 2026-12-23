@@ -40,6 +40,12 @@ Dockerfile runs deploy/start.js with a persistent directory at /data. Mount a wr
 
 Select [Login](http://127.0.0.1:3100/login) and choose Admin Login, Trainer Login, Student Login or Course Author Login. Each card opens its own sign-in form. Direct links still work.
 
+### Trainer applications
+
+Trainers apply at /contact?type=trainer with their profile, optional photo and a password of at least 12 characters. Only the password hash is stored. The profile stays private until approval. Open Manage trainers, expand Trainer join requests and choose Review request. Approve creates the login and publishes the submitted profile. Decline removes the application. Both actions queue an email when Brevo is enabled.
+
+For older requests without profile fields, use Request full profile to email a private link valid for seven days. A new link invalidates the previous one. The site needs email delivery configured for this action. Render supplies the public origin. For other hosts, set PUBLIC_URL to your public HTTPS origin. Admins can still add trainers directly.
+
 ### Students
 
 Under Dashboard → Students, create a login with a display name, email and private password. Students sign in at /student/login. They can only access courses, their own results and the leaderboard. Use an alias for the display name if desired. Students in the same college see each other's display names and best scores. Each published course with a test contributes the best rounded percentage once. Ties share rank. Deactivation signs the student out and removes their scores from the board until reactivation.

@@ -104,7 +104,8 @@ async function checkNotifications() {
 function decision(email, approved, contact, role="Student") {
   return queue(email, contact, role+" access request update",
     approved
-      ? "Your "+role.toLowerCase()+" request was approved. The admin will share your login privately. You can then sign in through "+role+" Login."
+      ? role==="Trainer" ? "Your trainer application was approved. Open Trainer Login and sign in with the email and password you used to apply."
+        : "Your student request was approved. The admin will share your login privately. You can then sign in through Student Login."
       : "Your "+role.toLowerCase()+" request was declined. Reply to this email if you have questions.");
 }
 

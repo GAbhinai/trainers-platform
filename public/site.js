@@ -83,9 +83,9 @@ document.addEventListener("keydown", (e) => {
 matchMedia("(max-width:800px)").addEventListener("change", () =>
   setMenu(false),
 );
-const controls = document.querySelector(".slide-controls");
+const controls = document.querySelector(".feature-controls");
 if (controls) {
-  const slides = [...document.querySelectorAll(".slide")];
+  const slides = [...document.querySelectorAll(".feature-slide")];
   let active = 0;
   controls.hidden = false;
   controls.querySelectorAll("button").forEach((button, i) =>

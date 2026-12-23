@@ -80,9 +80,9 @@ test("Portfolio workflows", async (t) => {
     assert.match(await guest("/"), /href="\/login">Login<\/a>/);
     const appearance = await guest("/courses");
     assert.match(appearance, /id="appearance-toggle"/);
-    for (const mode of ["light", "dark", "system"]) {
-      assert.ok(appearance.includes('data-mode="' + mode + '"'));
-    }
+    assert.doesNotMatch(appearance, /appearance-options|system-mode|data-mode=/);
+    assert.match(appearance, /id="light-mode"/);
+    assert.match(appearance, /id="dark-mode"/);
     await admin("/admin/login", 403, { csrf: "", email, password });
     await admin("/admin/login", 401, { email, password: "incorrect password" });
     await admin("/login", 303, { email, password });

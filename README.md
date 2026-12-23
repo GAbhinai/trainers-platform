@@ -185,7 +185,7 @@ Run node syllabus.js for the 21-course offline guide. Run python export-scenario
 
 ### Appearance
 
-The header offers Light, Dark and System. System follows the device and is the default. The browser stores the choice under skillfolio.appearance and shares it between tabs on the same origin. If storage is unavailable the current page still switches modes. The shared header loads public/appearance.js before styles to apply the saved preference before painting.
+Click the moon to switch to dark mode or the sun to switch to light mode. The initial theme follows the device until you choose one. The browser stores the choice under skillfolio.appearance and shares it between tabs on the same origin. If storage is unavailable the current page still switches modes. The shared header loads public/appearance.js before styles to apply the saved preference before painting.
 
 ### Change the administrator password
 

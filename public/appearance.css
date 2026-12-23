@@ -16,57 +16,9 @@
   padding: 0;
   border-radius: 12px;
 }
-#appearance-toggle:hover,
-#appearance-toggle[aria-expanded="true"] {
+#appearance-toggle:hover {
   border-color: var(--accent);
   color: var(--accent);
-}
-#appearance-options {
-  position: absolute;
-  z-index: 12;
-  top: calc(100% + 9px);
-  right: 0;
-  padding: 10px;
-  width: min(226px, 90vw);
-  background: var(--panel, white);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  box-shadow: 0 12px 36px #031c2533;
-  border-radius: 16px;
-}
-#appearance-options strong,
-#appearance-options small {
-  display: block;
-  padding: 6px 10px;
-}
-#appearance-options strong {
-  font-size: 15px;
-}
-#appearance-options small {
-  font-size: 13px;
-}
-#appearance-options button {
-  width: 100%;
-  background: transparent;
-  border: 0;
-  color: inherit;
-  display: flex;
-  align-items: center;
-  padding: 11px;
-  gap: 12px;
-  border-radius: 9px;
-  font-size: 15px;
-}
-#appearance-options button:hover {
-  background: var(--surface);
-}
-#appearance-options [aria-pressed="true"] {
-  color: var(--accent);
-  background: var(--selected, #e3f4f0);
-}
-#appearance-options [aria-pressed="true"]::after {
-  content: "✓";
-  margin-left: auto;
 }
 @media (max-width: 1120px) {
   .bar .portals {

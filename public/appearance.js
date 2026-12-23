@@ -1,78 +1,51 @@
-// Apply the stored preference before the first paint.
+// Set the theme before the first paint, including for old "system" preferences.
 (() => {
   const key = "skillfolio.appearance";
   const device = matchMedia("(prefers-color-scheme: dark)");
-  let mode = "system";
-  function apply(value) {
-    mode = ["light", "dark"].includes(value) ? value : "system";
-    document.documentElement.dataset.theme =
-      mode === "system" ? (device.matches ? "dark" : "light") : mode;
-  }
-  try {
-    apply(localStorage.getItem(key));
-  } catch {
-    apply("system");
-  }
-  device.addEventListener("change", () => apply(mode));
+  const root = document.documentElement;
+  let preference;
+  let toggle;
 
+  function apply() {
+    const dark = preference === "dark" || (preference !== "light" && device.matches);
+    root.dataset.theme = dark ? "dark" : "light";
+    if (!toggle) return;
+    const next = dark ? "light" : "dark";
+    toggle.title = "Switch to " + next + " mode";
+    toggle.setAttribute("aria-label", toggle.title);
+    toggle.querySelector("use").setAttribute("href", "#" + next + "-mode");
+  }
+
+  function restore() {
+    try {
+      preference = localStorage.getItem(key);
+    } catch {
+      // Keep the current page usable when storage is blocked.
+    }
+    apply();
+  }
+
+  restore();
+  device.addEventListener("change", apply);
+  window.addEventListener("storage", (event) => {
+    if (event.key === key || event.key === null) restore();
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) restore();
+  });
   document.addEventListener("DOMContentLoaded", () => {
-    const panel = document.querySelector(".appearance");
-    if (!panel) return;
-    const toggle = panel.querySelector("#appearance-toggle");
-    const options = panel.querySelector("#appearance-options");
-    const buttons = options.querySelectorAll("[data-mode]");
-    function update() {
-      for (const button of buttons) {
-        const selected = button.dataset.mode === mode;
-        button.setAttribute("aria-pressed", String(selected));
-        if (selected) {
-          const label = "Appearance: " + button.textContent.trim();
-          toggle.setAttribute("aria-label", label);
-          toggle.title = label;
-          toggle
-            .querySelector("use")
-            .setAttribute("href", "#" + mode + "-mode");
-        }
-      }
-    }
-    function close(restoreFocus = false) {
-      options.hidden = true;
-      toggle.setAttribute("aria-expanded", "false");
-      if (restoreFocus) toggle.focus();
-    }
+    toggle = document.getElementById("appearance-toggle");
+    if (!toggle) return;
     toggle.addEventListener("click", () => {
-      if (!options.hidden) return close();
-      options.hidden = false;
-      toggle.setAttribute("aria-expanded", "true");
-      options.querySelector('[aria-pressed="true"]').focus();
-    });
-    for (const button of buttons) {
-      button.addEventListener("click", () => {
-        apply(button.dataset.mode);
-        try {
-          localStorage.setItem(key, mode);
-        } catch {
-          /* Private browsing may disable storage. */
-        }
-        update();
-        close(true);
-      });
-    }
-    panel.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !options.hidden) close(true);
-    });
-    for (const event of ["click", "focusin"]) {
-      document.addEventListener(event, (e) => {
-        if (!options.hidden && !panel.contains(e.target)) close();
-      });
-    }
-    window.addEventListener("storage", (event) => {
-      if (event.key === key || event.key === null) {
-        apply(event.newValue);
-        update();
+      preference = root.dataset.theme === "dark" ? "light" : "dark";
+      apply();
+      try {
+        localStorage.setItem(key, preference);
+      } catch {
+        // The change still applies to this page.
       }
     });
-    update();
-    panel.hidden = false;
+    apply();
+    toggle.closest(".appearance").hidden = false;
   });
 })();

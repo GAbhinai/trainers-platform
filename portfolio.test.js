@@ -804,6 +804,14 @@ test("Portfolio workflows", async (t) => {
       {email:"other@example.org",from:process.env.MAIL_FROM,event:"blocked"}
     ]})}));
     assert.equal(sampleReport,"delivered 1");
+    const specific = await mail.report(email, async url => {
+      assert.equal(new URL(url).searchParams.get("messageId"),"<test>");
+      return {ok:true,json:async()=>({events:[
+        {email,messageId:"<test>",event:"delivered"},
+        {email,messageId:"<other>",event:"blocked"}
+      ]})};
+    },"<test>");
+    assert.equal(specific,"delivered 1");
     db.run("DELETE FROM outgoing_mail WHERE subject='New student join request'");
     await admin(remind,303,{});
     assert.equal(mail.status().pending,2);

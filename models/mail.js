@@ -53,10 +53,11 @@ function failure(status, message = "") {
 }
 
 let lastFailure = "";
-async function report(email, send = fetch) {
+async function report(email, send = fetch, messageId = "") {
   if (!enabled()) return "Email is disabled";
   try {
     const query = new URLSearchParams({email,days:"1",limit:"100"});
+    if (messageId) query.set("messageId",messageId);
     const response = await send("https://api.brevo.com/v3/smtp/statistics/events?" + query, {
       headers: {"api-key":process.env.BREVO_API_KEY.trim()}, redirect:"error", signal:AbortSignal.timeout(5000)
     });
@@ -64,11 +65,13 @@ async function report(email, send = fetch) {
     if (!response.ok) return failure(response.status, data.message);
     const events = (data.events || []).filter(e =>
       e.email?.toLowerCase() === email.toLowerCase() &&
-      e.from?.toLowerCase() === process.env.MAIL_FROM.toLowerCase());
-    const names = ["delivered","blocked","invalid","deferred","hardBounce","softBounce","error","requests","request"];
+      (messageId ? e.messageId === messageId : e.from?.toLowerCase() === process.env.MAIL_FROM.toLowerCase()));
+    const names = ["delivered","blocked","invalid","deferred","hardBounce","softBounce","error","requests","request","hard_bounce","soft_bounce"];
     const summary = names.map(name => [name, events.filter(e=>e.event===name).length])
       .filter(([,count])=>count).map(([name,count])=>name+" "+count);
     if (events.some(e=>/sender|not verified/i.test(e.reason))) summary.push("Check sender verification");
+    if (events.some(e=>/suspended|not activated|not active/i.test(e.reason))) summary.push("Check transactional account activation");
+    if (events.some(e=>/spf|dkim|dmarc/i.test(e.reason))) summary.push("Check domain authentication");
     return summary.join(", ") || "No matching delivery events";
   } catch {
     return "Brevo activity unavailable";
@@ -114,6 +117,16 @@ async function deliver(send = fetch) {
     if (response.ok) {
       db.run("DELETE FROM outgoing_mail WHERE id=?", job.id);
       lastFailure = "";
+      if (process.env.NODE_ENV === "production" && job.subject === "New student join request") {
+        console.log("Student notification accepted by Brevo");
+        const info = await response.json().catch(()=>null);
+        if (info?.messageId) {
+          setTimeout(async () => {
+            const result = await report(job.recipient, fetch, info.messageId);
+            console.log("Student notification status", result);
+          }, 20000).unref();
+        }
+      }
       return;
     }
     const detail = await response.json?.().catch(()=>null);

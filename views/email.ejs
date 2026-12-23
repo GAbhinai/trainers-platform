@@ -12,7 +12,7 @@
         <%if(saved==='reminder'){%><p role="status">Student notification queued for the admin inbox.</p><%}%>
         <p><strong><%=queue.pending%> queued · <%=queue.failed%> failed</strong></p>
         <%if(queue.lastFailure){%><p role="alert"><%=queue.lastFailure%></p><%}%>
-        <%if(activity){%><p>Recent Brevo activity for this sender and admin address (one day) — <%=activity%>.</p><%}%>
+        <%if(activity){%><p>Recent Brevo activity for this admin address (last 100 events in one day) — <%=activity%>.</p><%}%>
         <p>Duplicate student requests keep the original details. To get another notification, open <a href="/manage#join-requests">Student join requests</a> and choose Resend to admin inbox.</p>
         <p>New trainer and student requests go to <strong><%=loginEmail%></strong>. Use Reply by email on the dashboard to respond. Applicants can reply to <%=contactEmail%>.</p>
         <%if(saved==='test'){%><p role="status">Test queued. Check your inbox and spam folder. The dashboard shows failed sends.</p><%}%>

@@ -805,9 +805,9 @@ test("Portfolio workflows", async (t) => {
     ]})}));
     assert.equal(sampleReport,"delivered 1");
     const specific = await mail.report(email, async url => {
-      assert.equal(new URL(url).searchParams.get("messageId"),"<test>");
+      assert.equal(new URL(url).searchParams.get("email"),email);
       return {ok:true,json:async()=>({events:[
-        {email,messageId:"<test>",event:"delivered"},
+        {email,messageId:"test",event:"delivered"},
         {email,messageId:"<other>",event:"blocked"}
       ]})};
     },"<test>");

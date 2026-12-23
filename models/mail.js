@@ -56,16 +56,17 @@ let lastFailure = "";
 async function report(email, send = fetch, messageId = "") {
   if (!enabled()) return "Email is disabled";
   try {
-    const query = new URLSearchParams({email,days:"1",limit:"100"});
-    if (messageId) query.set("messageId",messageId);
+    const query = new URLSearchParams({email,days:"1",limit:"100",sort:"desc"});
     const response = await send("https://api.brevo.com/v3/smtp/statistics/events?" + query, {
       headers: {"api-key":process.env.BREVO_API_KEY.trim()}, redirect:"error", signal:AbortSignal.timeout(5000)
     });
     const data = await response.json();
     if (!response.ok) return failure(response.status, data.message);
+    // A provider may change the sender for free mailbox domains or strip ID brackets.
+    const normalize = value => String(value || "").replace(/^<|>$/g,"");
     const events = (data.events || []).filter(e =>
       e.email?.toLowerCase() === email.toLowerCase() &&
-      (messageId ? e.messageId === messageId : e.from?.toLowerCase() === process.env.MAIL_FROM.toLowerCase()));
+      (!messageId || normalize(e.messageId) === normalize(messageId)));
     const names = ["delivered","blocked","invalid","deferred","hardBounce","softBounce","error","requests","request","hard_bounce","soft_bounce"];
     const summary = names.map(name => [name, events.filter(e=>e.event===name).length])
       .filter(([,count])=>count).map(([name,count])=>name+" "+count);
@@ -85,7 +86,9 @@ async function checkNotifications() {
     count(CASE WHEN created >= datetime('now','-1 hour') THEN 1 END) AS recent
     FROM join_requests`);
   const student = db.one(`SELECT count(*) AS unsent FROM outgoing_mail WHERE subject='New student join request'`);
-  console.log("Mail health", JSON.stringify({...status(),...counts,...student,activity:await report(admin.email)}));
+  console.log("Mail health", JSON.stringify({...status(),...counts,...student,
+    senderIsAdmin:admin.email.toLowerCase()===process.env.MAIL_FROM?.toLowerCase(),
+    activity:await report(admin.email)}));
 }
 
 function decision(email, approved, contact, role="Student") {

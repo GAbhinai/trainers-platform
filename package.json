@@ -2,12 +2,12 @@
   "name": "trainer",
   "version": "1.0.0",
   "description": "Skillfolio trainer portfolios and administration",
-  "main": "server.js",
+  "main": "backend/server.js",
   "scripts": {
-    "setup": "node setup.js",
+    "setup": "node database/setup.js",
     "test": "node --test",
-    "start": "node --env-file-if-exists=.env server.js",
-    "seed": "node --env-file-if-exists=.env seed.js"
+    "start": "node --env-file-if-exists=.env backend/server.js",
+    "seed": "node --env-file-if-exists=.env database/seed.js"
   },
   "keywords": [],
   "author": "",

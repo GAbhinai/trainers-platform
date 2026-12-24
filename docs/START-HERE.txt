@@ -1,0 +1,109 @@
+SKILLFOLIO | RUN THE PROJECT ON A NEW LAPTOP
+============================================
+
+This guide runs a private local copy with sample data. It does not change
+the live website. If you just want to use your existing online account,
+open https://skillfolio-trainers.onrender.com/login in your browser.
+
+1. Install Node.js
+------------------
+Download Node.js 24.x (24.17.0 or newer in the 24 series) from
+https://nodejs.org/en/download and install it with npm included.
+You need internet access to install dependencies. No separate database
+server, Git, Docker, Render account or Turso account is needed.
+
+2. Extract the ZIP
+------------------
+On Windows, right-click trainers-platform.zip and choose Extract All.
+Open the extracted trainers-platform folder. Look for package.json and the
+frontend, backend and database folders. Do not run commands inside the ZIP.
+
+Click the File Explorer address bar, type powershell and press Enter.
+Check the versions with these two commands, one at a time.
+
+    node -v
+    npm.cmd -v
+
+3. Install and start on Windows
+-------------------------------
+Run each command separately. Wait for each command to finish before the next.
+
+    npm.cmd ci
+    npm.cmd run setup
+    npm.cmd start
+
+The first command installs dependencies. Setup creates a private .env file,
+a local database/portfolio.sqlite file, courses and sample accounts. Run setup
+only once. The last command keeps running while you use the site.
+
+On macOS or Linux, open Terminal in the extracted folder and use these
+three commands instead.
+
+    npm ci
+    npm run setup
+    npm start
+
+4. Open the website
+-------------------
+Keep the terminal open. In a browser on the same laptop, open
+
+    http://127.0.0.1:3100/
+    http://127.0.0.1:3100/login
+
+5. Find your first login passwords
+----------------------------------
+On Windows, open another PowerShell window in the same folder and run
+
+    notepad .env
+
+On macOS or Linux, open .env in a text editor. It may be hidden.
+Choose a role on the login page. Enter the email below and copy only the
+value after the equals sign for the corresponding password field.
+
+    Role            Local email           Password field in .env
+    Admin           admin1website1@gmail.com  ADMIN_PASSWORD
+    Trainer         arjun@example.com     TRAINER_PASSWORD
+    Course Author   author@example.com    AUTHOR_PASSWORD
+    Student         student@example.com   STUDENT_PASSWORD
+
+Each installation generates different passwords. Keep .env private.
+For the admin account, open Dashboard and choose Change password.
+Password changes are saved in the database. Editing .env does not reset
+an existing password. Save your new password in a password manager.
+
+6. Stop and restart
+-------------------
+Press Ctrl+C in the server terminal to stop. Confirm if prompted.
+Next time, open the same folder in PowerShell and run only
+
+    npm.cmd start
+
+On macOS or Linux use npm start. Open the same local website address.
+
+7. Keep your data
+-----------------
+This source ZIP excludes real user records, uploaded production images,
+live credentials, API keys and node_modules. The local copy does not sync
+with the hosted site. Email delivery requires separate configuration.
+
+To move an existing LOCAL installation, stop the old server first. Copy
+the old .env into the extracted project root. Check DATABASE in .env and
+copy the old SQLite file to that same relative path before starting.
+New installations use database/portfolio.sqlite. Earlier copies may use
+portfolio.sqlite at the project root. Include any portfolio.sqlite-wal and portfolio.sqlite-shm
+files present with the database. Keep a backup. For this transfer run
+npm.cmd ci and npm.cmd start only. Do not overwrite another database or
+run setup. These transfer steps assume the default local SQLite settings.
+
+8. Troubleshooting
+------------------
+* Command not recognized — reopen the terminal after installing Node.js.
+* Missing package.json — open the folder that contains package.json.
+* Setup reports existing files — use npm.cmd start for an initialized copy.
+  If setup was interrupted, try a new empty extraction. Keep your old files.
+* Port already in use — stop the other server or edit PORT=3100 in .env
+  to PORT=3101, restart and open http://127.0.0.1:3101/
+* Missing modules — check your internet connection and run npm.cmd ci again.
+* To run automated checks, stop the server and run npm.cmd test.
+
+See docs/GUIDE.md for account management, email setup and deployment details.
